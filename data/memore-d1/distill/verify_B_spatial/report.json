@@ -1,0 +1,201 @@
+{
+  "report_version": "1.0.0",
+  "generated_at": "2026-12-28T19:06:59+0800",
+  "input": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\artifact_B_spatial.svg",
+  "out_dir": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\verify_B_spatial",
+  "config": {
+    "frames": 6,
+    "width": 800,
+    "height": 600,
+    "timeout_ms": 15000,
+    "timeline": "auto",
+    "settle_ms": 0,
+    "seek": true,
+    "collect_dom": true,
+    "thresholds": {
+      "white_level": 250,
+      "min_nonwhite_ratio": 0.005,
+      "determinism_max_diff_pixels": 0,
+      "seek_tolerance_ratio": 0.001,
+      "seek_min_pass_rate": 0.95,
+      "overlap_area_ratio": 0.1,
+      "offcanvas_tolerance_px": 1.0,
+      "animation_min_moving_pairs": 1
+    }
+  },
+  "gates": {
+    "render_success": {
+      "name": "render_success",
+      "passed": false,
+      "detail": {
+        "reasons": [
+          "blank_frame frameA_000.png nonwhite_ratio=0.001371"
+        ],
+        "frame_count": 1,
+        "page_errors": [],
+        "console_errors": [],
+        "request_failures": [],
+        "timeouts": [],
+        "fatal": null,
+        "blank_check": [
+          {
+            "file": "frameA_000.png",
+            "width": 800,
+            "height": 600,
+            "total_pixels": 480000,
+            "nonwhite_pixels": 658,
+            "nonwhite_ratio": 0.001371,
+            "blank": false
+          }
+        ],
+        "min_nonwhite_ratio": 0.005
+      }
+    },
+    "frame_determinism": {
+      "name": "frame_determinism",
+      "passed": null,
+      "detail": {
+        "skipped": true,
+        "reason": "gate1_render_success_failed"
+      }
+    },
+    "seek_consistency": {
+      "name": "seek_consistency",
+      "passed": null,
+      "detail": {
+        "skipped": true,
+        "reason": "gate1_render_success_failed"
+      }
+    },
+    "layout_violation": {
+      "name": "layout_violation",
+      "passed": null,
+      "detail": {
+        "skipped": true,
+        "reason": "gate1_render_success_failed"
+      }
+    }
+  },
+  "aux_checks": {
+    "animation_activity": {
+      "name": "animation_activity",
+      "passed": null,
+      "detail": {
+        "skipped": true,
+        "reason": "gate1_render_success_failed"
+      }
+    }
+  },
+  "verdict": {
+    "passed": false,
+    "status": "fail",
+    "usable_for_training": false,
+    "failed_gates": [
+      "render_success"
+    ],
+    "not_applicable": [
+      "frame_determinism",
+      "seek_consistency",
+      "layout_violation"
+    ],
+    "aux_failed": [],
+    "gate1_render_success": false,
+    "note": "passed 只反映口径 v1.0-draft 的 4 项 Gate；usable_for_training 额外要求 aux 检查（animation_activity）不告警。动画死掉的产物 Gate 全过却不可用，建议在 CP1 变更单中把该检查登记为渲染成功率子项。"
+  },
+  "render": {
+    "ok": true,
+    "error": null,
+    "error_type": null,
+    "kind": "svg",
+    "canvas": {
+      "x0": 0,
+      "y0": 0,
+      "x1": 800,
+      "y1": 600
+    },
+    "timeline": {
+      "mode": "static",
+      "unit": "normalized",
+      "duration_seconds": null,
+      "has_render_at": false,
+      "animations": 0,
+      "smil_count": 0,
+      "smil_duration": null,
+      "probe": {
+        "has_render_at": false,
+        "renderAt_arity": 0,
+        "duration": null,
+        "duration_ms": null,
+        "unit": null,
+        "animations": 0,
+        "smil_count": 0,
+        "smil_duration": null,
+        "svg_elements": 0,
+        "has_gsap": false,
+        "viewport": {
+          "w": 800,
+          "h": 600
+        },
+        "doc": {
+          "w": 800,
+          "h": 600
+        },
+        "title": ""
+      },
+      "requested": "auto"
+    },
+    "claims_animation": {
+      "claims": false,
+      "signals": [],
+      "weak_signals": []
+    },
+    "frames_a": [
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\verify_B_spatial\\frameA_000.png"
+    ],
+    "frames_b": [
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\verify_B_spatial\\frameB_000.png"
+    ],
+    "frames_a_count": 1,
+    "frames_b_count": 1,
+    "seek": {
+      "applicable": false,
+      "mode": "static",
+      "reason": "static_or_disabled",
+      "pairs": []
+    },
+    "dom_summary": {
+      "elements": 1,
+      "scanned": 1,
+      "canvas": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 800,
+        "y1": 600
+      },
+      "viewport": {
+        "w": 800,
+        "h": 600
+      },
+      "doc": {
+        "w": 800,
+        "h": 600
+      },
+      "animations": 0
+    },
+    "errors": {
+      "page_errors": [],
+      "console_errors": [],
+      "request_failures": [],
+      "timeouts": [],
+      "fatal": null,
+      "aborted": false
+    },
+    "timings": {
+      "pass_a_ms": 368,
+      "pass_b_ms": 344,
+      "dom_ms": 289,
+      "total_ms": 2660
+    }
+  },
+  "errors": []
+}

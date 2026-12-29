@@ -1,0 +1,75 @@
+========================================================================
+RA 独立核查：v8 黄金集数据源构成（#REAL-161 / #COD-007 ①）
+seed = 2026082301 | 抽样 = 50 | 比对池 = 500
+========================================================================
+
+[1] source 字段分布（全量 600 条）
+   source = 'empathy_gold_mix_v8'          600 条 (100.0%)
+   PD 口径归类：{'其他': 600}
+
+[2] 语料规模：ED 58734 条（prompt 唯一 57163 / response 唯一 56748）
+   PIPPA turn 数：300000（去重唯一 744329）
+
+[3] 抽样 50 条（seed=2026082301）与 ED / PIPPA 精确重叠：
+   gold_v8_000562 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.792 ED_r=0.407 PP_p=0.515 PP_r=0.421
+   gold_v8_000564 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.473 ED_r=0.450 PP_p=0.444 PP_r=0.408
+   gold_v8_000411 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.357 ED_r=0.422 PP_p=0.321 PP_r=0.463
+   gold_v8_000052 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.461 ED_r=0.497 PP_p=0.408 PP_r=0.427
+   gold_v8_000453 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.427 ED_r=0.523 PP_p=0.405 PP_r=0.410
+   gold_v8_000416 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.496 ED_r=0.394 PP_p=0.417 PP_r=0.416
+   gold_v8_000390 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.455 ED_r=0.448 PP_p=0.406 PP_r=0.486
+   gold_v8_000598 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.452 ED_r=0.442 PP_p=0.497 PP_r=0.427
+   gold_v8_000371 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.500 ED_r=0.465 PP_p=0.447 PP_r=0.422
+   gold_v8_000392 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.460 ED_r=0.442 PP_p=0.420 PP_r=0.425
+   gold_v8_000555 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.425 ED_r=0.492 PP_p=0.390 PP_r=0.438
+   gold_v8_000492 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.500 ED_r=0.476 PP_p=0.536 PP_r=0.423
+   gold_v8_000319 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.481 ED_r=0.432 PP_p=0.410 PP_r=0.407
+   gold_v8_000054 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.347 ED_r=0.485 PP_p=0.338 PP_r=0.387
+   gold_v8_000238 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.458 ED_r=0.382 PP_p=0.378 PP_r=0.386
+   gold_v8_000149 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.446 ED_r=0.494 PP_p=0.417 PP_r=0.457
+   gold_v8_000257 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.404 ED_r=0.458 PP_p=0.385 PP_r=0.416
+   gold_v8_000300 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.458 ED_r=0.428 PP_p=0.522 PP_r=0.398
+   gold_v8_000536 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.519 ED_r=0.455 PP_p=0.447 PP_r=0.472
+   gold_v8_000350 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.470 ED_r=0.496 PP_p=0.434 PP_r=0.444
+   gold_v8_000376 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.458 ED_r=0.441 PP_p=0.436 PP_r=0.436
+   gold_v8_000242 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.450 ED_r=0.455 PP_p=0.400 PP_r=0.437
+   gold_v8_000289 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.489 ED_r=0.424 PP_p=0.411 PP_r=0.380
+   gold_v8_000326 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.491 ED_r=0.409 PP_p=0.410 PP_r=0.455
+   gold_v8_000526 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.479 ED_r=0.412 PP_p=0.400 PP_r=0.400
+   gold_v8_000234 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.504 ED_r=0.415 PP_p=0.463 PP_r=0.406
+   gold_v8_000268 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.437 ED_r=0.527 PP_p=0.423 PP_r=0.509
+   gold_v8_000072 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.492 ED_r=0.562 PP_p=0.459 PP_r=0.508
+   gold_v8_000381 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.386 ED_r=0.402 PP_p=0.396 PP_r=0.425
+   gold_v8_000570 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.406 ED_r=0.432 PP_p=0.416 PP_r=0.414
+   gold_v8_000159 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.484 ED_r=0.468 PP_p=0.407 PP_r=0.398
+   gold_v8_000047 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.475 ED_r=0.472 PP_p=0.508 PP_r=0.394
+   gold_v8_000270 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.493 ED_r=0.339 PP_p=0.442 PP_r=0.367
+   gold_v8_000380 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.446 ED_r=0.449 PP_p=0.413 PP_r=0.442
+   gold_v8_000505 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.473 ED_r=0.471 PP_p=0.423 PP_r=0.535
+   gold_v8_000134 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.478 ED_r=0.422 PP_p=0.431 PP_r=0.418
+   gold_v8_000370 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.470 ED_r=0.454 PP_p=0.404 PP_r=0.439
+   gold_v8_000588 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.479 ED_r=0.524 PP_p=0.438 PP_r=0.446
+   gold_v8_000286 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.505 ED_r=0.415 PP_p=0.433 PP_r=0.400
+   gold_v8_000530 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.423 ED_r=0.509 PP_p=0.406 PP_r=0.493
+   gold_v8_000153 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.419 ED_r=0.480 PP_p=0.408 PP_r=0.444
+   gold_v8_000169 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.457 ED_r=0.414 PP_p=0.413 PP_r=0.432
+   gold_v8_000271 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.468 ED_r=0.488 PP_p=0.426 PP_r=0.400
+   gold_v8_000079 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.448 ED_r=0.459 PP_p=0.403 PP_r=0.431
+   gold_v8_000229 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.440 ED_r=0.490 PP_p=0.420 PP_r=0.446
+   gold_v8_000095 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.509 ED_r=0.429 PP_p=0.423 PP_r=0.452
+   gold_v8_000101 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.415 ED_r=0.375 PP_p=0.428 PP_r=0.379
+   gold_v8_000486 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.434 ED_r=0.429 PP_p=0.412 PP_r=0.444
+   gold_v8_000218 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.475 ED_r=0.526 PP_p=0.357 PP_r=0.432
+   gold_v8_000006 ED_p=1 ED_r=1 PP_p=0 PP_r=0 | sim ED_p=0.469 ED_r=0.441 PP_p=0.429 PP_r=0.416
+
+   【精确重叠汇总】prompt∈ED 50/50 | response∈ED 50/50 | prompt∈PIPPA 0/50 | response∈PIPPA 0/50
+   【平均相似度】prompt vs ED 0.465 | response vs ED 0.452 | prompt vs PIPPA 0.423 | response vs PIPPA 0.430
+
+[4] 模板形态量化（全量 600 条）
+   sorry 家族: 204/600 = 34.0%
+   i am sorry 家族: 102 (17.0%) | 其中 sorry to hear: 72
+   I am not 家族: 6/600 = 1.0%
+   完全重复核心句（归一化后）：重复>=2 组 0 组覆盖 0 条 | 重复>=3 组 0 组覆盖 0 条
+
+[5] 判定（RA 视角）：
+   结论：抽样 50 条 prompt/response 与 ED 语料 100% 精确重叠，与 PIPPA 0 重叠 → v8 黄金集数据源以 ED 为主（PB「PIPPA 为主」断言不成立）；但 source 字段自标 'empathy_gold_mix_v8' 未按 ED/PIPPA/其他/未知 标注，字段口径不达标（PC 书面说明义务）。

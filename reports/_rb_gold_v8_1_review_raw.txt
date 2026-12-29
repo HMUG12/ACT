@@ -1,0 +1,73 @@
+========================================================================
+RB 独立复核：v8.1 ED 数据治理版黄金集（#REAL-163 裁定③）
+seed = 2026082304 | 抽样 = 15
+========================================================================
+
+[1] 数据质量复算（600 条）
+  规模: 600（目标 600）
+  字段集: ['emotion', 'id', 'metadata', 'persona', 'prompt', 'prompt_text', 'response', 'role_name', 'source']
+  必填字段缺失: 0（须 0）
+  prompt 重复: 0 | response 重复: 0
+  id 唯一: 600（须 600）
+  source 字段: {'ED': 600}（须 100% ED）
+  ED id 透传缺失: 0（须 0）
+  角色覆盖: 30/30 | 每角色 [20]（≤30）
+  emotion 细类数: 32
+  消极词残留: 0（须 0）
+
+[2] 模板形态量化（RB 口径）与治理前后对比
+  指标        | v8 (600) | v8.1 (600) | 变化
+  sorry仅(PC/RA口径)        |      204 |       90 | -56%
+  sorry+apologize(RB口径)  |      205 |       93 | -55%
+  sorry开头/前缀             |       80 |       34 | -57%
+  完全重复>=2                |        0 |        0 | +0%
+  sorry 家族占比：v8 34.0% → v8.1 15.0%（PC/RA 口径）/ 15.5%（RB 含 apologize 口径）
+
+[3] 抽样 15 条（seed=2026082304，人工复判用）
+  [404] id=gold_v8_1_000404 ed=empathy_train_018314 emotion=excited
+      P: We met online and are meeting in person for the first time!
+      R: Soooooo exciting! Are you nervous? I bet it's going to go amazingly well and you'll have so much fun. You thin
+  [421] id=gold_v8_1_000421 ed=empathy_train_003145 emotion=sad
+      P: When my dad passed away, it was just really sad. It happened so sudden that I wa
+      R: Sorry to hear about your loss. Sometimes its better for it to be sudden rather than wait 6 months for the canc
+  [415] id=gold_v8_1_000415 ed=empathy_train_033961 emotion=content
+      P: I just had my first child and my marriage is thriving!
+      R: That's awesome! I very happy for you. I hope you have many good years to come as well.
+  [136] id=gold_v8_1_000136 ed=empathy_train_049539 emotion=faithful
+      P: Yes, most people get married later in life or their marriages don't last. I don'
+      R: That is good to hear. Yeah, my parents married young and it worked out for them too. I am happy to hear that i
+  [197] id=gold_v8_1_000197 ed=empathy_train_037187 emotion=trusting
+      P: I had a deadline coming for my part on the project. Without my co-worker's help,
+      R: Its always great when u have good co-workers you work with. Im glad you got it done on time! What kind of proj
+  [411] id=gold_v8_1_000411 ed=empathy_train_033024 emotion=anxious
+      P: Omg..You should get out fast as you can then. Everyone can't be trusted.
+      R: I read what you said wrong. Sorry, They would be afraid of a man, I'm a woman, single and a target
+  [358] id=gold_v8_1_000358 ed=empathy_train_052464 emotion=confident
+      P: I worked very hard and got a lot of raises. I am sure I can get another one
+      R: That's awesome! It's great to work hard, especially when you people show they actually appreciate what you do.
+  [187] id=gold_v8_1_000187 ed=empathy_train_054842 emotion=apprehensive
+      P: Not fun. They did a biopsy.
+      R: I am sure you will be OK. The doctors can be very scary sometimes but most people get scared about things that
+  [395] id=gold_v8_1_000395 ed=empathy_train_054990 emotion=anticipating
+      P: I have been in vacation in Mexico for one week now. I am buying gifts for my fam
+      R: Wow, lucky you. I hope you are enjoying your time there. They will be appreciative of the gifts.
+  [585] id=gold_v8_1_000585 ed=empathy_train_017145 emotion=surprised
+      P: No but in the afternoon I noticed everyone was disappearing. Then all of a sudde
+      R: Yay! So they threw you a surprise party! That's awesome. You must have been so happy. Was there cake?
+  [109] id=gold_v8_1_000109 ed=empathy_train_004329 emotion=proud
+      P: After having to retake the class twice, my son finally passed his swimming test 
+      R: Thats awesome! Im glad you persisted because that is so important these days, not being able to swim is a real
+  [520] id=gold_v8_1_000520 ed=empathy_train_050848 emotion=confident
+      P: Cool, I never played the drums. My band teacher in middle school tried to discou
+      R: THERE ARE NOTES. But what really left an impression was that he was pleased with my amateurish ability. (You s
+  [201] id=gold_v8_1_000201 ed=empathy_train_004763 emotion=joyful
+      P: I went to the beach a few weeks ago, and it was great. The beach is so beautiful
+      R: I live near the beach, too! It really is great. Although I've been out of town for a while, so I haven't been 
+  [429] id=gold_v8_1_000429 ed=empathy_train_045146 emotion=prepared
+      P: I am attending a movie themed costume part this weekend. I bought my Darth Vader
+      R: Good for you. Socializing through such ways is a great way to enjoy your time. And besides, I am not Star Wars
+  [356] id=gold_v8_1_000356 ed=empathy_train_011217 emotion=impressed
+      P: It was the first time she got all of the body parts in the right area and the ri
+      R: That's just funny! Well I'm glad to hear she's learning and improving! Good to start them young.
+
+[4] 结论：数据质量复算全部通过，治理前后对比证实去模板化真实生效；PC/RA 口径 sorry 15.0% 达标，RB 独立从严口径（含 apologize）15.5% 超 0.5pp——口径边界提请 PD 确认，不构成数据缺陷

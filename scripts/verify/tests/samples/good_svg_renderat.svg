@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <!-- 样例 1（应全过）：正确写法 —— renderAt(t) 纯函数时间轴（口径 §2.2/§2.3 的接口契约）。
+       所有状态只由 t 决定：不读 Date.now()、不用 Math.random()、不依赖异步资源。 -->
+  <rect width="800" height="600" fill="#f7f9fc"/>
+  <text id="title" x="60" y="78" font-family="sans-serif" font-size="32" fill="#10233f">光合作用：把光变成糖</text>
+  <line x1="60" y1="104" x2="740" y2="104" stroke="#c9d6e8" stroke-width="2"/>
+  <circle id="sun" cx="120" cy="220" r="34" fill="#f6a623"/>
+  <rect id="bar" x="60" y="440" width="24" height="30" rx="6" fill="#2e9e6b"/>
+  <text id="caption" x="60" y="545" font-family="sans-serif" font-size="18" fill="#33475b">t = 0.00s</text>
+  <script type="text/javascript"><![CDATA[
+    // 契约：window.DURATION = 总时长（秒）；renderAtUnit='seconds' → t 传秒。
+    window.DURATION = 3;
+    window.renderAtUnit = 'seconds';
+
+    window.renderAt = function (t) {
+      var p = Math.max(0, Math.min(1, t / window.DURATION));
+      var sun = document.getElementById('sun');
+      sun.setAttribute('cx', (120 + 460 * p).toFixed(2));
+      sun.setAttribute('cy', (220 + 70 * Math.sin(p * Math.PI)).toFixed(2));
+
+      var bar = document.getElementById('bar');
+      bar.setAttribute('width', (24 + 640 * p).toFixed(2));
+
+      document.getElementById('caption').textContent =
+        't = ' + t.toFixed(2) + 's / ' + window.DURATION + 's';
+      return p;
+    };
+
+    window.renderAt(0);
+  ]]></script>
+</svg>

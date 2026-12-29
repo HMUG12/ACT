@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <!-- 样例 4（应全过）：对照组 —— 同样是 cx 运动，改用 SMIL 属性动画（<animate>）。
+       用于证明「cx 本身不是问题」：cx 作为 SVG 属性完全可以动。
+       同时验证工具链的 SMIL 路径（Chrome 的 document.getAnimations() 不含 SMIL，
+       必须单独探测 + setCurrentTime 绝对时间轴，否则会被误判成静态图）。 -->
+  <rect width="800" height="600" fill="#f5fbf7"/>
+  <text x="60" y="78" font-family="sans-serif" font-size="30" fill="#14402c">对照：cx 用 SMIL 属性动画</text>
+  <text x="60" y="112" font-family="sans-serif" font-size="18" fill="#4a7a63">同一个 cx，换 SMIL 就能动</text>
+  <circle id="ball" cx="80" cy="320" r="36" fill="#2e9e6b">
+    <animate attributeName="cx" from="80" to="720" dur="3s" begin="0s" fill="freeze"/>
+  </circle>
+</svg>

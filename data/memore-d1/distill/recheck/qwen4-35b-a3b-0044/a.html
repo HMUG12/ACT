@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Memore-D1 · 天气卡片</title>
+<style>
+  :root {
+    --bg: #0f1420;
+    --card-bg: linear-gradient(145deg, #1c2740 0%, #16203a 100%);
+    --accent: #6ac8ff;
+    --accent-warm: #ffb56a;
+    --text: #eef3fb;
+    --text-dim: #8fa0bd;
+    --radius: 22px;
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(1200px 600px at 70% -10%, #1b2c52 0%, var(--bg) 55%);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Microsoft YaHei", sans-serif;
+    color: var(--text);
+    padding: 24px;
+  }
+
+  /* ---------- 卡片 ---------- */
+  .weather-card {
+    width: min(420px, 100%);
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px;
+    display: grid;
+    gap: 22px;
+  }
+
+  header.card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .location h1 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .location time {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  .unit-toggle {
+    display: flex;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .unit-toggle button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--text-dim);
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  .unit-toggle button[aria-pressed="true"] {
+    background: var(--accent);
+    color: #0a1220;
+    font-weight: 700;
+  }
+
+  /* ---------- 主区：温度 + 图标 ---------- */
+  .current {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .temp {
+    display: flex;
+    align-items: flex-start;
+    line-height: 1;
+  }
+
+  .temp output#tempValue {
+    font-size: clamp(4rem, 18vw, 6rem);
+    font-weight: 200;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .temp sup {
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--text-dim);
+    margin-top: 0.6rem;
+  }
+
+  .desc {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    margin-top: 8px;
+  }
+
+  .icon-wrap {
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  /* CSS 关键帧动画：不依赖 wall-clock JS，确定性渲染 */
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+
+  @keyframes drift {
+    0%   { transform: translateX(0); }
+    50%  { transform: translateX(6px); }
+    100% { transform: translateX(0); }
+  }
+
+  .sun-core { animation: drift 6s ease-in-out infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .icon-wrap, .sun-core { animation: none; }
+  }
+
+  /* ---------- 附加信息 ---------- */
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 14px;
+    padding: 14px;
+  }
+
+  .meta div { text-align: center; }
+
+  .meta dt {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+  }
+
+  .meta dd {
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- 未来预报 ---------- */
+  .forecast {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    list-style: none;
+  }
+
+  .forecast li {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 12px 4px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  }
+
+  .forecast li:hover { background: rgba(255, 255, 255, 0.08); transform: translateY(-2px); }
+
+  .forecast li.active {
+    border-color: var(--accent);
+    background: rgba(106, 200, 255, 0.12);
+  }
+
+  .forecast .day  { font-size: 0.75rem; color: var(--text-dim); }
+  .forecast .fday { font-size: 0.9rem; font-weight: 600; }
+
+  .forecast svg { width: 28px; height: 28px; }
+
+  footer.card-foot {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    text-align: center;
+  }
+
+  @media (max-width: 380px) {
+    .forecast { grid-template-columns: repeat(2, 1fr); }
+    .meta { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<article class="weather-card" aria-label="天气卡片">
+  <header class="card-head">
+    <div class="location">
+      <h1>杭州市</h1>
+      <time datetime="2025-01-01T09:00">星期三 · 09:00 更新</time>
+    </div>
+    <div class="unit-toggle" role="group" aria-label="温度单位切换">
+      <button type="button" id="btnC" aria-pressed="true">°C</button>
+      <button type="button" id="btnF" aria-pressed="false">°F</button>
+    </div>
+  </header>
+
+  <section class="current" aria-label="当前天气">
+    <div>
+      <div class="temp">
+        <output id="tempValue" for="btnC btnF">21</output><sup id="unitLabel">°C</sup>
+      </div>
+      <p class="desc" id="descText">多云转晴</p>
+    </div>
+    <div class="icon-wrap" aria-hidden="true">
+      <!-- 内联 SVG：太阳 + 云 -->
+      <svg viewBox="0 0 100 100" width="110" height="110" role="img">
+        <g class="sun-core">
+          <circle cx="60" cy="38" r="18" fill="#ffcf5c"/>
+          <g stroke="#ffcf5c" stroke-width="4" stroke-linecap="round">
+            <line x1="60" y1="8"  x2="60" y2="15"/>
+            <line x1="60" y1="61" x2="60" y2="68"/>
+            <line x1="30" y1="38" x2="37" y2="38"/>
+            <line x1="83" y1="38" x2="90" y2="38"/>
+            <line x1="39" y1="17" x2="44" y2="22"/>
+            <line x1="76" y1="54" x2="81" y2="59"/>
+            <line x1="81" y1="17" x2="76" y2="22"/>
+          </g>
+        </g>
+        <path d="M25 78 a14 14 0 0 1 3-27 a18 18 0 0 1 34-4 a13 13 0 0 1 8 24 z"
+              fill="#e8f1ff" opacity="0.95" transform="translate(2 0)"/>
+      </svg>
+    </div>
+  </section>
+
+  <dl class="meta" aria-label="气象数据">
+    <div><dt>湿度</dt><dd id="humidity">62%</dd></div>
+    <div><dt>风速</dt><dd>12 km/h</dd></div>
+    <div><dt>体感</dt><dd id="feelsLike">20°C</dd></div>
+  </dl>
+
+  <ul class="forecast" id="forecast" aria-label="未来四天预报">
+    <li class="active" data-c="23" data-desc="晴">
+      <span class="day">周四</span>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="5" fill="#ffcf5c"/>
+        <g stroke="#ffcf5c" stroke-width="1.6" stroke-linecap="round">
+          <line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/>
+          <line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/>
+        </g>
+      </svg>
+      <span class="fday">23°</span>
+    </li>
+    <li data-c="19" data-desc="小雨">
+      <span class="day">周五</span>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6 15 a4 4 0 0 1 1-8 a5 5 0 0 1 10-1 a3.5 3.5 0 0 1 2 6.8 z" fill="#9fb4d8"/>
+        <g stroke="#6ac8ff" stroke-width="1.8" stroke-linecap="round">
+          <line x1="8" y1="18" x2="7" y2="21"/><line x1="12" y1="18" x2="11" y2="21"/>
+          <line x1="16" y1="18" x2="15" y2="21"/>
+        </g>
+      </svg>
+      <span class="fday">19°</span>
+    </li>
+    <li data-c="17" data-desc="阴">
+      <span class="day">周六</span>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6 16 a4.5 4.5 0 0 1 1-9 a6 6 0 0 1 11-1 a4 4 0 0 1 0 10 z" fill="#9fb4d8"/>
+      </svg>
+      <span class="fday">17°</span>
+    </li>
+    <li data-c="20" data-desc="多云">
+      <span class="day">周日</span>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="9" cy="9" r="4" fill="#ffcf5c"/>
+        <path d="M7 18 a3.5 3.5 0 0 1 1-7 a5 5 0 0 1 9-0.5 a3 3 0 0 1 0 7.5 z" fill="#e8f1ff"/>
+      </svg>
+      <span class="fday">20°</span>
+    </li>
+  </ul>
+
+  <footer class="card-foot">Memore-D1 · 数据仅供演示</footer>
+</article>
+
+<script>
+  (function () {
+    "use strict";
+
+    var state = { unit: "C", baseC: 21 };
+
+    var tempValue  = document.getElementById("tempValue");
+    var unitLabel  = document.getElementById("unitLabel");
+    var descText   = document.getElementById("descText");
+    var feelsLike  = document.getElementById("feelsLike");
+    var btnC       = document.getElementById("btnC");
+    var btnF       = document.getElementById("btnF");
+    var forecast   = document.getElementById("forecast");
+
+    function cToF(c) { return Math.round(c * 9 / 5 + 32); }
+
+    function render() {
+      var c = state.baseC;
+      if (state.unit === "C") {
+        tempValue.textContent = c;
+        unitLabel.textContent = "°C";
+        feelsLike.textContent = Math.max(0, c - 1) + "°C";
+      } else {
+        tempValue.textContent = cToF(c);
+        unitLabel.textContent = "°F";
+        feelsLike.textContent = cToF(Math.max(0, c - 1)) + "°F";
+      }
+      btnC.setAttribute("aria-pressed", state.unit === "C");
+      btnF.setAttribute("aria-pressed", state.unit === "F");
+    }
+
+    btnC.addEventListener("click", function () { state

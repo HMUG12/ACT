@@ -1,0 +1,185 @@
+{
+  "input": "data/memore-d1/viscode/viscode_html_offline.jsonl",
+  "sampled": 20,
+  "usable": 15,
+  "rate": 0.75,
+  "status_dist": {
+    "pass": 15,
+    "fail": 5
+  },
+  "gate_fail_dist": {
+    "layout_violation": 5
+  },
+  "results": [
+    {
+      "uuid": "9584896bf4b04abb8d33bbf6b9ee3526",
+      "status": "pass",
+      "usable": true,
+      "failed_gates": [],
+      "aux_failed": [],
+      "code_len": 5343
+    },
+    {
+      "uuid": "c6cdce3789324ad18ef4c074fe35e58f",
+      "status": "fail",
+      "usable": false,
+      "failed_gates": [
+        "layout_violation"
+      ],
+      "aux_failed": [],
+      "code_len": 4816
+    },
+    {
+      "uuid": "0a60e12d29f54bfeb2b91436200a78c6",
+      "status": "pass",
+      "usable": true,
+      "failed_gates": [],
+      "aux_failed": [],
+      "code_len": 4479
+    },
+    {
+      "uuid": "5ba2f32536d6459d962f29a6655e63e2",
+      "status": "fail",
+      "usable": false,
+      "failed_gates": [
+        "layout_violation"
+      ],
+      "aux_failed": [],
+      "code_len": 6971
+    },
+    {
+      "uuid": "066e13b8ecdd440bb414c926ec1d7d6c",
+      "status": "pass",
+      "usable": true,
+      "failed_gates": [],
+      "aux_failed": [],
+      "code_len": 4235
+    },
+    {
+      "uuid": "e182aa0830d9425d89aa2c903177a877",
+      "status": "pass",
+      "usable": true,
+      "failed_gates": [],
+      "aux_failed": [],
+      "code_len": 5173
+    },
+    {
+      "uuid": "b34c1adb522a46d8be3922f18a477561",
+      "status": "fail",
+      "usable": false,
+      "failed_gates": [
+        "layout_violation"
+      ],
+      "aux_failed": [],
+      "code_len": 7027
+    },
+    {
+      "uuid": "e0f26cfa07ca414a96e7acfc3784a2b2",
+      "status": "pass",
+      "usable": true,
+      "failed_gates": [],
+      "aux_failed": [],
+      "code_len": 5480
+    },
+    {
+      "uuid": "ef265a56c48b48a7b8fcfcc54a1998e1",
+      "status": "fail",
+      "usable": false,
+      "failed_gates": [
+        "layout_violation"
+      ],
+      "aux_failed": [],
+      "code_len": 5667
+    },
+    {
+      "uuid": "7e746bb5c58b4bb38870685834ed62e8",
+      "status": "pass",
+      "usable": true,
+      "failed_gates": [],
+      "aux_failed": [],
+      "code_len": 5038
+    },
+    {
+      "uuid": "b3a86a278caf4c1dac72e974481e0d9f",
+      "status": "pass",
+      "usable": true,
+      "failed_gates": [],
+      "aux_failed": [],
+      "code_len": 4673
+    },
+    {
+      "uuid": "a71e7e7a122445cca0ebe4a67ec32cac",
+      "status": "pass",
+      "usable": true,
+      "failed_gates": [],
+      "aux_failed": [],
+      "code_len": 4242
+    },
+    {
+      "uuid": "0c3d37fc003542cca7956bd3a1a7f642",
+      "status": "pass",
+      "usable": true,
+      "failed_gates": [],
+      "aux_failed": [],
+      "code_len": 4443
+    },
+    {
+      "uuid": "51ff7ffe5481441ab28439c3eb41fc38",
+      "status": "pass",
+      "usable": true,
+      "failed_gates": [],
+      "aux_failed": [],
+      "code_len": 3838
+    },
+    {
+      "uuid": "c23518ab5adb4ff4997196d5d7e19d20",
+      "status": "pass",
+      "usable": true,
+      "failed_gates": [],
+      "aux_failed": [],
+      "code_len": 3515
+    },
+    {
+      "uuid": "061f8f99908a45ff88b08ef80e5da43c",
+      "status": "fail",
+      "usable": false,
+      "failed_gates": [
+        "layout_violation"
+      ],
+      "aux_failed": [],
+      "code_len": 4155
+    },
+    {
+      "uuid": "47699e9a7b5c4ff3ba6108e6a054662d",
+      "status": "pass",
+      "usable": true,
+      "failed_gates": [],
+      "aux_failed": [],
+      "code_len": 4679
+    },
+    {
+      "uuid": "e67b1a3e46a04fb2be613ee119ae34b9",
+      "status": "pass",
+      "usable": true,
+      "failed_gates": [],
+      "aux_failed": [],
+      "code_len": 4907
+    },
+    {
+      "uuid": "70be0c958e4e4bcd8895cf1d88c5ee85",
+      "status": "pass",
+      "usable": true,
+      "failed_gates": [],
+      "aux_failed": [],
+      "code_len": 4037
+    },
+    {
+      "uuid": "2a70d88550414501b11fa5bd9340f1ed",
+      "status": "pass",
+      "usable": true,
+      "failed_gates": [],
+      "aux_failed": [],
+      "code_len": 3273
+    }
+  ]
+}

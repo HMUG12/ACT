@@ -1,0 +1,228 @@
+{
+  "report_version": "1.0.0",
+  "generated_at": "2026-12-28T20:06:57+0800",
+  "input": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\work_008_A_webui_page\\artifact.html",
+  "out_dir": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\work_008_A_webui_page\\verify",
+  "config": {
+    "frames": 6,
+    "width": 800,
+    "height": 600,
+    "timeout_ms": 15000,
+    "timeline": "auto",
+    "settle_ms": 0,
+    "seek": true,
+    "collect_dom": true,
+    "thresholds": {
+      "white_level": 250,
+      "min_nonwhite_ratio": 0.005,
+      "determinism_max_diff_pixels": 0,
+      "seek_tolerance_ratio": 0.001,
+      "seek_min_pass_rate": 0.95,
+      "overlap_area_ratio": 0.1,
+      "offcanvas_tolerance_px": 1.0,
+      "animation_min_moving_pairs": 1
+    }
+  },
+  "gates": {
+    "render_success": {
+      "name": "render_success",
+      "passed": true,
+      "detail": {
+        "reasons": [],
+        "frame_count": 1,
+        "page_errors": [],
+        "console_errors": [],
+        "request_failures": [],
+        "timeouts": [],
+        "fatal": null,
+        "blank_check": [
+          {
+            "file": "frameA_000.png",
+            "width": 800,
+            "height": 600,
+            "total_pixels": 480000,
+            "nonwhite_pixels": 480000,
+            "nonwhite_ratio": 1.0,
+            "blank": false
+          }
+        ],
+        "min_nonwhite_ratio": 0.005
+      }
+    },
+    "frame_determinism": {
+      "name": "frame_determinism",
+      "passed": true,
+      "detail": {
+        "total_pairs": 1,
+        "failed_pairs": 0,
+        "max_diff_pixels": 0,
+        "worst_diff_pixels": 0,
+        "pairs": [
+          {
+            "a": "frameA_000.png",
+            "b": "frameB_000.png",
+            "shape_mismatch": false,
+            "diff_pixels": 0,
+            "total_pixels": 480000,
+            "diff_ratio": 0.0,
+            "max_abs_diff": 0,
+            "identical": true,
+            "index": 0
+          }
+        ],
+        "reasons": []
+      }
+    },
+    "seek_consistency": {
+      "name": "seek_consistency",
+      "passed": null,
+      "detail": {
+        "skipped": true,
+        "reason": "not_applicable_static_or_disabled",
+        "timeline_mode": "static"
+      }
+    },
+    "layout_violation": {
+      "name": "layout_violation",
+      "passed": true,
+      "detail": {
+        "violation_count": 0,
+        "off_canvas_count": 0,
+        "overlap_count": 0,
+        "clipped_off_canvas_count": 0,
+        "elements_examined": 1,
+        "text_elements": 1,
+        "canvas": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 800,
+          "y1": 600
+        },
+        "off_canvas": [],
+        "overlaps": [],
+        "clipped_off_canvas": [],
+        "reasons": []
+      }
+    }
+  },
+  "aux_checks": {
+    "animation_activity": {
+      "name": "animation_activity",
+      "passed": null,
+      "detail": {
+        "reasons": [
+          "not_applicable_static"
+        ],
+        "claim": false
+      }
+    }
+  },
+  "verdict": {
+    "passed": true,
+    "status": "pass",
+    "usable_for_training": true,
+    "failed_gates": [],
+    "not_applicable": [
+      "seek_consistency"
+    ],
+    "aux_failed": [],
+    "gate1_render_success": true,
+    "note": "passed 只反映口径 v1.0-draft 的 4 项 Gate；usable_for_training 额外要求 aux 检查（animation_activity）不告警。动画死掉的产物 Gate 全过却不可用，建议在 CP1 变更单中把该检查登记为渲染成功率子项。"
+  },
+  "render": {
+    "ok": true,
+    "error": null,
+    "error_type": null,
+    "kind": "html",
+    "canvas": {
+      "x0": 0,
+      "y0": 0,
+      "x1": 800,
+      "y1": 600
+    },
+    "timeline": {
+      "mode": "static",
+      "unit": "normalized",
+      "duration_seconds": null,
+      "has_render_at": false,
+      "animations": 0,
+      "smil_count": 0,
+      "smil_duration": null,
+      "probe": {
+        "has_render_at": false,
+        "renderAt_arity": 0,
+        "duration": null,
+        "duration_ms": null,
+        "unit": null,
+        "animations": 0,
+        "smil_count": 0,
+        "smil_duration": null,
+        "svg_elements": 0,
+        "has_gsap": false,
+        "viewport": {
+          "w": 800,
+          "h": 600
+        },
+        "doc": {
+          "w": 800,
+          "h": 600
+        },
+        "title": "Memore-D1 · 数据仪表盘"
+      },
+      "requested": "auto"
+    },
+    "claims_animation": {
+      "claims": false,
+      "signals": [],
+      "weak_signals": []
+    },
+    "frames_a": [
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\work_008_A_webui_page\\verify\\frameA_000.png"
+    ],
+    "frames_b": [
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\work_008_A_webui_page\\verify\\frameB_000.png"
+    ],
+    "frames_a_count": 1,
+    "frames_b_count": 1,
+    "seek": {
+      "applicable": false,
+      "mode": "static",
+      "reason": "static_or_disabled",
+      "pairs": []
+    },
+    "dom_summary": {
+      "elements": 1,
+      "scanned": 1,
+      "canvas": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 800,
+        "y1": 600
+      },
+      "viewport": {
+        "w": 800,
+        "h": 600
+      },
+      "doc": {
+        "w": 800,
+        "h": 600
+      },
+      "animations": 0
+    },
+    "errors": {
+      "page_errors": [],
+      "console_errors": [],
+      "request_failures": [],
+      "timeouts": [],
+      "fatal": null,
+      "aborted": false
+    },
+    "timings": {
+      "pass_a_ms": 837,
+      "pass_b_ms": 824,
+      "dom_ms": 278,
+      "total_ms": 3702
+    }
+  },
+  "errors": []
+}

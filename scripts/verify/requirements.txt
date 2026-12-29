@@ -1,0 +1,13 @@
+# Memore-D1 渲染验证工具链依赖（CP2/T2.1）
+# 全部 CPU 依赖，无 GPU 要求；不引入任何模型推理库。
+#
+# 安装：
+#   pip install -r scripts/verify/requirements.txt
+#   python -m playwright install chromium      # 浏览器二进制需单独安装（约 150MB，一次性）
+#
+# 云机（Ubuntu 22 / Python 3.12）如缺系统库，先执行：
+#   python -m playwright install-deps chromium
+
+playwright>=1.40,<2.0      # Chromium headless 驱动（含 API，不含浏览器二进制）
+pillow>=10.0               # PNG 读写、白底合成（口径 §2.1/§2.2 的逐像素比对基础）
+numpy>=1.26                # 逐像素差分与统计（纯 CPU）

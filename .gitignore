@@ -1,0 +1,17 @@
+# 大体积 / 生成物：不入 git，本地 F 盘归档已覆盖
+data/_external/
+data/memore-d1/viscode/*.jsonl
+data/memore-d1/svg-sft-v1/
+data/memore-d1/svg-sft-v1-clean.jsonl
+data/memore-d1/distill/bulk_work/
+verify_out/
+*.part
+*.bak
+__pycache__/
+*.pyc
+
+# 密钥与个人环境：绝不入库
+scripts/distill/.api_key
+scripts/distill/.api_key_new
+*.pem
+.env

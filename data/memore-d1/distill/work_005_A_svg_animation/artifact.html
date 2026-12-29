@@ -1,0 +1,134 @@
+```html
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>Sunrise — Memore-D1</title>
+<style>
+  html,body{margin:0;padding:0;background:#111;display:flex;justify-content:center;align-items:center;height:100vh;}
+  svg{display:block;background:#000;}
+</style>
+</head>
+<body>
+<svg id="stage" width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop id="skyTop" offset="0" stop-color="#0a0f2b"/>
+      <stop id="skyMid" offset="0.6" stop-color="#1a2340"/>
+      <stop id="skyBot" offset="1" stop-color="#2b2f4a"/>
+    </linearGradient>
+    <radialGradient id="glowGrad" cx="0.5" cy="0.5" r="0.5">
+      <stop id="glowIn" offset="0" stop-color="#ffcc66" stop-opacity="0.9"/>
+      <stop id="glowOut" offset="1" stop-color="#ffcc66" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop id="seaTop" offset="0" stop-color="#101830"/>
+      <stop id="seaBot" offset="1" stop-color="#050810"/>
+    </linearGradient>
+    <radialGradient id="sunGrad" cx="0.5" cy="0.4" r="0.65">
+      <stop offset="0" stop-color="#fff7d6"/>
+      <stop offset="0.55" stop-color="#ffd75e"/>
+      <stop offset="1" stop-color="#ff9a3c"/>
+    </radialGradient>
+    <clipPath id="skyClip">
+      <rect x="0" y="0" width="400" height="220"/>
+    </clipPath>
+  </defs>
+
+  <!-- 天空 -->
+  <rect x="0" y="0" width="400" height="220" fill="url(#skyGrad)"/>
+
+  <!-- 星星 -->
+  <g id="stars" fill="#ffffff">
+    <circle cx="40"  cy="30" r="1.2"/>
+    <circle cx="90"  cy="60" r="1"/>
+    <circle cx="150" cy="25" r="1.1"/>
+    <circle cx="210" cy="50" r="0.9"/>
+    <circle cx="260" cy="20" r="1.2"/>
+    <circle cx="320" cy="45" r="1"/>
+    <circle cx="360" cy="70" r="1.1"/>
+    <circle cx="120" cy="90" r="0.8"/>
+    <circle cx="300" cy="95" r="0.9"/>
+    <circle cx="60"  cy="110" r="0.8"/>
+  </g>
+
+  <!-- 太阳光晕（裁剪到地平线以上） -->
+  <g clip-path="url(#skyClip)">
+    <circle id="glow" cx="200" cy="220" r="120" fill="url(#glowGrad)"/>
+  </g>
+
+  <!-- 太阳 -->
+  <g clip-path="url(#skyClip)">
+    <circle id="sun" cx="200" cy="240" r="34" fill="url(#sunGrad)"/>
+  </g>
+
+  <!-- 地面/海面 -->
+  <rect x="0" y="220" width="400" height="80" fill="url(#seaGrad)"/>
+  <!-- 地平线高光 -->
+  <rect id="horizonLine" x="0" y="219" width="400" height="2" fill="#ffcf8a" opacity="0"/>
+
+  <!-- 阳光倒影（海面上） -->
+  <g id="reflection" opacity="0">
+    <rect x="185" y="224" width="30" height="4" rx="2" fill="#ffd75e" opacity="0.7"/>
+    <rect x="190" y="234" width="20" height="3" rx="1.5" fill="#ffd75e" opacity="0.5"/>
+    <rect x="193" y="244" width="14" height="3" rx="1.5" fill="#ffd75e" opacity="0.35"/>
+    <rect x="196" y="254" width="8"  height="2" rx="1"   fill="#ffd75e" opacity="0.2"/>
+  </g>
+
+  <!-- 山丘剪影 -->
+  <path id="hill" d="M0,220 Q60,185 130,215 T260,212 T400,218 L400,220 Z" fill="#0b1224"/>
+</svg>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------- 工具函数 ----------
+  function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+  function lerp(a,b,p){ return a + (b - a) * p; }
+  function smooth(p){ p = clamp(p,0,1); return p*p*(3-2*p); }
+  function subProgress(t, start, end){
+    return clamp((t - start) / (end - start), 0, 1);
+  }
+  // 颜色插值（hex -> hex）
+  function lerpColor(c1, c2, p){
+    p = clamp(p,0,1);
+    var a = hexToRgb(c1), b = hexToRgb(c2);
+    var r = Math.round(lerp(a[0],b[0],p));
+    var g = Math.round(lerp(a[1],b[1],p));
+    var bl = Math.round(lerp(a[2],b[2],p));
+    return "rgb(" + r + "," + g + "," + bl + ")";
+  }
+  function hexToRgb(hex){
+    hex = hex.replace("#","");
+    if(hex.length === 3){
+      hex = hex[0]+hex[0]+hex[1]+hex[1]+hex[2]+hex[2];
+    }
+    return [
+      parseInt(hex.slice(0,2),16),
+      parseInt(hex.slice(2,4),16),
+      parseInt(hex.slice(4,6),16)
+    ];
+  }
+
+  // ---------- 元素引用 ----------
+  var skyTop = document.getElementById("skyTop");
+  var skyMid = document.getElementById("skyMid");
+  var skyBot = document.getElementById("skyBot");
+  var seaTop = document.getElementById("seaTop");
+  var seaBot = document.getElementById("seaBot");
+  var sun     = document.getElementById("sun");
+  var glow    = document.getElementById("glow");
+  var glowIn  = document.getElementById("glowIn");
+  var stars   = document.getElementById("stars");
+  var hill    = document.getElementById("hill");
+  var horizon = document.getElementById("horizonLine");
+  var refl    = document.getElementById("reflection");
+
+  // 颜色配置：暗 -> 亮
+  var COL = {
+    skyTopDark:  "#0a0f2b", skyTopLit:  "#7ec8f5",
+    skyMidDark:  "#1a2340", skyMidLit:  "#a8dcff",
+    skyBotDark:  "#2b2f4a", skyBotLit:  "#ffd9a0",
+    seaTopDark:  "#101830", seaTopLit:  "#3f7fb8",
+    seaBotDark:  "#050810", seaBotLit:  "#

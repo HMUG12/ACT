@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <!-- 样例 2（应被判定「动画无变化」）：复刻 2026-12-28 POC 报出的 Qwen3-VL 缺陷形态
+       （@keyframes 里用 cx 做 CSS 动画）。
+       ⚠ 本次复现的结论与 POC 记录不同：Chromium 里 cx 是可动画 CSS 几何属性
+         （unitless 也能动，见 README「已知局限」），所以「cx 不能动画」不是真因。
+       这里保留原始 keyframes 文本，但把动画挂在 <g> 上 —— <g> 没有 cx 几何属性，
+       动画对象存在（getAnimations() 计数 1）、画面却零变化。
+       这正是工具链要抓的缺陷类：确定性/可 seek 全过，但动画根本没跑。 -->
+  <style>
+    @keyframes slide {
+      0%   { cx: 50; }
+      100% { cx: 350; }
+    }
+    #wrap { animation: slide 3s linear infinite; }
+  </style>
+  <rect width="800" height="600" fill="#fdf6f5"/>
+  <text x="60" y="78" font-family="sans-serif" font-size="32" fill="#3a1414">小球应当从左走到右</text>
+  <text x="60" y="112" font-family="sans-serif" font-size="18" fill="#8a5a5a">如果它一动不动，动画就是坏的</text>
+  <g id="wrap">
+    <circle id="dot" cx="50" cy="300" r="36" fill="#d93025"/>
+  </g>
+</svg>

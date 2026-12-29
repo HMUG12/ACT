@@ -1,0 +1,198 @@
+{
+  "input": "data/memore-d1/viscode/viscode_html.jsonl",
+  "sampled": 20,
+  "usable": 9,
+  "rate": 0.45,
+  "status_dist": {
+    "pass": 9,
+    "fail": 11
+  },
+  "gate_fail_dist": {
+    "layout_violation": 6,
+    "render_success": 5
+  },
+  "results": [
+    {
+      "uuid": "c27a8c0a123d476c9c2016dbf1437769",
+      "status": "pass",
+      "usable": true,
+      "failed_gates": [],
+      "aux_failed": [],
+      "code_len": 5080
+    },
+    {
+      "uuid": "aeed2d882ff348af86eb7a43ac35634b",
+      "status": "pass",
+      "usable": true,
+      "failed_gates": [],
+      "aux_failed": [],
+      "code_len": 5580
+    },
+    {
+      "uuid": "4a428295fddc4f4db58a51dce784e421",
+      "status": "fail",
+      "usable": false,
+      "failed_gates": [
+        "layout_violation"
+      ],
+      "aux_failed": [],
+      "code_len": 3040
+    },
+    {
+      "uuid": "5fa061e11d874715b9b1b2035b5570dc",
+      "status": "fail",
+      "usable": false,
+      "failed_gates": [
+        "render_success"
+      ],
+      "aux_failed": [],
+      "code_len": 1710
+    },
+    {
+      "uuid": "ea7fdbad7a39400e9b29cf3931a94975",
+      "status": "fail",
+      "usable": false,
+      "failed_gates": [
+        "render_success"
+      ],
+      "aux_failed": [],
+      "code_len": 919
+    },
+    {
+      "uuid": "93aa44b81b294309bb3347e03787a999",
+      "status": "fail",
+      "usable": false,
+      "failed_gates": [
+        "render_success"
+      ],
+      "aux_failed": [],
+      "code_len": 1130
+    },
+    {
+      "uuid": "c95142ce79f24245978b280a1c16d572",
+      "status": "fail",
+      "usable": false,
+      "failed_gates": [
+        "render_success"
+      ],
+      "aux_failed": [],
+      "code_len": 2840
+    },
+    {
+      "uuid": "dadd9b533a7f4925b930cfdc6017e4fb",
+      "status": "fail",
+      "usable": false,
+      "failed_gates": [
+        "layout_violation"
+      ],
+      "aux_failed": [],
+      "code_len": 4691
+    },
+    {
+      "uuid": "db1eb47b4d0d4eddad19035848aa624d",
+      "status": "pass",
+      "usable": true,
+      "failed_gates": [],
+      "aux_failed": [],
+      "code_len": 1226
+    },
+    {
+      "uuid": "509f5fce8dfb4142b59696efff949870",
+      "status": "fail",
+      "usable": false,
+      "failed_gates": [
+        "layout_violation"
+      ],
+      "aux_failed": [],
+      "code_len": 3419
+    },
+    {
+      "uuid": "4dbffc9775c84c09b9e96bdf87ee9c5a",
+      "status": "fail",
+      "usable": false,
+      "failed_gates": [
+        "layout_violation"
+      ],
+      "aux_failed": [],
+      "code_len": 5177
+    },
+    {
+      "uuid": "f9379cfce416496592f41de8547098e2",
+      "status": "fail",
+      "usable": false,
+      "failed_gates": [
+        "render_success"
+      ],
+      "aux_failed": [],
+      "code_len": 1646
+    },
+    {
+      "uuid": "ed40d449aa5345cf92b399c80be7cd1b",
+      "status": "pass",
+      "usable": true,
+      "failed_gates": [],
+      "aux_failed": [],
+      "code_len": 4926
+    },
+    {
+      "uuid": "9d4ed767b8f2492d8182227e91310b61",
+      "status": "pass",
+      "usable": true,
+      "failed_gates": [],
+      "aux_failed": [],
+      "code_len": 4167
+    },
+    {
+      "uuid": "3d108b12503848d09cb5536df664d078",
+      "status": "pass",
+      "usable": true,
+      "failed_gates": [],
+      "aux_failed": [],
+      "code_len": 5397
+    },
+    {
+      "uuid": "b0c35a69857048ee96581ad2727a5be6",
+      "status": "fail",
+      "usable": false,
+      "failed_gates": [
+        "layout_violation"
+      ],
+      "aux_failed": [],
+      "code_len": 828
+    },
+    {
+      "uuid": "6c2e2e185c244a6ea2370e5c0c0e3724",
+      "status": "fail",
+      "usable": false,
+      "failed_gates": [
+        "layout_violation"
+      ],
+      "aux_failed": [],
+      "code_len": 6097
+    },
+    {
+      "uuid": "ed0c3a6b5e9b4bff9f39b183027a2d8c",
+      "status": "pass",
+      "usable": true,
+      "failed_gates": [],
+      "aux_failed": [],
+      "code_len": 2479
+    },
+    {
+      "uuid": "6f8618456ccd4a76a97a4768696bce9c",
+      "status": "pass",
+      "usable": true,
+      "failed_gates": [],
+      "aux_failed": [],
+      "code_len": 5099
+    },
+    {
+      "uuid": "ed178905d84c47ae8d4b8cbeb1667727",
+      "status": "pass",
+      "usable": true,
+      "failed_gates": [],
+      "aux_failed": [],
+      "code_len": 6071
+    }
+  ]
+}

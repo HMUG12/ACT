@@ -1,0 +1,70 @@
+{
+  "note": "各模型免费额度总账；脚本每次跑完自动累加。白名单见合规报告 v4。",
+  "models": {
+    "qwen4-max": {
+      "free_quota": 1000000,
+      "used_tokens": 961894,
+      "calls": 216,
+      "n_ok": 115,
+      "n_fail": 104,
+      "runs": [
+        {
+          "prompt_tokens": 15732,
+          "completion_tokens": 225551,
+          "calls": 63,
+          "n_ok": 43,
+          "n_fail": 20,
+          "start": "10:01:02",
+          "end": "10:40:47"
+        },
+        {
+          "prompt_tokens": 24214,
+          "completion_tokens": 414423,
+          "calls": 99,
+          "n_ok": 58,
+          "n_fail": 41,
+          "start": "10:43:09",
+          "end": "11:51:40"
+        },
+        {
+          "prompt_tokens": 21676,
+          "completion_tokens": 260298,
+          "calls": 54,
+          "n_ok": 14,
+          "n_fail": 43,
+          "start": "11:52:58",
+          "end": "12:33:28"
+        }
+      ]
+    },
+    "deepseek-v4-pro": {
+      "free_quota": 358313,
+      "used_tokens": 281424,
+      "billing": "pay_as_you_go",
+      "calls": 70,
+      "n_ok": 41,
+      "n_fail": 37,
+      "runs": [
+        {
+          "prompt_tokens": 7456,
+          "completion_tokens": 100857,
+          "calls": 24,
+          "n_ok": 11,
+          "n_fail": 13,
+          "start": "12:42:43",
+          "end": "12:59:49"
+        },
+        {
+          "prompt_tokens": 20041,
+          "completion_tokens": 153070,
+          "calls": 46,
+          "n_ok": 30,
+          "n_fail": 24,
+          "start": "13:00:28",
+          "end": "13:34:13"
+        }
+      ]
+    }
+  },
+  "updated_at": "2026-12-29 13:34:13"
+}

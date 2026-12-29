@@ -1,0 +1,4002 @@
+[
+ {
+  "id": "empathy_val_000000",
+  "prompt": "Today,as i was leaving for work in the morning,i had a tire burst in the middle of a busy road. That scared the hell out of me!",
+  "coarse": "fear",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000001",
+  "prompt": "Are you fine now?",
+  "coarse": "fear",
+  "reply": "I am not sure, I will be a good job. I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do well. I will be a good job. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000002",
+  "prompt": "Yeah,i'm doing alright now, but with minor injuries.",
+  "coarse": "fear",
+  "reply": "I am sure it will be a good time. I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000003",
+  "prompt": "Cool :) Is your car damaged a lot?",
+  "coarse": "fear",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000004",
+  "prompt": "A few weeks ago, I was walking through my hallway, minding my own business, when all of a sudden a hand reached out from under a table and grabbed my ankle. I was so suprised. I thought i was got. Turns out, it was my son.",
+  "coarse": "surprise",
+  "reply": "Oh no, that's a good idea. I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000005",
+  "prompt": "That's funny, hope he didn't give you a heart attack.",
+  "coarse": "surprise",
+  "reply": "I am sure he will be a good job. I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000006",
+  "prompt": "I may have let out a scream that will have him question my manhood for the rest of our lives, lol.",
+  "coarse": "surprise",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000007",
+  "prompt": "I'm overly excited because will be flying outside the country for the first time tomorrow.\". Please enter here...",
+  "coarse": "positive",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000008",
+  "prompt": "Wow! That sounds amazing. Where are you going?",
+  "coarse": "positive",
+  "reply": "I am going to be a great job. I am so excited to see him. I am so sorry to hear that. I am not sure I will be a good friend. I am sure you will be a good job. I will",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000009",
+  "prompt": "Traveling to South Africa then to Ghana. Also my first time visiting Africa",
+  "coarse": "positive",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I will be a good job",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000010",
+  "prompt": "One time, I was holding my son over my head, when all of a sudden, he threw up all over my face. I almost cried.",
+  "coarse": "anger",
+  "reply": "Oh no, that's a good idea. I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000011",
+  "prompt": "Thats horrible, hope he is ok.",
+  "coarse": "anger",
+  "reply": "I am sure he will be a good job. I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000012",
+  "prompt": "yeah, he had just drank a bottle, and I was moving him around like an airplane. In retrospect. I deserved it.",
+  "coarse": "anger",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000013",
+  "prompt": "Hello",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000014",
+  "prompt": "Hi, how are you?",
+  "coarse": "positive",
+  "reply": "I am going to be a good job. I am so excited to see him. I am so sorry to hear that. I am not sure I will be a good friend. I am sure you will be a good job. I will",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000015",
+  "prompt": "Im doing great i just wanted to tell you a short story about a time i helped an elderly lady. She was struggling to carry her bags from a trip she had took. I helped her carry them to her door ! Pretty good feeling when you help others",
+  "coarse": "positive",
+  "reply": "I am sure she will be a good job. I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000016",
+  "prompt": "I went to the Kemah boardwalk with my boyfriend. It made me think of times I went vacationing with my family.",
+  "coarse": "sad",
+  "reply": "Oh no, that's a good idea. I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000017",
+  "prompt": "My last vacation went horribly wrongQ!",
+  "coarse": "sad",
+  "reply": "Oh no, did you get hurt? I was so upset about it? I was so upset. I was so scared of him. I was so upset. I was so upset and didn't get hurt. I was so upset. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000018",
+  "prompt": "All I thought about was being at home again and being able to relive those moments.",
+  "coarse": "sad",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000019",
+  "prompt": "My dog died a few years ago after I had my son. It was right around Christmas and I had the dog for fourteen years.",
+  "coarse": "sad",
+  "reply": "Oh no, that's a good idea. I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000020",
+  "prompt": "Im sorry to hear that. I have never had a dog. What was your experience of the dog?",
+  "coarse": "sad",
+  "reply": "I was a very good dog. I was so scared of him. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so upset. I was so upset and",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000021",
+  "prompt": "The dog was there with my throughout my life. He saw me through boyfriends and friends.",
+  "coarse": "sad",
+  "reply": "Oh no, did you get hurt? I was so upset about it. I was so upset. I was so upset and didn't get hurt. I was so upset. I was so upset and didn't get hurt. I was so",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000022",
+  "prompt": "hello",
+  "coarse": "others",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000023",
+  "prompt": "Hello How are you and what is your story chat about today?",
+  "coarse": "others",
+  "reply": "I am so upset about it. I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000024",
+  "prompt": "I locked my keys in my car about a week ago. It was 95 degrees outside and I was at the store getting groceries.",
+  "coarse": "others",
+  "reply": "Oh no, that's a good idea. I'm sure you'll do great! I hope you have a good time! I am sure you will do well. I will be a good job. I am sure you will be a good",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000025",
+  "prompt": "OMG wow.... i hope you got it open quick!",
+  "coarse": "others",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000026",
+  "prompt": "Hello",
+  "coarse": "fear",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000027",
+  "prompt": "Hi, a few months ago, my mother found some stray dogs that were starving, so she told us about them. Of course, we brought the poor babies to our house, a mother dog and her two puppies. My heart went out to them, as their ribs were showing, but they were still so loving and sweet.",
+  "coarse": "fear",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000028",
+  "prompt": "Oh no im so sorry to hear that :/ Thats good that you took them in",
+  "coarse": "fear",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000029",
+  "prompt": "I wanted to let you know recently i saw a younger man helping an old lady who fell to the ground. Its nice to see people helping others",
+  "coarse": "positive",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do great! I will be a good job. I am sure you will do great! I will be a good job. I am sure",
+  "empathic": true,
+  "reason": "emotion-word:great"
+ },
+ {
+  "id": "empathy_val_000030",
+  "prompt": "That is really nice to see... I bet it made you feel good! So sweet.",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000031",
+  "prompt": "yeah it made me feel great :)",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000032",
+  "prompt": "So this one time my grandmother gave me a scooter, it was the best gift ever, I was really happy",
+  "coarse": "positive",
+  "reply": "I am sure you will be fine. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good job.",
+  "empathic": true,
+  "reason": "emotion-word:great"
+ },
+ {
+  "id": "empathy_val_000033",
+  "prompt": "Thats sweet that you remember that, how old were you?",
+  "coarse": "positive",
+  "reply": "I was a very good friend. I was so happy to hear that. I was so happy to hear that. I was so happy to hear that. I was so happy for him. I was so happy to hear that. I was",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000034",
+  "prompt": "I was around 10 years old I think, it was quite a long time ago for me now haha!",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am so sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000035",
+  "prompt": "I wont make you reveal your age! lol :p",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good",
+  "empathic": true,
+  "reason": "emotion-word:great"
+ },
+ {
+  "id": "empathy_val_000036",
+  "prompt": "I was extremely lucky when my girlfriend said she would date me, she is my world now.",
+  "coarse": "positive",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000037",
+  "prompt": "That's wonderful. How long have you guys been dating?",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure I will be a good job. I am so happy for him. I am sure you will do well. I will be a",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000038",
+  "prompt": "We have been together for close to 5 months now, so not very long haha!",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good",
+  "empathic": true,
+  "reason": "emotion-word:great"
+ },
+ {
+  "id": "empathy_val_000039",
+  "prompt": "Time flies by pretty fast. Could be together 10 years from now!",
+  "coarse": "positive",
+  "reply": "I am sure you will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good",
+  "empathic": true,
+  "reason": "emotion-word:great"
+ },
+ {
+  "id": "empathy_val_000040",
+  "prompt": "I started a new job about a month ago and it's going really well.",
+  "coarse": "positive",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000041",
+  "prompt": "congratualtions. what do you do?",
+  "coarse": "positive",
+  "reply": "I am not sure, I will be a good job. I am so sorry to hear that. I am not sure I will be a good job. I am so sorry to hear that. I am not sure I will be a good",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000042",
+  "prompt": "I work in I.T. for the provincial government in Canada :)",
+  "coarse": "positive",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000043",
+  "prompt": "So my friend built a deck and it turned out amazing, I didn't know he had it in him.",
+  "coarse": "positive",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000044",
+  "prompt": "How big was the deck?",
+  "coarse": "positive",
+  "reply": "I was so scared of the dog. I was so scared of him. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so scared of him. I was",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000045",
+  "prompt": "I think its probably about 20 feet by 25 feet? I'm bad at guessing that kind of stuff hah",
+  "coarse": "positive",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000046",
+  "prompt": "My girlfriends really quiet and she tends to scare me a lot.",
+  "coarse": "surprise",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000047",
+  "prompt": "What is scary about what she is doing? I'm not quite understanding what you mean.",
+  "coarse": "surprise",
+  "reply": "I am so sorry to hear that. I am not a good friend. I am so sorry to hear that. I am not a good friend. I am sure you will be a good job. I am sure you will do well.",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000048",
+  "prompt": "Well, when shes dealing with her own personal issues she tends to kind of just vanish, I haven't talked to her in a few days and it's making me worry.",
+  "coarse": "surprise",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000049",
+  "prompt": "I have to fill out forms all day so I scripted a program that does half of it for me and it works really well!",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good",
+  "empathic": true,
+  "reason": "emotion-word:great"
+ },
+ {
+  "id": "empathy_val_000050",
+  "prompt": "Thats great. Did you create the script?",
+  "coarse": "positive",
+  "reply": "I did, I was so upset. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so upset. I was so upset and didn't get hurt. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000051",
+  "prompt": "Yeah, had to google a bit of it but it worked out well.",
+  "coarse": "positive",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000052",
+  "prompt": "I was extremely relieved when I found out my dad beat cancer.",
+  "coarse": "positive",
+  "reply": "Oh no, that's a good idea. I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000053",
+  "prompt": "Thats wonderful news! Its such a nasty disease! How long has he been clear?",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure I will be a good job. I am sure you will do great! I will be a good job. I am sure you",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000054",
+  "prompt": "About 2 years now.",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000055",
+  "prompt": "My girlfriend hasn't talked to me in a few days and I'm struggling to keep it together but I am at the moment.",
+  "coarse": "others",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000056",
+  "prompt": "Have you tried to call her?",
+  "coarse": "others",
+  "reply": "Yes, I was so upset. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so upset and didn't get hurt. I was so upset. I was",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000057",
+  "prompt": "I have, but she's going through a rough time and likes to seclude herself.",
+  "coarse": "others",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000058",
+  "prompt": "My grandma gave me a stone and said it was my birthstone and I hold it very close to my heart now.",
+  "coarse": "sad",
+  "reply": "Oh no, that's a good idea. I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000059",
+  "prompt": "What birthstone is it.",
+  "coarse": "sad",
+  "reply": "I am so sorry to hear that. I am not a good friend. I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000060",
+  "prompt": "It is amethyst.",
+  "coarse": "sad",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000061",
+  "prompt": "I play some competitive video games and I think I'm pretty good at one of them.",
+  "coarse": "positive",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000062",
+  "prompt": "I love to play Madden.",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am so sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000063",
+  "prompt": "Do you play Madden often?",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do well. I will be a good job. I will be a good job. I am sure you will be a",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000064",
+  "prompt": "I haven't been able to talk to my girlfriend in a few days and it's making me quite sad.",
+  "coarse": "sad",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000065",
+  "prompt": "Where is she?",
+  "coarse": "sad",
+  "reply": "I am so sorry to hear that. I am not a good friend. I am so sorry to hear that. I am not a good friend. I am sure you will be a good job. I am so sorry to hear that.",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000066",
+  "prompt": "She's in the same city as me, but she's going through a hard time and has decided to seclude herself so I can't reach her.",
+  "coarse": "sad",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000067",
+  "prompt": "My daughter is very smart. She learns things really quickly.",
+  "coarse": "positive",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000068",
+  "prompt": "Thats great.",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will be a good job. I am sure you will do great! I will be a good job. I am sure you",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000069",
+  "prompt": "Yes, she picks up on things that I didn't even think she knew about.",
+  "coarse": "positive",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000070",
+  "prompt": "I can't believe how big the waves are. Hurricane Chris amped up my summer.",
+  "coarse": "positive",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000071",
+  "prompt": "Did you stay and ride it out? I bet it was quite a thing to see!",
+  "coarse": "positive",
+  "reply": "I was so upset at all. I was so scared of the dog. I was so scared of him. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000072",
+  "prompt": "Yes, I've been surfing for ever. Only three of us in the water.",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000073",
+  "prompt": "That must be so much fun. I have never surfed but love to be on a boat.",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000074",
+  "prompt": "You are never to old to start. I'm teaching my mate and he is 70 I think. Hopefully I have a boat soon.'",
+  "coarse": "positive",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000075",
+  "prompt": "I usually hate to ask for help, so when my friends all surprised me by taking turns bringing us meals for 2 weeks after my 4th child was born I was blown away. I was so relieved to have help.",
+  "coarse": "positive",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000076",
+  "prompt": "Wow, 4 children my first is on the way and I'm freaking out. You must have great friends.",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000077",
+  "prompt": "That is so exciting, congratulations! We moved 17 hours away from family, so having a great group of friends is really important to us.",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000078",
+  "prompt": "Thank You. That is our next step we are moving from NYC to Miami after the baby. How can we find friends like yours?",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be a good job. I will",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000079",
+  "prompt": "Get involved in something. Church, a social club for interests you are in. I don't recommend parent groups, for some reason they get really nasty. Just find a way to connect with people. Having children is so much harder without a support system!",
+  "coarse": "positive",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000080",
+  "prompt": "I went to this thing called a Paint Night and I ended up making an okay looking painting",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good",
+  "empathic": true,
+  "reason": "emotion-word:great"
+ },
+ {
+  "id": "empathy_val_000081",
+  "prompt": "That sounds fun, I was never any good at painting",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000082",
+  "prompt": "I am not either, but they had an instructor to follow along to! :)",
+  "coarse": "positive",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000083",
+  "prompt": "That Jerk, Did'nt even wave when he cut me off.",
+  "coarse": "anger",
+  "reply": "I was so upset and I was so upset. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so upset. I was so scared of him. I was",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000084",
+  "prompt": "I wish I had a rubber bumper to ram those people with!",
+  "coarse": "anger",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I will be a good job",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000085",
+  "prompt": "After the Apocalypse I'll just ran them off the road. To make things worse he was in a Horse and Buggy.",
+  "coarse": "anger",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000086",
+  "prompt": "That is terrible, he could have hurt the horse!",
+  "coarse": "anger",
+  "reply": "I am sure he will be a good job. I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000087",
+  "prompt": "So I got a new job recently, and I got my first paycheck and it was pretty good compared to what I was expecting!",
+  "coarse": "positive",
+  "reply": "Oh no, that's a good idea! I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000088",
+  "prompt": "Nice, congratulations. How are you liking the new job itself?",
+  "coarse": "positive",
+  "reply": "I am not sure, I will be a good job. I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do great! I will be a good job. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000089",
+  "prompt": "It's pretty good so far, I think I'm gonna like it for the long haul!",
+  "coarse": "positive",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do great! I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": true,
+  "reason": "emotion-word:great"
+ },
+ {
+  "id": "empathy_val_000090",
+  "prompt": "When I was a little girl, our cat ran away and was gone so long we didn't think he would come home so we adopted another kitten.",
+  "coarse": "surprise",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000091",
+  "prompt": "Thats sad, hopefully the new cat got to live a long and full life with you",
+  "coarse": "surprise",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will be a good job. I am sure you will do great! I will be a good job. I am sure you",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000092",
+  "prompt": "Well, we had a funny twist. The same day we brought the new kitten home, or old cat showed up. We kind of thought maybe he was hanging out close to home and was mad that we replaced him.",
+  "coarse": "surprise",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000093",
+  "prompt": "I really liked having my mom here. She helped with the kids but then when she left I missed it.",
+  "coarse": "sad",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000094",
+  "prompt": "I can imagine! That extra set of hands -- and a person you can *trust* -- that's the best!",
+  "coarse": "sad",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000095",
+  "prompt": "Yes, the kids really missed her when she left. It took us a while to get back to the normal around here.",
+  "coarse": "sad",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000096",
+  "prompt": "This one time I spent an entire hour waiting for food at dennys.",
+  "coarse": "positive",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000097",
+  "prompt": "An hour? Damn for somewhere as meh as Denny's that really isn't worth it.",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am sure it will be a good job. I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000098",
+  "prompt": "Its really not, the foods not worth that long of a wait.",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000099",
+  "prompt": "I went to a nice work dinner with my husband. I can't get over how stupid I made myself look.",
+  "coarse": "others",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I am sure you will do",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000100",
+  "prompt": "Oh really? What happened that made you look bad?",
+  "coarse": "others",
+  "reply": "I was a very good friend. I was so scared of him. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so scared of him. I was so",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000101",
+  "prompt": "I went to the bathroom real fast before we went into the dining room. I tucked my dress into my panty hose and didn't even notice. I walked past everyone with my underwear showing. I'm sure I'll laugh about it... someday.",
+  "coarse": "others",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000102",
+  "prompt": "A lady was having issues with a program on her computer, and I solved it with no problems!",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time.",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000103",
+  "prompt": "That's awesome! My experience was quite opposite as I sat waiting in the dentist chair for a 2 1/2 hour procedure!",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000104",
+  "prompt": "That sounds unpleasant, did you get in afterwards?",
+  "coarse": "positive",
+  "reply": "I was a good feeling. I was so upset at him. I was so upset. I was so scared of him. I was so upset. I was so upset and didn't get hurt. I was so upset. I was so",
+  "empathic": true,
+  "reason": "kw:4"
+ },
+ {
+  "id": "empathy_val_000105",
+  "prompt": "I'm so angry they end up charging me 255 in charges that did not belong to me.",
+  "coarse": "anger",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000106",
+  "prompt": "Yeah, that is pretty annoying to have happen.",
+  "coarse": "anger",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000107",
+  "prompt": "I called them and did not hold back.",
+  "coarse": "anger",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000108",
+  "prompt": "Good man! That is your money and they just wanna snatch from you.",
+  "coarse": "anger",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000109",
+  "prompt": "My friend was telling me about teaching jobs to apply for. I didn't get hired, but she got one right off the bat!",
+  "coarse": "others",
+  "reply": "Oh no, that's a good idea. I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000110",
+  "prompt": "It sounds like you're happy for her, which is commendable given you didn't get hired. Were you very disappointed?",
+  "coarse": "others",
+  "reply": "I was so upset. I was so scared of the dog. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so upset. I was so upset and didn",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000111",
+  "prompt": "I was kind of envious that she got the job and I didn't because it seemed like I was more qualified than she was.",
+  "coarse": "others",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000112",
+  "prompt": "My girlfriend has some mental health issues and sometimes ends up in the hospital, and I go and see her as often as I can.",
+  "coarse": "positive",
+  "reply": "I am sure she will be a good job. I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000113",
+  "prompt": "I'm so sorry about that. It sounds like you're doing your best to be supportive.",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000114",
+  "prompt": "Thanks, I am definitely trying to be as supportive as I can, she's my world.",
+  "coarse": "positive",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000115",
+  "prompt": "I love going to places that I explored and play at as a child. Every time I go, I always feel super nostalgic.",
+  "coarse": "sad",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I am sure you will do",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000116",
+  "prompt": "I am very nostalgic too, that must be a fun time!",
+  "coarse": "sad",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000117",
+  "prompt": "Yes, until you realize that it was 20 years since you played there, and you start feeling old",
+  "coarse": "sad",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000118",
+  "prompt": "I hope this doesn't make me sound like a horrible boyfriend, but when my girlfriend first moved into my house, I felt very apprehensive towards the move at first. I was used to it being one way, and she was changing everything. Took some getting used to.",
+  "coarse": "fear",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000119",
+  "prompt": "I'm sure it did! It's not easy to have to adapt to another person's habits.",
+  "coarse": "fear",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000120",
+  "prompt": "I know. It caused some tension the first week or so. I had to take a deep breath, and realize its just things, and it was just me being reluctant to change.",
+  "coarse": "fear",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000121",
+  "prompt": "I always hate thinking that my son is getting old. Just like a few days ago, I was looking at some of my sons old clothes, and it made me very sentimental. I never want him to get old on me.",
+  "coarse": "sad",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000122",
+  "prompt": "I believe you are really sad although it's a fact of life",
+  "coarse": "sad",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000123",
+  "prompt": "Yes. You get to see them change and grow. It makes it all worth it.",
+  "coarse": "sad",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000124",
+  "prompt": "I love a good surprise like anyone else; however, when my girlfriend waited until 8 pm on my birthday to tell me happy birthday and give me a present, I was caught off guard. I thought she had forgot.",
+  "coarse": "surprise",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000125",
+  "prompt": "Maybe she did and remembered last minute. You should ask her!",
+  "coarse": "surprise",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000126",
+  "prompt": "She remembered but was trying to draw it out to make me think that she had forgot. I should have known because I made her wait until 10 pm on her birthday.",
+  "coarse": "surprise",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000127",
+  "prompt": "I work two full time jobs and he stays at home all day, Not Fair!",
+  "coarse": "others",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000128",
+  "prompt": "Is he a stay at home father, or does he just not want to work?",
+  "coarse": "others",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000129",
+  "prompt": "He's 20 he just wants to party and sleep.",
+  "coarse": "others",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000130",
+  "prompt": "I am sorry to hear that. Maybe as he gets older he will get his priorities in order and see how hard you work.",
+  "coarse": "others",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000131",
+  "prompt": "So the other day was my 23rd Birthday! I had no idea what my friends had planned but i walked into a room, a room which i thought was empty as the lights were all off, and all my friends jumped out and yelled happy birthday! It was such a shock, and felt so nice to have people who cared deeply about me provide me with such an experience!",
+  "coarse": "surprise",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000132",
+  "prompt": "Must of been pretty surprised, Also great to have friends like that.",
+  "coarse": "surprise",
+  "reply": "I was so upset at him. I was so upset and I was so upset. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so upset. I was",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000133",
+  "prompt": "It really was! They even had my favorite kind of cake, chocolate mousse from my favorite bakery!",
+  "coarse": "surprise",
+  "reply": "Oh, that's awesome. I hope you have a good time! I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000134",
+  "prompt": "That must of just made everything even better!",
+  "coarse": "surprise",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000135",
+  "prompt": "I'm thrilled. I got a raise!",
+  "coarse": "surprise",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000136",
+  "prompt": "That is a great news. You surely have done a great job.",
+  "coarse": "surprise",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000137",
+  "prompt": "Best Ever. I didn't have a clue I was going to get it. I just walked in and boom got a raise.",
+  "coarse": "surprise",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000138",
+  "prompt": "You are very lucky",
+  "coarse": "surprise",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000139",
+  "prompt": "Have you seen the film \"within\" on netflix? The other night my boyfriend and i watched it and I had trouble sleeping afterwards, it was pretty creepy!",
+  "coarse": "fear",
+  "reply": "I am sure it will be a good time. I am so sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000140",
+  "prompt": "No I haven't actually, I recently just canceled my netflix service! I have been thinking about resubscribing though.",
+  "coarse": "fear",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000141",
+  "prompt": "Why did you cancel your subscription? If you ever re-subscribe i would definetly recommend checking out \"within\"!",
+  "coarse": "fear",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000142",
+  "prompt": "I spilt wed wine on my moms red carpet and blamed it on the cat",
+  "coarse": "others",
+  "reply": "Oh no, that's a good idea! I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000143",
+  "prompt": "Was the color of red that different to show on the red carpet?",
+  "coarse": "others",
+  "reply": "Yes, I was so happy to see him. I was so happy to see him. He was so happy to hear that he was a good friend. He was a good friend and he was very happy for him. He was so happy",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000144",
+  "prompt": "Very! It was a dark maroon stain.",
+  "coarse": "others",
+  "reply": "I am sure it will be a good time. I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000145",
+  "prompt": "My wife is angry and I don't know what to say. My anniversary was yesterday and I had no clue!",
+  "coarse": "others",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000146",
+  "prompt": "Argh! That's tough! Have you been able to come from a place of authentic apology? It can be easy to be defensive in those situations, which of course only makes it worse!",
+  "coarse": "others",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000147",
+  "prompt": "I'm still working on it. she has has not given me much of a chance.",
+  "coarse": "others",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000148",
+  "prompt": "What's your approach? Does humor ever work....? You know, like wearing a dunce cap while holding a huge bouquet of flowers? Or going John Cusack and holding a boombox overhead, playing \"your\" song?",
+  "coarse": "others",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000149",
+  "prompt": "So the other night my boyfriend and I were out socializing at a networking event and another woman went up to him and touched his arm I coudn't help but feel a little envious even though he pulled away.",
+  "coarse": "others",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000150",
+  "prompt": "You should not be so insecure like that.",
+  "coarse": "others",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000151",
+  "prompt": "Its not about insecurity!",
+  "coarse": "others",
+  "reply": "I am sure it will be a good job. I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000152",
+  "prompt": "Have you ever been to Las Vegas?",
+  "coarse": "positive",
+  "reply": "Yes, I was so upset. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so upset.",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000153",
+  "prompt": "yes, several times.The place is magical.",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000154",
+  "prompt": "I'm actually going for the first time in my adult life this fall! I'm really excited!",
+  "coarse": "positive",
+  "reply": "I am sure you will be a great time! I am so happy for you! I am so happy for you! I am so happy for you! I am so happy for you! I will be a good time! I am sure",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000155",
+  "prompt": "I was thinking about my boyfriends wedding proposal the other night, it had left me in absolute shock. I did not expect him to get down on one knee and propose.",
+  "coarse": "surprise",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000156",
+  "prompt": "Why. Did you started dating recently or something",
+  "coarse": "surprise",
+  "reply": "I was so upset at him. I was so upset and didn't get hurt. I was so upset. I was so upset and didn't get hurt. I was so upset. I was so upset and didn't get hurt. I",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000157",
+  "prompt": "No we'd been dating a very long time but he was never the traditional kind. Never wanted an official ceremony but after meeting me i guess it all changed!",
+  "coarse": "surprise",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000158",
+  "prompt": "I'm one of the best surfers that has ever hit the beach. I ride giants.",
+  "coarse": "positive",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I will be a good job",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000159",
+  "prompt": "Really?? are you famous then? What is your name?",
+  "coarse": "positive",
+  "reply": "I am going to be a good job. I am so excited to see him. I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do well. I will be a",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000160",
+  "prompt": "Yes, you can google me.",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000161",
+  "prompt": "Are you still competing on a professional level?",
+  "coarse": "positive",
+  "reply": "I am not sure, I will be a good job. I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do great! I will be a good job. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000162",
+  "prompt": "I can't believe the bottom of the bag ripped and my wonderful taco's covered the ground. I'm sure my face was bright red with anger.",
+  "coarse": "anger",
+  "reply": "Oh no, that's a good idea. I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000163",
+  "prompt": "NOT THE TACOS!!!! Seriously, I can understand how frustrating that is. Especially when you have the taste for something.....then gone!",
+  "coarse": "anger",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000164",
+  "prompt": "It's not like I could back in. I waited in line 20 minutes and had been looking forward to them all day. I had to skip lunch due to work being busy. I'm still mad.",
+  "coarse": "anger",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000165",
+  "prompt": "Even worse. I'm so sorry. What did you do instead?",
+  "coarse": "anger",
+  "reply": "I was a very good friend. I was so scared of him. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so upset. I was so upset and",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000166",
+  "prompt": "A bowl of dry cereal.",
+  "coarse": "anger",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000167",
+  "prompt": "Laughing *and* crying for you! Next time!",
+  "coarse": "anger",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000168",
+  "prompt": "Text time I'm going to treat those sweet fatty taco's like the baby of Jesus. I get heated up just thinking of it.",
+  "coarse": "anger",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I will be a good job",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000169",
+  "prompt": "Have you ever participated in any races, half or full marathons?",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do great! I will",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000170",
+  "prompt": "I have not! I used to run a lot for soccer practices. Have you?",
+  "coarse": "positive",
+  "reply": "Yes, I was so upset. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so upset and didn't get hurt. I was so upset. I was",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000171",
+  "prompt": "I have not either! My best friend recently recovered from a broken leg and just completed her first full marathon, it was inspirational!",
+  "coarse": "positive",
+  "reply": "Oh no, that's a good idea! I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000172",
+  "prompt": "I am not afraid to admit this: I am 32 and afraid of the dark. The other day, my electricity went out due to a storm. It was dark, I couldn't find my phone or a light, so I screamed for my girlfriend to wake up. Am I embarrassed to say that, not at all, lol",
+  "coarse": "fear",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000173",
+  "prompt": "hahaha thats funny why are you still afraid of the dark?",
+  "coarse": "fear",
+  "reply": "I am not sure, I can't wait to see him. I am so upset about it. I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do great! I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000174",
+  "prompt": "I am not scared of the dark. I am just scared of the things in the dark. And the ironic thing is, I don't even believe in the supernatural, so I am scared of the dark to just be scared of it, I think.",
+  "coarse": "fear",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000175",
+  "prompt": "OOO so you think something else is hiding in the dark and that's why your scared?",
+  "coarse": "fear",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000176",
+  "prompt": "Before I applied at Inline I really did some background research on the company and what all they were involved in.",
+  "coarse": "positive",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure",
+  "empathic": true,
+  "reason": "emotion-word:great"
+ },
+ {
+  "id": "empathy_val_000177",
+  "prompt": "That's probably the best thing to do before you go to work for a place. Were you happy with your results?",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good friend. I am sure you will be a good job. I am sure you will do well. I will be a good job. I will be a",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000178",
+  "prompt": "I was! It ended up securing me the job because the company itself is small so the CEO and interviewer were really impressed..",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good",
+  "empathic": true,
+  "reason": "emotion-word:great"
+ },
+ {
+  "id": "empathy_val_000179",
+  "prompt": "Sometimes it's the extra step someone is willing to do that will make it. Good for you!",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will be a good job. I am sure you will do great! I will be a good job. I am sure you",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000180",
+  "prompt": "My husband hangs steel and the last time he had to go work in another state I felt really lost and alone for a bit.",
+  "coarse": "sad",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000181",
+  "prompt": "I feel the same way when I'm away from my cat. Does he have to travel a lot for work?",
+  "coarse": "sad",
+  "reply": "Yes, he is a good friend. I am so happy for him. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000182",
+  "prompt": "Sometimes he does. Lately there hasn't been any local work so he has had to go out of state and its just too far to come back.",
+  "coarse": "sad",
+  "reply": "I am sure he will be a good job. I am so sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000183",
+  "prompt": "Maybe one day if you have the time, you can pay him a surprise visit.",
+  "coarse": "sad",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000184",
+  "prompt": "I made it on time to the bus stop.",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000185",
+  "prompt": "That is good. Where you running late",
+  "coarse": "positive",
+  "reply": "I am not sure, I am not sure I will be a good job. I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do great! I will be a good",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000186",
+  "prompt": "I was running late and so did the bus.",
+  "coarse": "positive",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000187",
+  "prompt": "So I kind of ate the last piece of pizza that we had and I didn't know Tom wanted it... Feeling kinda bad.",
+  "coarse": "others",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000188",
+  "prompt": "I don't think you should feel bad, you didn't know!",
+  "coarse": "others",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will be a good job. I am sure you will do great! I will be a good job. I am sure you",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000189",
+  "prompt": "Yeah but he just seemed so disappointed when he came home for lunch.",
+  "coarse": "others",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000190",
+  "prompt": "I'm sure he will be okay. Maybe you can make it up to him.",
+  "coarse": "others",
+  "reply": "I am sure he will be a good job. I am so sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000191",
+  "prompt": "I should probably just buy him another pizza soon.",
+  "coarse": "others",
+  "reply": "I am sure he will be a good job. I am so sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000192",
+  "prompt": "I will start off saying I hate the water! I can't stand being in it; however, that changed last week when I took my son to his first pool. His joy erased all my hatred for water.",
+  "coarse": "positive",
+  "reply": "Oh no, that's a good idea. I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000193",
+  "prompt": "Aw. Children will make us do things we NEVER thought we would (or could) do!",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000194",
+  "prompt": "Yes! I start swimming lessons next week. I have went 32 years without knowing how to swim, and that one visit changed all that.",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000195",
+  "prompt": "Oh today I heard one of Nannie's favorite songs on the radio. It made me really miss our car rides together.",
+  "coarse": "sad",
+  "reply": "I am sure it will be a good time. I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000196",
+  "prompt": "Oh that's so sweet. My grandmother is a great person too and I'm glad to know her.",
+  "coarse": "sad",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000197",
+  "prompt": "She was a lovely lady indeed! I miss our time together a lot especially when I hear the music she used to listen to.",
+  "coarse": "sad",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000198",
+  "prompt": "Do you go visit some place that makes you miss growing up?",
+  "coarse": "sad",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do well. I will be a good job. I will be a good job. I am sure you will be a",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000199",
+  "prompt": "Yes, I love to visit the zoo!",
+  "coarse": "sad",
+  "reply": "I am sure you will be a great job. I am so sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000200",
+  "prompt": "I recently went back to Michigan and got visit my old town and even the High school I had such great times back then.",
+  "coarse": "sad",
+  "reply": "I am sure you will be fine. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good job.",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000201",
+  "prompt": "What were some of your favorite things to do back in highschool?",
+  "coarse": "sad",
+  "reply": "I was a very good friend. I was so scared of him. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so scared of him. I was so",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000202",
+  "prompt": "My mother was always there for me when I was sick, annoyed and sad",
+  "coarse": "positive",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000203",
+  "prompt": "That is wonderful!. It is always nice to have at least one good parent.",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000204",
+  "prompt": "Well my dad too but my mum was so much more, even when I was naughty she was still there.",
+  "coarse": "positive",
+  "reply": "Oh no, that's a good idea. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000205",
+  "prompt": "When I was little I got chased by a large dog and now that I'm much older the feeling is still the same.",
+  "coarse": "fear",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I am sure you will do",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000206",
+  "prompt": "That is bad. Are you still afraid a lot?",
+  "coarse": "fear",
+  "reply": "I am not sure, I will be a good job. I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do great! I will be a good job. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000207",
+  "prompt": "I am, everytime I see a dog, I begin to run the other direction instantly",
+  "coarse": "fear",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do great! I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000208",
+  "prompt": "I actually have no friends, can you believe that? I'm ok with it though.",
+  "coarse": "fear",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000209",
+  "prompt": "wow that's very sad! I am really sorry!",
+  "coarse": "fear",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000210",
+  "prompt": "No, it's not sad. I really like to be alone, as i'm an introvert. I need my space.",
+  "coarse": "fear",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000211",
+  "prompt": "Well I guess if that is something you enjoy. I can't say that I have alot of friends. Mostly my friends are family",
+  "coarse": "fear",
+  "reply": "I am sure you will be a good job. I am so sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000212",
+  "prompt": "Do you ever find it hard to see at night when it's raining?",
+  "coarse": "fear",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do well. I will be a good job. I will be a good job. I am sure you will be a",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000213",
+  "prompt": "Yes I do actually, I was almost in an accident because of rain at night once.",
+  "coarse": "fear",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000214",
+  "prompt": "That's so scary! I am always on edge in those cases. I hydroplaned really bad last time.",
+  "coarse": "fear",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000215",
+  "prompt": "I'm glad you were okay and nothing bad happened.",
+  "coarse": "fear",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000216",
+  "prompt": "I was eating at a restaurant and as I was leaving, an employee there gave me my phone which I had left behind",
+  "coarse": "positive",
+  "reply": "Oh no, that's a good idea! I'm sure you'll do great! I hope you have a great time! I am sure you will do well. I will be a good job. I am sure you will be a good",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000217",
+  "prompt": "Oh that was so nice of them! I bet you were relieved!",
+  "coarse": "positive",
+  "reply": "I was so upset at all. I was so upset at the same time. I was so upset. I was so scared of the dog. I was so scared of him. I was so upset. I was so scared of him.",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000218",
+  "prompt": "I was, it saved me a lot of problems",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000219",
+  "prompt": "I written down my notes on a double sided A4 paper, now I just have to wait for the exam which will begin in the next 5 minutes.",
+  "coarse": "positive",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do great! I will be a good job. I am sure you will do great! I will be a good job. I am sure",
+  "empathic": true,
+  "reason": "emotion-word:great"
+ },
+ {
+  "id": "empathy_val_000220",
+  "prompt": "Okay that's good to know. Hopefully you pass the test and I hope you studied.",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000221",
+  "prompt": "Oh I did, I have been doing it for weeks!",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am so sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000222",
+  "prompt": "An employee who had not been working as long as me received a promotion",
+  "coarse": "others",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000223",
+  "prompt": "Oh no! I'll bet that made you feel terrible!",
+  "coarse": "others",
+  "reply": "I was so upset at him. I was so upset at him. I was so upset. I was so upset. I was so scared of him. I was so upset. I was so upset. I was so upset. I was",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000224",
+  "prompt": "I definitely did not feel appreciated",
+  "coarse": "others",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000225",
+  "prompt": "When that happened to me, even the teacher couldn't stop herself from laughing.",
+  "coarse": "others",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000226",
+  "prompt": "That is hilarious. I bet.",
+  "coarse": "others",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000227",
+  "prompt": "I was so awkward and quiet in school, how about yourself?",
+  "coarse": "others",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000228",
+  "prompt": "Oh my just the opposite LOL",
+  "coarse": "others",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000229",
+  "prompt": "I can't wait to December when my first born arrives into the world. I'm going to make sure they have a great life.",
+  "coarse": "positive",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000230",
+  "prompt": "Oh wow! Congratulations! That is wonderful.",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000231",
+  "prompt": "Thanks I'm stressed, excited and hopeful for the future. Do you have kids?",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do well. I will be a good job. I will be a good job. I am sure you will be a",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000232",
+  "prompt": "I do not yet but hope to one day. I think you will be a great parent!",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000233",
+  "prompt": "I was just speaking with my buddy. He is very over wight and somehow finished a marathon last weekend. Impressive!",
+  "coarse": "positive",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000234",
+  "prompt": "wow yes it is",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000235",
+  "prompt": "I couldn't believe it. Just the day before we were crushing cheese steaks.",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000236",
+  "prompt": "He probably stored that up for his energy for the race",
+  "coarse": "positive",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000237",
+  "prompt": "My friend stayed awake for 36 hours studying for the MCAT!",
+  "coarse": "positive",
+  "reply": "Oh no, that's a good idea! I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000238",
+  "prompt": "Haha oh wow, how was that for them",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000239",
+  "prompt": "she did well actually, i was impressed with how well she managed to do despite lack of sleep!",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000240",
+  "prompt": "I was commuting to work and a driver cut me off",
+  "coarse": "anger",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000241",
+  "prompt": "I hate it when that happens! were you ok?",
+  "coarse": "anger",
+  "reply": "I was a good friend. I was so happy to hear that. I was so happy to hear that. I was so happy to hear that. I was so happy for him. I was so happy to hear that. I was so",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000242",
+  "prompt": "I made it out ok, just so irritating",
+  "coarse": "anger",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000243",
+  "prompt": "I was busy due to work and visited my family for the first time in awhile",
+  "coarse": "positive",
+  "reply": "Oh no, that's a good idea! I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000244",
+  "prompt": "That sounds nice! DId you have fun",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will be a good job. I am sure you will do great! I will be a good job. I am sure you",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000245",
+  "prompt": "It was great, felt refreshing to be around them",
+  "coarse": "positive",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I will be a good job",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000246",
+  "prompt": "I get so annoyed with people who say one thing and do something else. My boss is one of those people. I wish there was just instance that I could be like this is where he annoyed me, but that isn't the case. It happens every day.",
+  "coarse": "anger",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000247",
+  "prompt": "I'm sorry to hear you're having to deal with that",
+  "coarse": "anger",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000248",
+  "prompt": "Yeah, it can get annoying at times. I just stir clear of him when he is around.",
+  "coarse": "anger",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000249",
+  "prompt": "I have an 8 hour shift in the office today but i can't wait to go home to see my boyfriend!",
+  "coarse": "positive",
+  "reply": "Oh no, that's a good idea! I am so sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000250",
+  "prompt": "you will survive, and you have something to look forward to",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will be a good job. I am sure you will do great! I will be a good job. I am sure you",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000251",
+  "prompt": "exactly, it's keeping me going since i'm not feeling to good today!",
+  "coarse": "positive",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good",
+  "empathic": true,
+  "reason": "emotion-word:great"
+ },
+ {
+  "id": "empathy_val_000252",
+  "prompt": "When I was 12, I got ran over by a truck. I was with my older cousin and his car messed up. Since he was my hero, I listened to everything he said, so when he told me to get the truck rolling and jump in. I listened. however, my 12 year old legs didn't make it and got trapped under the truck",
+  "coarse": "fear",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000253",
+  "prompt": "Oh wow that is so scary. I can't believe he asked someone so young to do that.",
+  "coarse": "fear",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000254",
+  "prompt": "Well, he was 17 at the time, so in his defense, he just was being a \"dumb teenager\". My parents never let me go with him again after that though.",
+  "coarse": "fear",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000255",
+  "prompt": "I only got a B- on an assignment i worked really hard on recently, but i'm working even harder now studying to ace the exam!",
+  "coarse": "positive",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000256",
+  "prompt": "Wow! I'm sorry to hear that. Do you think you will get an A this time?",
+  "coarse": "positive",
+  "reply": "I am not sure, I will be a good job. I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do well. I will be a good job. I will",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000257",
+  "prompt": "I do actually!",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time.",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000258",
+  "prompt": "I was inspecting rooms yesterday when I bent down to look under a bed, I felt the back of my pants tear. The hole was the entire back of my pants.",
+  "coarse": "others",
+  "reply": "Oh no, that's a good idea. I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000259",
+  "prompt": "Oh no! I'm so sorry! I hate when that happens!",
+  "coarse": "others",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will be a good job. I am sure you will do great! I will be a good job. I am sure you",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000260",
+  "prompt": "Yes, I have a staff of 30 and I think each one saw me at some point in the day. I have Khaki's on. I had to tape and staple the hole.",
+  "coarse": "others",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000261",
+  "prompt": "Ugh! That's the worst! Too bad you couldn't run home and change!",
+  "coarse": "others",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000262",
+  "prompt": "I had to compose myself and pull over to remove the spider. I'm so thankful that I didn't freak out and crash the car.",
+  "coarse": "fear",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000263",
+  "prompt": "Oh that sounds so scary!",
+  "coarse": "fear",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000264",
+  "prompt": "It was very scary, i'm terrified of spiders. What are you afraid of?",
+  "coarse": "fear",
+  "reply": "I am going to be a great job. I am so excited to see him. I am so upset about it. I am so sorry to hear that. I am not sure I will be a good friend. I am sure you will",
+  "empathic": true,
+  "reason": "kw:3"
+ },
+ {
+  "id": "empathy_val_000265",
+  "prompt": "So as I've gotten older over the last 10 years. I gained 30 pounds. My wife has me on a diet but every night when she goes to bed I have a bowl of ice cream.",
+  "coarse": "others",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000266",
+  "prompt": "Don't even tlak about diets.I miss the times i was young and could eat all i wanted",
+  "coarse": "others",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000267",
+  "prompt": "yea but those times are behind us. Tonight for dinner was a Kale salad. It was gross but I've gotten a dish or rocky road with my name on it later. I do feel bad for lying to her but I need it.",
+  "coarse": "others",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000268",
+  "prompt": "Ugh.So boring.What wrong with being fat.At least they are all happy.",
+  "coarse": "others",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000269",
+  "prompt": "Did you ever attend college? I just completed my bachelor's degree and I'm feeling really good about my future!",
+  "coarse": "positive",
+  "reply": "I am sure you will be fine. I am so sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000270",
+  "prompt": "Yes, I have an Associate's in Nursing.",
+  "coarse": "positive",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure",
+  "empathic": true,
+  "reason": "emotion-word:great"
+ },
+ {
+  "id": "empathy_val_000271",
+  "prompt": "Wow that's great you must enjoy helping others!",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000272",
+  "prompt": "Have you ever felt sandpaper on your bottom? Because that is what the new recycled toilet paper my wife want's us to use feels like.",
+  "coarse": "anger",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000273",
+  "prompt": "Holy smokes! Let me guess, better for the environment?",
+  "coarse": "anger",
+  "reply": "Yes, I am so happy for him. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I will",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000274",
+  "prompt": "yes but in the end it's still paper and still going to the same place. I dream of the day I can enjoy Angel Soft or Charmin again.",
+  "coarse": "anger",
+  "reply": "I am sure you will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000275",
+  "prompt": "You poor soul! I'm all for saving the planet, but you have to draw the line somewhere. I hope you get some relief!",
+  "coarse": "anger",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000276",
+  "prompt": "I scored a 95 on my promotion exam, I was upset that I missed one question.",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good",
+  "empathic": true,
+  "reason": "emotion-word:great"
+ },
+ {
+  "id": "empathy_val_000277",
+  "prompt": "But that is an awesome grade! You should be so proud!!!",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000278",
+  "prompt": "Thank you, I am definitely proud! When was your last exam?",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000279",
+  "prompt": "On the way from work I hit 155 in my VW on the Autobahn. I was well impressed with the car.",
+  "coarse": "positive",
+  "reply": "Oh no, that's a good idea. I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000280",
+  "prompt": "I love the Autobahn.",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000281",
+  "prompt": "I've been faster in my old Audi but this little car is a 4 cylinder and still super fast.",
+  "coarse": "positive",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000282",
+  "prompt": "Yes I use to own an Audio.",
+  "coarse": "positive",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000283",
+  "prompt": "Last weekend I did something big. I finished my first 125 mile Iron man race. I'm still pumped.",
+  "coarse": "positive",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000284",
+  "prompt": "I have never done that, good job.",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000285",
+  "prompt": "That's it was a bucket list item and the hardest thing I have ever done but now I want to do it again.",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000286",
+  "prompt": "You should. When is the next one.",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000287",
+  "prompt": "Last night I was looking at my things I have in a storage locker and found a tub filled with my grandfathers things. The good memories came flooding back.",
+  "coarse": "sad",
+  "reply": "Oh no, that's a good idea. I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000288",
+  "prompt": "Oh wow thats cool.",
+  "coarse": "sad",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000289",
+  "prompt": "Yes, he's been gone 10 years but I still think of him daily. It's strange how someone can make such an impact on someone for so long.",
+  "coarse": "sad",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000290",
+  "prompt": "Thats good you still think of him.",
+  "coarse": "sad",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000291",
+  "prompt": "I went to a school for massage therapy, but I was worried at first that it would be strange to massage people I didn't know.",
+  "coarse": "positive",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I am sure you will do",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000292",
+  "prompt": "Thats cool. Was it hard?",
+  "coarse": "positive",
+  "reply": "I was a good thing to do. I was so upset at him. I was so upset. I was so upset and didn't get hurt. I was so upset. I was so upset and didn't get hurt. I was so",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000293",
+  "prompt": "Some of it was. I had to learn the name, attachment point, and action of every muscle in the body. There are over 800.",
+  "coarse": "positive",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000294",
+  "prompt": "I think I get it from my mom. She would never open the door for uninvited guests.",
+  "coarse": "anger",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000295",
+  "prompt": "What do you get from your mom?",
+  "coarse": "anger",
+  "reply": "I am going to be a good job. I am so excited to see him. I am so sorry to hear that. I am not sure I will be a good friend. I am sure you will be a good job. I will",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000296",
+  "prompt": "Being bothered by uninvited guests",
+  "coarse": "anger",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000297",
+  "prompt": "I don't like uninvited guests either! So annoying!",
+  "coarse": "anger",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I am sure you will do",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000298",
+  "prompt": "My first dog was a dalmatian. We adopted her and then went right to a soccer game before I even had time to play with her.",
+  "coarse": "positive",
+  "reply": "I am sure she will be a good job. I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000299",
+  "prompt": "I love dalmatians.",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good",
+  "empathic": true,
+  "reason": "emotion-word:great"
+ },
+ {
+  "id": "empathy_val_000300",
+  "prompt": "She was a great dog! That game felt so so long though. I had to watch her sitting with my parents while I played.",
+  "coarse": "positive",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000301",
+  "prompt": "How old was she.",
+  "coarse": "positive",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000302",
+  "prompt": "I have a friend who is always complaining. She always has to make it sound like her life is harder than everyone else's.",
+  "coarse": "anger",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000303",
+  "prompt": "Well maybe it is but it could also just be she's spoiled.",
+  "coarse": "anger",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000304",
+  "prompt": "I didn't know her when she was young, so she could be. I think she just likes to be miserable.",
+  "coarse": "anger",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000305",
+  "prompt": "Does she have like some other issues like mentally?",
+  "coarse": "anger",
+  "reply": "I am so sorry to hear that. I am not sure she will be a good job. I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that.",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000306",
+  "prompt": "Have you ever put a pair of shoes on your feet that felt so sweet that made your sole happy?",
+  "coarse": "sad",
+  "reply": "Yes, I was so happy to see him. I was so happy to hear that. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000307",
+  "prompt": "I have a pair of fuzzy slippers that make me feel pretty cozy and happy in.",
+  "coarse": "sad",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000308",
+  "prompt": "yea, I had that but recently my shoes wore out and they no longer make them. I'm so sad!",
+  "coarse": "sad",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000309",
+  "prompt": "That is the worse, you finally find a brand and fit that perfect and they discontinue making them that is the worst, happens to me all the time.",
+  "coarse": "sad",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000310",
+  "prompt": "Yes, I was angry and sad.",
+  "coarse": "sad",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000311",
+  "prompt": "So did you end up finding a shoe that you could live with and that was close to the ones you had, or have you been unsuccessful?",
+  "coarse": "sad",
+  "reply": "I was so upset. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so upset. I was",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000312",
+  "prompt": "I was on lunch and my coworker made me laugh. I pee'ed my self. I felt like I wanted to die.",
+  "coarse": "others",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000313",
+  "prompt": "Wow, did they notice?",
+  "coarse": "others",
+  "reply": "I was a little scared, but I was so scared of the dog. I was so scared of him. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000314",
+  "prompt": "yep, to make it worse I'm the boss. I'm pregnant so I tried to pass it off like the baby was pressing on my bladder.",
+  "coarse": "others",
+  "reply": "Oh no, that's a good idea. I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000315",
+  "prompt": "They will forget about it soon.",
+  "coarse": "others",
+  "reply": "I am sure it will be a good time. I am so sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000316",
+  "prompt": "Becasue of a certain person who worked at the corner grocery I became uneasy to shop there.",
+  "coarse": "fear",
+  "reply": "I am sure you will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I will be a good job",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000317",
+  "prompt": "I am so sorry to hear that. What did they do to make you feel uncomfortable going there?",
+  "coarse": "fear",
+  "reply": "I was a very good dog. I was so scared of him. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so upset. I was so upset and",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000318",
+  "prompt": "They were a friend and customer of mine in a small business and cheated me out of a large sum of money.",
+  "coarse": "fear",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000319",
+  "prompt": "I just found out my new insurance is going to cover my big dental surgery coming up. No more bad jibbers!",
+  "coarse": "positive",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure",
+  "empathic": true,
+  "reason": "emotion-word:great"
+ },
+ {
+  "id": "empathy_val_000320",
+  "prompt": "That is great. That should be good insurance. Are you generaly happy with it?",
+  "coarse": "positive",
+  "reply": "I am not sure, I will be a good job. I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do great! I will be a good job. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000321",
+  "prompt": "Yes, they are covering $4,500 worth of work. I only have to pay $100 total. I can't wait to have good teeth.",
+  "coarse": "positive",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I will be a good job",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000322",
+  "prompt": "That is nice. Good luck with the sugery.",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000323",
+  "prompt": "I have a solo trip coming up. I'm going to Colorado to climb Mt. Elbert Solo. It's the tallest mountain in the united states.",
+  "coarse": "fear",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000324",
+  "prompt": "I love Colorado, my favorite state.",
+  "coarse": "fear",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000325",
+  "prompt": "Yes me two. I used to live in Colorado. I have not been up a mountain that big in years, I'm getting the belly butterfly's.",
+  "coarse": "fear",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000326",
+  "prompt": "I wish I could live there.",
+  "coarse": "fear",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I am sure you will do",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000327",
+  "prompt": "Last weekend I was on a date with a wonderful guy but right after dinner I got bad gas.",
+  "coarse": "others",
+  "reply": "Oh no, that's a good idea. I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000328",
+  "prompt": "Did you fart?",
+  "coarse": "others",
+  "reply": "Yes, I did. I was so upset at him. I was so upset. I was so upset and didn't get hurt. I was so upset. I was so upset and didn't get hurt. I was so upset. I",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000329",
+  "prompt": "It sounded like trumpets were filling the room. He looked like he wanted to puke each and ever time.",
+  "coarse": "others",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000330",
+  "prompt": "Did they smell?",
+  "coarse": "others",
+  "reply": "Yes, I did. I was so upset at him. I was so upset. I was so upset and didn't get hurt. I was so upset. I was so upset and didn't get hurt. I was so upset. I",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000331",
+  "prompt": "We had a hail storm about a month ago. It ruined our roof so we are trying to find a good roofing company to replace it.",
+  "coarse": "fear",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000332",
+  "prompt": "Did anyone get hurt?",
+  "coarse": "fear",
+  "reply": "Yes, I did. I was so upset at him. I was so upset. I was so upset and didn't get hurt. I was so upset. I was so upset and didn't get hurt. I was so upset. I",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000333",
+  "prompt": "No, thank goodness. Just a lot of car and property damage in the area.",
+  "coarse": "fear",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do great! I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000334",
+  "prompt": "My husband just ran a Marathon. He had no training I was blown away by him. True inspiration!",
+  "coarse": "positive",
+  "reply": "I am sorry to hear that. I hope he is a good thing to do. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000335",
+  "prompt": "No training at all! Wow, that's pretty impressive. How far is a marathon?",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be a good job. I will",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000336",
+  "prompt": "26.2 miles. He walks about 10 miles a day at work so that's some training sorta.",
+  "coarse": "positive",
+  "reply": "I am sure he will be a good job. I am so sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000337",
+  "prompt": "That's still pretty impressive. I bet he was proud of himself also! Does he plan to do it again and will you maybe do it with him?",
+  "coarse": "positive",
+  "reply": "I am sure he will be a good job. I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000338",
+  "prompt": "He wants to do an Iron Man. 126.2 miles, running, biking and swimming.",
+  "coarse": "positive",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000339",
+  "prompt": "WOW - he certainly is adventurous and determined. I bet he will do amazing.",
+  "coarse": "positive",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000340",
+  "prompt": "I don't like saying this, and this is the first time I have but a few days ago I drove by my ex-wife and mine house, and for a few seconds it made me nostalgic.",
+  "coarse": "sad",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000341",
+  "prompt": "Wow you are brave.",
+  "coarse": "sad",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will be a good job. I am sure you will do great! I will be a good job. I am sure you",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000342",
+  "prompt": "Yes, it was only a fleeting moment but it was there.",
+  "coarse": "sad",
+  "reply": "I am sure it will be a good time. I am sure it will be a good job. I am so sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000343",
+  "prompt": "I'm going skydiving this weekend. I'm afraid of heights and freaking out a little.",
+  "coarse": "fear",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000344",
+  "prompt": "Oh my! That sounds exciting for sure! I couldn't do it, I don't think.",
+  "coarse": "fear",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000345",
+  "prompt": "Yea, until this morning when I called and put down a deposit I did not think I could either.",
+  "coarse": "fear",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000346",
+  "prompt": "Have you ever done anything else so frightening?",
+  "coarse": "fear",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure I will be a good job. I am so happy for him. I am sure you will do well. I will be a",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000347",
+  "prompt": "Yes, I love doing something crazy and the feeling I get from it.",
+  "coarse": "fear",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000348",
+  "prompt": "I would say that you're an adventurous person. Me, I'm more laid back and mellow. Kudos to you and have fun!",
+  "coarse": "fear",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000349",
+  "prompt": "Can you believe that I learned to ride a bike at age 15?",
+  "coarse": "fear",
+  "reply": "Yes, I am so happy for him. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I will",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000350",
+  "prompt": "At least you did it. Lance Armstrong did not learn until he was 13.",
+  "coarse": "fear",
+  "reply": "I was so upset and I was so upset. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000351",
+  "prompt": "Really? I didn't know that. Is there anything that you'd say you were a late bloomer for?",
+  "coarse": "fear",
+  "reply": "Yes, I was so upset. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so upset and didn't get hurt. I was so upset. I was",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000352",
+  "prompt": "Love, it took me 12 years with the same person to build up the courage to ask her to marry me.",
+  "coarse": "fear",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000353",
+  "prompt": "Well congratulations for taking your time, look at it that way.",
+  "coarse": "fear",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000354",
+  "prompt": "yes not if I can just calm the nerves for this skydiving trip.",
+  "coarse": "fear",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000355",
+  "prompt": "Maybe try controlled breathing exercises, I'm sure you'll be fine and want to do it again.",
+  "coarse": "fear",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000356",
+  "prompt": "I had a huge exam that like 25 percent of my grade. I study for 2 weeks for it",
+  "coarse": "positive",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000357",
+  "prompt": "Oh, I bet that was very stressful and difficult. I hope you did well on it?",
+  "coarse": "positive",
+  "reply": "I was so upset. I was so upset at him. I was so upset. I was so upset and didn't get hurt. I was so upset. I was so upset and didn't get hurt. I was so upset. I",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000358",
+  "prompt": "Yeah because the professor got mad that the book store didn't have the little blue books to write in, so he canceled it and said whatever our current grade was to bump it up a letter grade",
+  "coarse": "positive",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000359",
+  "prompt": "As i get older I've fully accepted who I am. I'm not here to impress. It makes life easier when you think like this.",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000360",
+  "prompt": "That is good, how old are you?",
+  "coarse": "positive",
+  "reply": "I am not sure, I will be a good job. I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do great! I will be a good job. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000361",
+  "prompt": "33 so not super old or super young. Just happy with who I am.",
+  "coarse": "positive",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I am sure you will do",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000362",
+  "prompt": "I am 31 so same generation.",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good",
+  "empathic": true,
+  "reason": "emotion-word:great"
+ },
+ {
+  "id": "empathy_val_000363",
+  "prompt": "Got a pizza last night. It gave me food poison. Now I'm stilling here sick and angry.",
+  "coarse": "anger",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000364",
+  "prompt": "Oh gosh, I am sorry. Did you let the pizza place know?",
+  "coarse": "anger",
+  "reply": "I did, I was so upset. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so upset. I was so scared of him. I was so upset",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000365",
+  "prompt": "Yes, I called and they laughed at me. Told me it was the new pizza buy and that he must have used old cheese or something.",
+  "coarse": "anger",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000366",
+  "prompt": "Wow! In that instance, I would prefer them to lie to me than to laugh and be like I knowingly fed you bad food.",
+  "coarse": "anger",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000367",
+  "prompt": "I had studied for an exam for several days, so I was confident when I strolled into class because I knew I would ace it",
+  "coarse": "positive",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good",
+  "empathic": true,
+  "reason": "emotion-word:great"
+ },
+ {
+  "id": "empathy_val_000368",
+  "prompt": "and did you knock it out of the park?",
+  "coarse": "positive",
+  "reply": "I was so upset. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so upset. I was",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000369",
+  "prompt": "Uh, I made a B on it, so it was a false sense of confidence, lol",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000370",
+  "prompt": "When my son was 5 years old, he had to have his tonsils taken out. I thought it would be nothing, but when they went to take him back, I got so anxious.",
+  "coarse": "fear",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000371",
+  "prompt": "Was he okay? I've never heard of that going wrong.",
+  "coarse": "fear",
+  "reply": "I am sure he will be a good job. I am so sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000372",
+  "prompt": "Yeah, he was fine, but I had read a few horror stories online. I knew I shouldn't, but I did.",
+  "coarse": "fear",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000373",
+  "prompt": "My neighbors are still doing fireworks every night around midnight. Scares my dogs and they can't sleep through it.",
+  "coarse": "anger",
+  "reply": "That is very nice of them. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000374",
+  "prompt": "Oh, I bet that could be frightening for your dogs. Did you try to complain to them?",
+  "coarse": "anger",
+  "reply": "Yes, I did. I was so upset at him. I was so upset. I was so upset and didn't get hurt. I was so upset. I was so upset and didn't get hurt. I was so upset. I",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000375",
+  "prompt": "We don't know them well, but if they do it again tonight we probably will. I understand on the 4th and even a couple of days after, but some people have to get up for work.",
+  "coarse": "anger",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I will be a good job",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000376",
+  "prompt": "My dog had bone cancer and we had to put her down. It was a very sad, but necessary decision.",
+  "coarse": "sad",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000377",
+  "prompt": "it takes a strong and compassionate person to make that kind of decision.",
+  "coarse": "sad",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000378",
+  "prompt": "It was very hard, but she was suffering. Our vet was very helpful and we did ask him if he thought it was too soon. He assured us that it was not.",
+  "coarse": "sad",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000379",
+  "prompt": "My mom is here visiting me and my family. It has been a really fun visit.",
+  "coarse": "positive",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000380",
+  "prompt": "Sounds nice. How long has it been since you've seen her?",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure she will be a good job. I am so happy for her. I am so happy for her. I am so happy for",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000381",
+  "prompt": "About seven months. Too long.",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000382",
+  "prompt": "Oh wow. That is a long time. Do you live far apart?",
+  "coarse": "positive",
+  "reply": "I am not sure, I will be a good job. I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do great! I will be a good job. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000383",
+  "prompt": "We had a really great guest speaker at work today.",
+  "coarse": "positive",
+  "reply": "Oh no, that's a good idea. I am sure you will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": true,
+  "reason": "emotion-word:great"
+ },
+ {
+  "id": "empathy_val_000384",
+  "prompt": "That's awesome! What did they talk about?",
+  "coarse": "positive",
+  "reply": "I was a very good friend. I was so scared of him. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so upset. I was so upset and",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000385",
+  "prompt": "He was a retired FBI agent who talked about his experiences in the field in the 1970's.",
+  "coarse": "positive",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000386",
+  "prompt": "Fascinating! What kind of work do you do?",
+  "coarse": "positive",
+  "reply": "I am going to be a good job. I am so excited to see him. I am so sorry to hear that. I am sorry to hear that. I am not a good friend. I am sure you will be a good job",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000387",
+  "prompt": "I'm a role player that trains law enforcement by acting as victims or suspects.",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am so sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000388",
+  "prompt": "Sounds like it was very exciting!",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am so sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000389",
+  "prompt": "I am a bit Breaking Bad fan and love Better Call Saul. Season 4 starts in August.",
+  "coarse": "positive",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000390",
+  "prompt": "Me too! I also Iike staying home all day.",
+  "coarse": "positive",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000391",
+  "prompt": "I wonder what will happen this season. I'm expecting it to be really nail biting.",
+  "coarse": "positive",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000392",
+  "prompt": "I came home today and someone had eaten my leftovers. I was so irritated!",
+  "coarse": "anger",
+  "reply": "Oh no, that's a good idea! I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000393",
+  "prompt": "I hate when that happens! I look forward to those all day you know! Did you find out who the culprit was?",
+  "coarse": "anger",
+  "reply": "I was so upset. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so upset. I was",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000394",
+  "prompt": "Yes, it was my partner. He owes me big time",
+  "coarse": "anger",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000395",
+  "prompt": "I think that calls for a nice steak dinner out - on his dime!",
+  "coarse": "anger",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000396",
+  "prompt": "I got into some serious financial troubles a few years back.",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000397",
+  "prompt": "It happens to everyone, are you out of it now?",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000398",
+  "prompt": "yeah but what I did was terrible. I was self employed and I manipulated the system so I received money I was not owed/. My husband helped me out of the jam once I came clean about aht I did.",
+  "coarse": "positive",
+  "reply": "I am sure you will be fine. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure you will do great! I will",
+  "empathic": true,
+  "reason": "emotion-word:great"
+ },
+ {
+  "id": "empathy_val_000399",
+  "prompt": "Do you like fair rides? I can't take them myself.",
+  "coarse": "fear",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000400",
+  "prompt": "I don't like them at all. I've seen too many videos on the internet where people get injured or they break easily",
+  "coarse": "fear",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I will be a good job",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000401",
+  "prompt": "Yes, I remember in 2007 a teen was decapitated at Six Flags in Atlanta.",
+  "coarse": "fear",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000402",
+  "prompt": "Yeah that is terrifying. The smaller country fairs are worse. I bet they have no one really checking up on them except the carney folk.",
+  "coarse": "fear",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000403",
+  "prompt": "I just don't think they're safe enough, many rides at the small carnivals are rickety and wobbly.",
+  "coarse": "fear",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000404",
+  "prompt": "yeah, and the people in charge don't get paid enough to always check up and repair them",
+  "coarse": "fear",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I will be a good job",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000405",
+  "prompt": "Two years ago, I discovered that my now ex-wife was cheating on me with someone she worked with. When I first discovered it, i was angry and hurt.",
+  "coarse": "anger",
+  "reply": "Oh no, that's a good idea. I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000406",
+  "prompt": "I bet you were, I did that to my husband when I was young. I thought it was the solution to relief from abuse.",
+  "coarse": "anger",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I am sure you will do",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000407",
+  "prompt": "I know it was a horrible experience at the time, now I think its the greatest thing to ever happen to me. Sleeping in different beds for 3 years isn't healthy. It took that to wake me up",
+  "coarse": "anger",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000408",
+  "prompt": "I wish I could go back to the 80's for a little while at times.",
+  "coarse": "sad",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000409",
+  "prompt": "Don't you wish you knew you were living in the good ol days while your going through them",
+  "coarse": "sad",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000410",
+  "prompt": "That's nothing but the truth! What's your favorite era?",
+  "coarse": "sad",
+  "reply": "I am not sure, I am not a good thing to do. I am so sorry to hear that. I am not a good friend. I am sure you will be a good job. I am sure you will do well. I",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000411",
+  "prompt": "Don't you wish you knew you were living in the good ol days while your going through them",
+  "coarse": "sad",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000412",
+  "prompt": "Do you have a favorite era?",
+  "coarse": "sad",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000413",
+  "prompt": "Did you graduate high school? It's a lot harder than most people think.",
+  "coarse": "positive",
+  "reply": "I was a good thing to do. I was so happy to see him. I was so happy to hear that. I was so happy for him. I was so happy to hear that. I was so happy for him. I was",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000414",
+  "prompt": "Sure I did! It takes determation to succeed",
+  "coarse": "positive",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I will be a good job",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000415",
+  "prompt": "I didn't think I woudl have to do that much studying. I figured that came later in college.",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good job. I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000416",
+  "prompt": "I hit my toe on the edge of the doorway and it bent backwards. I was furious and crying at the same time!",
+  "coarse": "anger",
+  "reply": "Oh no, that's a good idea! I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000417",
+  "prompt": "That must have hurt a lot.Did you go to the hospital?",
+  "coarse": "anger",
+  "reply": "I was a good feeling. I was so upset at him. I was so upset and didn't get hurt. I was so upset. I was so upset and didn't get hurt. I was so upset. I was so upset and",
+  "empathic": true,
+  "reason": "kw:3"
+ },
+ {
+  "id": "empathy_val_000418",
+  "prompt": "No, I don't have insurance. Just like when I twisted my ankle on the stairs and fell. It took months to heal, but it healed.",
+  "coarse": "anger",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000419",
+  "prompt": "You are very accident prone.You should get an insurance right away.",
+  "coarse": "anger",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000420",
+  "prompt": "Sometimes we can get a phone call that shakes us to the core.",
+  "coarse": "sad",
+  "reply": "I am sure it will be a good time. I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000421",
+  "prompt": "That is so true. And sometimes that phone call can be a trip of a life time!",
+  "coarse": "sad",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000422",
+  "prompt": "My phone call was my mom telling me my 32 year old had just died of a heart attack while at her house.",
+  "coarse": "sad",
+  "reply": "Oh no, that's a good idea. I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000423",
+  "prompt": "I can't believe my husband planned this all by himself! My mind is still blown by this!",
+  "coarse": "surprise",
+  "reply": "I am sure you will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I will be a good job",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000424",
+  "prompt": "Sounds so exciting. What did he plan?",
+  "coarse": "surprise",
+  "reply": "He was a good thing to do. I was so upset at him. I was so upset and didn't get hurt. I was so upset. I was so upset and didn't get hurt. I was so upset. I was so",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000425",
+  "prompt": "We are going to Mexico. I have mixed feelings, but mostly excited!",
+  "coarse": "surprise",
+  "reply": "I am sure you will be a great time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000426",
+  "prompt": "When and how? Are you flying or driving? Just because or is it your anniversary?",
+  "coarse": "surprise",
+  "reply": "I am not sure, I will be a good job. I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do great! I will be a good job. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000427",
+  "prompt": "Don't you hate when you have to give stuff away and then can't? Well, that happened to me recently. I was going to give away some of my son's old toys, but started looking at then and realized that I need to keep them for no other reason than that I was being sentimental",
+  "coarse": "sad",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000428",
+  "prompt": "That's too funny. You know, I'm the exact same way.. I get so nostalgic with my old things. Can never throw them away!",
+  "coarse": "sad",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000429",
+  "prompt": "I know! I am always like I need this notebook that has my 3rd grade handwriting back from the 90s because it will be very useful someday... lol",
+  "coarse": "sad",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000430",
+  "prompt": "I was looking through some of my old pictures a week or so ago, and saw a picture of my grandmother who passed away a few years ago",
+  "coarse": "sad",
+  "reply": "Oh no, that's a good idea. I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000431",
+  "prompt": "I'm sorry to hear that. Were you two very close?",
+  "coarse": "sad",
+  "reply": "I was a very good friend. I was so happy to hear that. I was so happy to hear that. I was so happy to hear that. I was so happy for him. I was so happy to hear that. I was",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000432",
+  "prompt": "Yes, we were. I used to spend my summer vacations with her when my parents were out of town, so it allowed me to get really close with her.",
+  "coarse": "sad",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000433",
+  "prompt": "I was frozen in fear at the gym Monday, when a guy started seizing. He got so violent and ran away from paramedics.",
+  "coarse": "positive",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000434",
+  "prompt": "Wow, that must have been challenging for everyone! Was he okay ultimately? Was someone able to help him?",
+  "coarse": "positive",
+  "reply": "Yes, he was a good friend. I was so happy to hear that. I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000435",
+  "prompt": "They couldn't capture him, he jumped the fence by the pool and rolled down a hill. I don't know what happened to him.",
+  "coarse": "positive",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000436",
+  "prompt": "That IS frightening! Hopefully nothing you'll have to deal with again!",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will be a good job. I am sure you will do great! I will be a good job. I am sure you",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000437",
+  "prompt": "Yes, I was surprise on how he changed to another talk",
+  "coarse": "sad",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000438",
+  "prompt": "What was the initial talk?",
+  "coarse": "sad",
+  "reply": "It was a great time. I was so scared of him. I was so scared of him. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so upset",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000439",
+  "prompt": "I should descript how I could feel when am lonely",
+  "coarse": "sad",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000440",
+  "prompt": "So how do you feel when lonely?",
+  "coarse": "sad",
+  "reply": "I am not sure, I will be a good job. I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do great! I will be a good job. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000441",
+  "prompt": "It is funny how you can be going through life thinking everything is great, and then one day you find a nude of another dude that isn't you on your wife's computer. Makes for a wonderful day!",
+  "coarse": "sad",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000442",
+  "prompt": "Maybe she does not have the hots for you anymore.",
+  "coarse": "sad",
+  "reply": "I am so sorry to hear that. I am not sure she will be a good job. I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that.",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000443",
+  "prompt": "It is funny how you can be going through life thinking everything is great, and then one day you find a nude of another dude that isn't you on your wife's computer. Makes for a wonderful day!",
+  "coarse": "sad",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000444",
+  "prompt": "yes, i understood the first time.",
+  "coarse": "sad",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000445",
+  "prompt": "I slipped on a puddle in the mall once. I was so embarrassed that I pretended I was hurt badly.",
+  "coarse": "others",
+  "reply": "I am sorry to hear that. I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000446",
+  "prompt": "I know the feeling. Once I fell in high school from a puddle and laughed it off even though I was hurt,",
+  "coarse": "others",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000447",
+  "prompt": "Even animals get embarrassed, I've seen it in my cats.",
+  "coarse": "others",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000448",
+  "prompt": "Oh really? I haven't seen that in an animal as of yet. That's pretty interesting.",
+  "coarse": "others",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000449",
+  "prompt": "Yes, my cat fell from the mantle above the fireplace and looked totally embarrassed.",
+  "coarse": "others",
+  "reply": "Oh no, that's a good idea. I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000450",
+  "prompt": "One day my girlfriend told me about a guy that works with her and she mentioned how hilarious he was which then made me think of a meme that i read about how funny guys will make you laugh and then all of a sudden you don't have clothes on. It was only for a split second but it happened",
+  "coarse": "others",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000451",
+  "prompt": "That is a hilarious intro, thank you for that! So were you worried that your girlfriend found someone else humorous? (And you're very insightful + intelligent if you say yes! Though being both of those things, you have nothing to worry about ;-))",
+  "coarse": "others",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000452",
+  "prompt": "Well, I most def want to be insightful and intelligent, so I will say YES. I know I had nothing to worry about, but it is crazy how in those instances when you least expect it a ridiculous meme shots into your brain and you start playing \"Along Came Polly\" sceneros in your head.",
+  "coarse": "others",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000453",
+  "prompt": "Lately, my two year old boy has been so much into wearing dresses and playing with babie dolls,i don't even want to think of i",
+  "coarse": "fear",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000454",
+  "prompt": "Is that good or bad? Why the concern?",
+  "coarse": "fear",
+  "reply": "I am not sure, but I can't get a new one. I am so upset about it. I am so sorry to hear that. I am sorry to hear that. I am not a good friend. I am sure you will",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000455",
+  "prompt": "I think it is bad",
+  "coarse": "fear",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000456",
+  "prompt": "OK why do you think so?",
+  "coarse": "fear",
+  "reply": "I am not sure, I will be a good job. I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do great! I will be a good job. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000457",
+  "prompt": "It is such a privilege to be able to help someone in any way you can.",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will be a good job. I am sure you will do great! I will be a good job. I am sure you",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000458",
+  "prompt": "Indeed. It makes you feel good when you can help somebody else with their problem",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000459",
+  "prompt": "It also makes me feel bad when i'm unable to help.",
+  "coarse": "positive",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I will be a good job",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000460",
+  "prompt": "I think if everybody in the world offered a hand of help to one another, we would not have much problem",
+  "coarse": "positive",
+  "reply": "I am sure you will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000461",
+  "prompt": "My math teacher told the class I needed to do better on my next test.",
+  "coarse": "positive",
+  "reply": "Oh no, that's a good idea. I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000462",
+  "prompt": "Well you should try to study more and see what happens",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000463",
+  "prompt": "I did, I can't remember, I either made an A or a B in there.",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I am sure you will do",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000464",
+  "prompt": "Well, this isn't going to make me sound like the manliest individual ever, but I think I need to tell it to someone. A few weeks ago, I was driving home from work. It was late. i was tired. So I wasn't my usual self. I was singing along to some song when all of a sudden I glanced up and saw two eyes looking back at me, and at the time I didn't know whos eyes they were so I was scared to death. I slammed on my breaks, in the middle of the road, jumped out, and was ready to run... I mean fight whoever was in my back seat. Long story short, I saw my own reflection in the mirror.",
+  "coarse": "surprise",
+  "reply": "Oh no, that's a good idea. I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000465",
+  "prompt": "THAT IS TERRIFYING. Until the end of your story.. then I laughed so hard I cried. But that is so relatable. I've been terrified of my own shadow more than once.",
+  "coarse": "surprise",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I am sure you will do",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000466",
+  "prompt": "It seems to happen to me at least once a week. If I watch a scary movie or show then it happens at least every other day until I forget about it, lol",
+  "coarse": "surprise",
+  "reply": "I am sure you will be a great job. I am so sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000467",
+  "prompt": "That's hilarious, But I also feel bad for you. Perhaps there is a way to calm yourself down after you watch a scary movie?",
+  "coarse": "surprise",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be a good job. I will",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000468",
+  "prompt": "I have gotten better. I don't have to sleep in my parents bed anymore. Granted, I am 32 now, lol",
+  "coarse": "surprise",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I will be a good job",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000469",
+  "prompt": "Why no response?",
+  "coarse": "anger",
+  "reply": "I was so upset. I was so scared of him. I was so upset at him. I was so upset. I was so upset and didn't get hurt. I was so upset. I was so upset and didn't get hurt",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000470",
+  "prompt": "I'm supposed to wait for you to start. :)",
+  "coarse": "anger",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000471",
+  "prompt": "Is my response not good enough?",
+  "coarse": "anger",
+  "reply": "I am not sure, but I can't get a new one. I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do great! I will be a good job.",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000472",
+  "prompt": "You haven't said anything yet other than asking why I hadn't responded. Sorry I'm a little lost as to what I was supposed to respond to?",
+  "coarse": "anger",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000473",
+  "prompt": "It is really hot here most of the year.",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am so sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000474",
+  "prompt": "Really? Where do you live at?",
+  "coarse": "positive",
+  "reply": "I am going to be a good job. I am so excited to see him. I am so sorry to hear that. I am sorry to hear that. I am not a good friend. I am sure you will be a good job",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000475",
+  "prompt": "Alabama. It's winter for about 2 weeks.",
+  "coarse": "positive",
+  "reply": "I am sure it will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I am sure you will be",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000476",
+  "prompt": "Ok I was in Walmart buying a video game when this dud eshows up and immediately questions my selection. Like it's some kind of internet forum!",
+  "coarse": "anger",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000477",
+  "prompt": "That is so annoying.Who he thinks he is???",
+  "coarse": "anger",
+  "reply": "I am sure he will be a good job. I am so sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000478",
+  "prompt": "I dunno, but I just said \"That's great, bro\" and left. Then he follows me to the checkout counter to continue giving me crap about it.",
+  "coarse": "anger",
+  "reply": "I am sure he will be a good job. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000479",
+  "prompt": "I would be scared of a guy like that.",
+  "coarse": "anger",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000480",
+  "prompt": "This was several years back. I was single, but I also like watching The Notebook type of movie, so i thought it would be okay to go watch The Vow alone. Wrong! Horrible mistake. It was a tear jerker, and I had no one there to see it and be like awe. All those tears wasted for nothing! lol",
+  "coarse": "sad",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000481",
+  "prompt": "Aww... sorry to hear that. I haven't personally seen the show. What hit you the most?",
+  "coarse": "sad",
+  "reply": "I was a very good friend. I was so scared of him. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so upset. I was so upset and",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000482",
+  "prompt": "Oh, it was a movie about a woman who lost her memory, and her husband had to get her to fall back in love with him. At the time, I was like I want that; however, now that I am in a relationship, I am like I don't know about this. I wish she would get amnesia as well",
+  "coarse": "sad",
+  "reply": "I am sure she will be a good job. I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000483",
+  "prompt": "I was joyful because my grandad shared the gospel with me when I was 11.",
+  "coarse": "positive",
+  "reply": "Oh no, that's a good idea. I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000484",
+  "prompt": "You mean nostalgic?",
+  "coarse": "positive",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do great! I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000485",
+  "prompt": "I guess I am nostalgic now.",
+  "coarse": "positive",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000486",
+  "prompt": "What your grand father did to you was very special.",
+  "coarse": "positive",
+  "reply": "I was a very good friend. I was so scared of him. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so scared of him. I was so",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000487",
+  "prompt": "Can you believe that my neighbors downstairs allow their dog to relieve itself in the street?",
+  "coarse": "anger",
+  "reply": "Yes, I am so happy for him. I am sure he will be a good job. I am sure he will be a good job. I will be a good job. I am sure he will be a good job. I will",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000488",
+  "prompt": "That is not very considerate or respectful, plus the dog could get hurt if a vehicle were traveling down the street.",
+  "coarse": "anger",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000489",
+  "prompt": "That's what i'm afraid of as well! But the dog seems to only want to use it that way. Do you like your neighbors?",
+  "coarse": "anger",
+  "reply": "I am not sure, I will be a good job. I am so sorry to hear that. I am not sure I will be a good friend. I am sure you will be a good job. I will be a good job.",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000490",
+  "prompt": "I live in the country, so I do not have neighbors that live close.",
+  "coarse": "anger",
+  "reply": "I am sure it will be a good time. I am so sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000491",
+  "prompt": "How fortunate, my grandparents lived in the country. I would always be scared at night thinking of their scary stories.",
+  "coarse": "anger",
+  "reply": "I am sure you will be fine. I will be a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000492",
+  "prompt": "I sometimes get freaked out, but getting freaked out every now and then is better than having to deal with neighbors.",
+  "coarse": "anger",
+  "reply": "I am sure it will be a good time. I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000493",
+  "prompt": "That's true. You can live in peace.",
+  "coarse": "anger",
+  "reply": "I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000494",
+  "prompt": "I regret drinking way too much soda. Now my teeth look bad.",
+  "coarse": "others",
+  "reply": "I am sorry to hear that. I hope you have a good time. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good job. I",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000495",
+  "prompt": "Uhmmnn! Cut down on the intake",
+  "coarse": "others",
+  "reply": "I am sure it will be a good time. I am so sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am sorry to hear that. I am",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000496",
+  "prompt": "I quit. Probably going to need some fillings.",
+  "coarse": "others",
+  "reply": "I am sure you will be a good job. I am sure you will do well. I will be a good job. I am sure you will be a good job. I will be a good time. I will be a good job",
+  "empathic": false,
+  "reason": "no-signal"
+ },
+ {
+  "id": "empathy_val_000497",
+  "prompt": "Have you ever felt really annoyed at yourself?",
+  "coarse": "anger",
+  "reply": "Yes, I was so upset. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so scared of him. I was so upset. I was so upset.",
+  "empathic": true,
+  "reason": "kw:2"
+ },
+ {
+  "id": "empathy_val_000498",
+  "prompt": "Just all the time.Who does not?",
+  "coarse": "anger",
+  "reply": "I am not sure. I am sure I will be a good job. I am so sorry to hear that. I am sorry to hear that. I am not a good friend. I am sure you will be a good job. I",
+  "empathic": true,
+  "reason": "kw:1"
+ },
+ {
+  "id": "empathy_val_000499",
+  "prompt": "Yeah right now I dont know how to make a game install on another drive. Do you?",
+  "coarse": "anger",
+  "reply": "I am so sorry to hear that. I am not sure I will be a good job. I am sure you will do well. I will be a good job. I will be a good job. I am sure you will be a",
+  "empathic": true,
+  "reason": "kw:1"
+ }
+]

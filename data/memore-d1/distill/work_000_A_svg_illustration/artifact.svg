@@ -1,0 +1,93 @@
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b8d4e8"/>
+      <stop offset="100%" stop-color="#e6f0f7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 天空 -->
+  <rect x="0" y="0" width="400" height="300" fill="url(#skyGrad)"/>
+
+  <!-- 雪花 -->
+  <circle cx="50" cy="40" r="3" fill="#ffffff"/>
+  <circle cx="120" cy="70" r="2" fill="#ffffff"/>
+  <circle cx="200" cy="30" r="3" fill="#ffffff"/>
+  <circle cx="280" cy="60" r="2" fill="#ffffff"/>
+  <circle cx="340" cy="35" r="3" fill="#ffffff"/>
+  <circle cx="90" cy="110" r="2" fill="#ffffff"/>
+  <circle cx="360" cy="100" r="2" fill="#ffffff"/>
+  <circle cx="30" cy="90" r="2" fill="#ffffff"/>
+  <circle cx="250" cy="90" r="2" fill="#ffffff"/>
+  <circle cx="160" cy="50" r="2" fill="#ffffff"/>
+
+  <!-- 雪地 -->
+  <path d="M0,180 Q100,160 200,175 Q300,190 400,170 L400,300 L0,300 Z" fill="#f5f9fc"/>
+  <path d="M0,210 Q120,195 250,210 Q330,220 400,205 L400,300 L0,300 Z" fill="#ffffff"/>
+
+  <!-- 远处的树 -->
+  <g>
+    <rect x="330" y="140" width="8" height="30" fill="#6b4f3a"/>
+    <path d="M334,90 L360,150 L308,150 Z" fill="#3f6b52"/>
+    <path d="M334,70 L355,120 L313,120 Z" fill="#4a7d60"/>
+    <path d="M334,70 L352,105 L316,105 Z" fill="#ffffff" opacity="0.5"/>
+  </g>
+  <g>
+    <rect x="46" y="150" width="6" height="24" fill="#6b4f3a"/>
+    <path d="M49,110 L70,160 L28,160 Z" fill="#3f6b52"/>
+    <path d="M49,95 L66,135 L32,135 Z" fill="#4a7d60"/>
+    <path d="M49,95 L63,125 L35,125 Z" fill="#ffffff" opacity="0.5"/>
+  </g>
+
+  <!-- 狐狸身体 -->
+  <g>
+    <!-- 尾巴 -->
+    <path d="M150,200 Q110,195 100,165 Q95,150 110,150 Q130,155 155,175 Z" fill="#e8763a"/>
+    <path d="M100,165 Q95,150 110,150 Q120,152 128,158 Q112,162 105,172 Z" fill="#ffffff"/>
+
+    <!-- 身体 -->
+    <ellipse cx="200" cy="200" rx="55" ry="35" fill="#e8763a"/>
+    <!-- 肚皮 -->
+    <ellipse cx="210" cy="212" rx="35" ry="20" fill="#fdf1e3"/>
+
+    <!-- 腿 -->
+    <rect x="170" y="215" width="12" height="25" rx="6" fill="#d9642c"/>
+    <rect x="215" y="215" width="12" height="25" rx="6" fill="#d9642c"/>
+    <rect x="180" y="220" width="12" height="22" rx="6" fill="#c85a26"/>
+    <rect x="228" y="220" width="12" height="22" rx="6" fill="#c85a26"/>
+
+    <!-- 头 -->
+    <circle cx="245" cy="155" r="35" fill="#e8763a"/>
+
+    <!-- 耳朵 -->
+    <path d="M220,135 L212,100 L240,122 Z" fill="#e8763a"/>
+    <path d="M222,130 L217,108 L236,122 Z" fill="#3d2b1f"/>
+    <path d="M262,132 L272,98 L282,128 Z" fill="#e8763a"/>
+    <path d="M264,127 L271,106 L277,124 Z" fill="#3d2b1f"/>
+
+    <!-- 白色脸颊 -->
+    <path d="M245,155 Q225,160 220,175 Q230,190 245,190 Q260,190 270,175 Q265,160 245,155 Z" fill="#fdf1e3"/>
+
+    <!-- 眼睛 -->
+    <circle cx="234" cy="150" r="4" fill="#3d2b1f"/>
+    <circle cx="258" cy="150" r="4" fill="#3d2b1f"/>
+    <circle cx="235.5" cy="148.5" r="1.5" fill="#ffffff"/>
+    <circle cx="259.5" cy="148.5" r="1.5" fill="#ffffff"/>
+
+    <!-- 鼻子 -->
+    <ellipse cx="246" cy="170" rx="5" ry="4" fill="#3d2b1f"/>
+
+    <!-- 嘴 -->
+    <path d="M246,174 Q240,180 235,177" stroke="#3d2b1f" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <path d="M246,174 Q252,180 257,177" stroke="#3d2b1f" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 狐狸脚印 -->
+  <g fill="#d7e3ec">
+    <ellipse cx="290" cy="245" rx="6" ry="4"/>
+    <ellipse cx="310" cy="252" rx="6" ry="4"/>
+    <ellipse cx="332" cy="246" rx="6" ry="4"/>
+    <ellipse cx="354" cy="253" rx="6" ry="4"/>
+    <ellipse cx="376" cy="248" rx="6" ry="4"/>
+  </

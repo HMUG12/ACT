@@ -1,0 +1,522 @@
+{
+  "report_version": "1.0.0",
+  "generated_at": "2026-12-28T20:38:26+0800",
+  "input": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0044\\a.html",
+  "out_dir": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0044\\verify",
+  "config": {
+    "frames": 6,
+    "width": 800,
+    "height": 600,
+    "timeout_ms": 15000,
+    "timeline": "auto",
+    "settle_ms": 0,
+    "seek": true,
+    "collect_dom": true,
+    "thresholds": {
+      "white_level": 250,
+      "min_nonwhite_ratio": 0.005,
+      "determinism_max_diff_pixels": 0,
+      "seek_tolerance_ratio": 0.001,
+      "seek_min_pass_rate": 0.95,
+      "overlap_area_ratio": 0.1,
+      "offcanvas_tolerance_px": 1.0,
+      "animation_min_moving_pairs": 1
+    }
+  },
+  "gates": {
+    "render_success": {
+      "name": "render_success",
+      "passed": true,
+      "detail": {
+        "reasons": [],
+        "frame_count": 6,
+        "page_errors": [],
+        "console_errors": [],
+        "request_failures": [],
+        "timeouts": [],
+        "fatal": null,
+        "blank_check": [
+          {
+            "file": "frameA_000.png",
+            "width": 800,
+            "height": 600,
+            "total_pixels": 480000,
+            "nonwhite_pixels": 480000,
+            "nonwhite_ratio": 1.0,
+            "blank": false
+          },
+          {
+            "file": "frameA_001.png",
+            "width": 800,
+            "height": 600,
+            "total_pixels": 480000,
+            "nonwhite_pixels": 480000,
+            "nonwhite_ratio": 1.0,
+            "blank": false
+          },
+          {
+            "file": "frameA_002.png",
+            "width": 800,
+            "height": 600,
+            "total_pixels": 480000,
+            "nonwhite_pixels": 480000,
+            "nonwhite_ratio": 1.0,
+            "blank": false
+          },
+          {
+            "file": "frameA_003.png",
+            "width": 800,
+            "height": 600,
+            "total_pixels": 480000,
+            "nonwhite_pixels": 480000,
+            "nonwhite_ratio": 1.0,
+            "blank": false
+          },
+          {
+            "file": "frameA_004.png",
+            "width": 800,
+            "height": 600,
+            "total_pixels": 480000,
+            "nonwhite_pixels": 480000,
+            "nonwhite_ratio": 1.0,
+            "blank": false
+          }
+        ],
+        "min_nonwhite_ratio": 0.005
+      }
+    },
+    "frame_determinism": {
+      "name": "frame_determinism",
+      "passed": true,
+      "detail": {
+        "total_pairs": 6,
+        "failed_pairs": 0,
+        "max_diff_pixels": 0,
+        "worst_diff_pixels": 0,
+        "pairs": [
+          {
+            "a": "frameA_000.png",
+            "b": "frameB_000.png",
+            "shape_mismatch": false,
+            "diff_pixels": 0,
+            "total_pixels": 480000,
+            "diff_ratio": 0.0,
+            "max_abs_diff": 0,
+            "identical": true,
+            "index": 0
+          },
+          {
+            "a": "frameA_001.png",
+            "b": "frameB_001.png",
+            "shape_mismatch": false,
+            "diff_pixels": 0,
+            "total_pixels": 480000,
+            "diff_ratio": 0.0,
+            "max_abs_diff": 0,
+            "identical": true,
+            "index": 1
+          },
+          {
+            "a": "frameA_002.png",
+            "b": "frameB_002.png",
+            "shape_mismatch": false,
+            "diff_pixels": 0,
+            "total_pixels": 480000,
+            "diff_ratio": 0.0,
+            "max_abs_diff": 0,
+            "identical": true,
+            "index": 2
+          },
+          {
+            "a": "frameA_003.png",
+            "b": "frameB_003.png",
+            "shape_mismatch": false,
+            "diff_pixels": 0,
+            "total_pixels": 480000,
+            "diff_ratio": 0.0,
+            "max_abs_diff": 0,
+            "identical": true,
+            "index": 3
+          },
+          {
+            "a": "frameA_004.png",
+            "b": "frameB_004.png",
+            "shape_mismatch": false,
+            "diff_pixels": 0,
+            "total_pixels": 480000,
+            "diff_ratio": 0.0,
+            "max_abs_diff": 0,
+            "identical": true,
+            "index": 4
+          },
+          {
+            "a": "frameA_005.png",
+            "b": "frameB_005.png",
+            "shape_mismatch": false,
+            "diff_pixels": 0,
+            "total_pixels": 480000,
+            "diff_ratio": 0.0,
+            "max_abs_diff": 0,
+            "identical": true,
+            "index": 5
+          }
+        ],
+        "reasons": []
+      }
+    },
+    "seek_consistency": {
+      "name": "seek_consistency",
+      "passed": true,
+      "detail": {
+        "tolerance_ratio": 0.001,
+        "min_pass_rate": 0.95,
+        "total_pairs": 5,
+        "passed_pairs": 5,
+        "pass_rate": 1.0,
+        "worst_diff_ratio": 0.0,
+        "pairs": [
+          {
+            "a": "seek_seq_000.png",
+            "b": "seek_alt_000.png",
+            "shape_mismatch": false,
+            "diff_pixels": 0,
+            "total_pixels": 480000,
+            "diff_ratio": 0.0,
+            "max_abs_diff": 0,
+            "identical": true,
+            "index": 0,
+            "point": {
+              "a": 0.0,
+              "b": 0.1
+            },
+            "within_tolerance": true
+          },
+          {
+            "a": "seek_seq_001.png",
+            "b": "seek_alt_001.png",
+            "shape_mismatch": false,
+            "diff_pixels": 0,
+            "total_pixels": 480000,
+            "diff_ratio": 0.0,
+            "max_abs_diff": 0,
+            "identical": true,
+            "index": 1,
+            "point": {
+              "a": 0.1,
+              "b": 0.3
+            },
+            "within_tolerance": true
+          },
+          {
+            "a": "seek_seq_002.png",
+            "b": "seek_alt_002.png",
+            "shape_mismatch": false,
+            "diff_pixels": 0,
+            "total_pixels": 480000,
+            "diff_ratio": 0.0,
+            "max_abs_diff": 0,
+            "identical": true,
+            "index": 2,
+            "point": {
+              "a": 0.3,
+              "b": 0.5
+            },
+            "within_tolerance": true
+          },
+          {
+            "a": "seek_seq_003.png",
+            "b": "seek_alt_003.png",
+            "shape_mismatch": false,
+            "diff_pixels": 0,
+            "total_pixels": 480000,
+            "diff_ratio": 0.0,
+            "max_abs_diff": 0,
+            "identical": true,
+            "index": 3,
+            "point": {
+              "a": 0.5,
+              "b": 0.7
+            },
+            "within_tolerance": true
+          },
+          {
+            "a": "seek_seq_004.png",
+            "b": "seek_alt_004.png",
+            "shape_mismatch": false,
+            "diff_pixels": 0,
+            "total_pixels": 480000,
+            "diff_ratio": 0.0,
+            "max_abs_diff": 0,
+            "identical": true,
+            "index": 4,
+            "point": {
+              "a": 0.7,
+              "b": 0.9
+            },
+            "within_tolerance": true
+          }
+        ],
+        "reasons": []
+      }
+    },
+    "layout_violation": {
+      "name": "layout_violation",
+      "passed": true,
+      "detail": {
+        "violation_count": 0,
+        "off_canvas_count": 0,
+        "overlap_count": 0,
+        "clipped_off_canvas_count": 0,
+        "elements_examined": 35,
+        "text_elements": 22,
+        "canvas": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 800,
+          "y1": 600
+        },
+        "off_canvas": [],
+        "overlaps": [],
+        "clipped_off_canvas": [],
+        "reasons": []
+      }
+    }
+  },
+  "aux_checks": {
+    "animation_activity": {
+      "name": "animation_activity",
+      "passed": true,
+      "detail": {
+        "claim": true,
+        "pairs": 5,
+        "moving_pairs": 4,
+        "max_diff_pixels": 2340,
+        "frame_diffs": [
+          {
+            "a": "frameA_000.png",
+            "b": "frameA_001.png",
+            "shape_mismatch": false,
+            "diff_pixels": 1843,
+            "total_pixels": 480000,
+            "diff_ratio": 0.00383958,
+            "max_abs_diff": 231,
+            "identical": false,
+            "pair": [
+              0,
+              1
+            ]
+          },
+          {
+            "a": "frameA_001.png",
+            "b": "frameA_002.png",
+            "shape_mismatch": false,
+            "diff_pixels": 2340,
+            "total_pixels": 480000,
+            "diff_ratio": 0.004875,
+            "max_abs_diff": 231,
+            "identical": false,
+            "pair": [
+              1,
+              2
+            ]
+          },
+          {
+            "a": "frameA_002.png",
+            "b": "frameA_003.png",
+            "shape_mismatch": false,
+            "diff_pixels": 0,
+            "total_pixels": 480000,
+            "diff_ratio": 0.0,
+            "max_abs_diff": 0,
+            "identical": true,
+            "pair": [
+              2,
+              3
+            ]
+          },
+          {
+            "a": "frameA_003.png",
+            "b": "frameA_004.png",
+            "shape_mismatch": false,
+            "diff_pixels": 2340,
+            "total_pixels": 480000,
+            "diff_ratio": 0.004875,
+            "max_abs_diff": 231,
+            "identical": false,
+            "pair": [
+              3,
+              4
+            ]
+          },
+          {
+            "a": "frameA_004.png",
+            "b": "frameA_005.png",
+            "shape_mismatch": false,
+            "diff_pixels": 1843,
+            "total_pixels": 480000,
+            "diff_ratio": 0.00383958,
+            "max_abs_diff": 231,
+            "identical": false,
+            "pair": [
+              4,
+              5
+            ]
+          }
+        ],
+        "reasons": []
+      }
+    }
+  },
+  "verdict": {
+    "passed": true,
+    "status": "pass",
+    "usable_for_training": true,
+    "failed_gates": [],
+    "not_applicable": [],
+    "aux_failed": [],
+    "gate1_render_success": true,
+    "note": "passed 只反映口径 v1.0-draft 的 4 项 Gate；usable_for_training 额外要求 aux 检查（animation_activity）不告警。动画死掉的产物 Gate 全过却不可用，建议在 CP1 变更单中把该检查登记为渲染成功率子项。"
+  },
+  "render": {
+    "ok": true,
+    "error": null,
+    "error_type": null,
+    "kind": "html",
+    "canvas": {
+      "x0": 0,
+      "y0": 0,
+      "x1": 800,
+      "y1": 600
+    },
+    "timeline": {
+      "mode": "waapi",
+      "unit": "normalized",
+      "duration_seconds": null,
+      "has_render_at": false,
+      "animations": 2,
+      "smil_count": 0,
+      "smil_duration": null,
+      "probe": {
+        "has_render_at": false,
+        "renderAt_arity": 0,
+        "duration": null,
+        "duration_ms": null,
+        "unit": null,
+        "animations": 2,
+        "smil_count": 0,
+        "smil_duration": null,
+        "svg_elements": 5,
+        "has_gsap": false,
+        "viewport": {
+          "w": 800,
+          "h": 600
+        },
+        "doc": {
+          "w": 800,
+          "h": 600
+        },
+        "title": "Memore-D1 · 天气卡片"
+      },
+      "requested": "auto"
+    },
+    "claims_animation": {
+      "claims": true,
+      "signals": [
+        "css animation shorthand"
+      ],
+      "weak_signals": [
+        "仅 @keyframes 定义"
+      ]
+    },
+    "frames_a": [
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0044\\verify\\frameA_000.png",
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0044\\verify\\frameA_001.png",
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0044\\verify\\frameA_002.png",
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0044\\verify\\frameA_003.png",
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0044\\verify\\frameA_004.png",
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0044\\verify\\frameA_005.png"
+    ],
+    "frames_b": [
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0044\\verify\\frameB_000.png",
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0044\\verify\\frameB_001.png",
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0044\\verify\\frameB_002.png",
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0044\\verify\\frameB_003.png",
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0044\\verify\\frameB_004.png",
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0044\\verify\\frameB_005.png"
+    ],
+    "frames_a_count": 6,
+    "frames_b_count": 6,
+    "seek": {
+      "applicable": true,
+      "mode": "waapi",
+      "reason": null,
+      "pairs": [
+        {
+          "a": 0.0,
+          "b": 0.1,
+          "seq_frame": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0044\\verify\\seek_seq_000.png",
+          "seek_frame": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0044\\verify\\seek_alt_000.png"
+        },
+        {
+          "a": 0.1,
+          "b": 0.3,
+          "seq_frame": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0044\\verify\\seek_seq_001.png",
+          "seek_frame": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0044\\verify\\seek_alt_001.png"
+        },
+        {
+          "a": 0.3,
+          "b": 0.5,
+          "seq_frame": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0044\\verify\\seek_seq_002.png",
+          "seek_frame": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0044\\verify\\seek_alt_002.png"
+        },
+        {
+          "a": 0.5,
+          "b": 0.7,
+          "seq_frame": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0044\\verify\\seek_seq_003.png",
+          "seek_frame": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0044\\verify\\seek_alt_003.png"
+        },
+        {
+          "a": 0.7,
+          "b": 0.9,
+          "seq_frame": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0044\\verify\\seek_seq_004.png",
+          "seek_frame": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0044\\verify\\seek_alt_004.png"
+        }
+      ]
+    },
+    "dom_summary": {
+      "elements": 35,
+      "scanned": 35,
+      "canvas": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 800,
+        "y1": 600
+      },
+      "viewport": {
+        "w": 800,
+        "h": 600
+      },
+      "doc": {
+        "w": 800,
+        "h": 600
+      },
+      "animations": 2
+    },
+    "errors": {
+      "page_errors": [],
+      "console_errors": [],
+      "request_failures": [],
+      "timeouts": [],
+      "fatal": null,
+      "aborted": false
+    },
+    "timings": {
+      "pass_a_ms": 1099,
+      "pass_b_ms": 1105,
+      "dom_ms": 331,
+      "seek_ms": 4632,
+      "total_ms": 8814
+    }
+  },
+  "errors": []
+}

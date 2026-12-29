@@ -1,0 +1,571 @@
+{
+  "report_version": "1.0.0",
+  "generated_at": "2026-12-28T20:38:17+0800",
+  "input": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0043\\a.html",
+  "out_dir": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0043\\verify",
+  "config": {
+    "frames": 6,
+    "width": 800,
+    "height": 600,
+    "timeout_ms": 15000,
+    "timeline": "auto",
+    "settle_ms": 0,
+    "seek": true,
+    "collect_dom": true,
+    "thresholds": {
+      "white_level": 250,
+      "min_nonwhite_ratio": 0.005,
+      "determinism_max_diff_pixels": 0,
+      "seek_tolerance_ratio": 0.001,
+      "seek_min_pass_rate": 0.95,
+      "overlap_area_ratio": 0.1,
+      "offcanvas_tolerance_px": 1.0,
+      "animation_min_moving_pairs": 1
+    }
+  },
+  "gates": {
+    "render_success": {
+      "name": "render_success",
+      "passed": true,
+      "detail": {
+        "reasons": [],
+        "frame_count": 6,
+        "page_errors": [],
+        "console_errors": [],
+        "request_failures": [],
+        "timeouts": [],
+        "fatal": null,
+        "blank_check": [
+          {
+            "file": "frameA_000.png",
+            "width": 800,
+            "height": 600,
+            "total_pixels": 480000,
+            "nonwhite_pixels": 334482,
+            "nonwhite_ratio": 0.696837,
+            "blank": false
+          },
+          {
+            "file": "frameA_001.png",
+            "width": 800,
+            "height": 600,
+            "total_pixels": 480000,
+            "nonwhite_pixels": 336525,
+            "nonwhite_ratio": 0.701094,
+            "blank": false
+          },
+          {
+            "file": "frameA_002.png",
+            "width": 800,
+            "height": 600,
+            "total_pixels": 480000,
+            "nonwhite_pixels": 338058,
+            "nonwhite_ratio": 0.704287,
+            "blank": false
+          },
+          {
+            "file": "frameA_003.png",
+            "width": 800,
+            "height": 600,
+            "total_pixels": 480000,
+            "nonwhite_pixels": 337839,
+            "nonwhite_ratio": 0.703831,
+            "blank": false
+          },
+          {
+            "file": "frameA_004.png",
+            "width": 800,
+            "height": 600,
+            "total_pixels": 480000,
+            "nonwhite_pixels": 339281,
+            "nonwhite_ratio": 0.706835,
+            "blank": false
+          }
+        ],
+        "min_nonwhite_ratio": 0.005
+      }
+    },
+    "frame_determinism": {
+      "name": "frame_determinism",
+      "passed": false,
+      "detail": {
+        "total_pairs": 6,
+        "failed_pairs": 6,
+        "max_diff_pixels": 0,
+        "worst_diff_pixels": 7150,
+        "pairs": [
+          {
+            "a": "frameA_000.png",
+            "b": "frameB_000.png",
+            "shape_mismatch": false,
+            "diff_pixels": 4850,
+            "total_pixels": 480000,
+            "diff_ratio": 0.01010417,
+            "max_abs_diff": 16,
+            "identical": false,
+            "index": 0
+          },
+          {
+            "a": "frameA_001.png",
+            "b": "frameB_001.png",
+            "shape_mismatch": false,
+            "diff_pixels": 6115,
+            "total_pixels": 480000,
+            "diff_ratio": 0.01273958,
+            "max_abs_diff": 30,
+            "identical": false,
+            "index": 1
+          },
+          {
+            "a": "frameA_002.png",
+            "b": "frameB_002.png",
+            "shape_mismatch": false,
+            "diff_pixels": 7150,
+            "total_pixels": 480000,
+            "diff_ratio": 0.01489583,
+            "max_abs_diff": 48,
+            "identical": false,
+            "index": 2
+          },
+          {
+            "a": "frameA_003.png",
+            "b": "frameB_003.png",
+            "shape_mismatch": false,
+            "diff_pixels": 5985,
+            "total_pixels": 480000,
+            "diff_ratio": 0.01246875,
+            "max_abs_diff": 62,
+            "identical": false,
+            "index": 3
+          },
+          {
+            "a": "frameA_004.png",
+            "b": "frameB_004.png",
+            "shape_mismatch": false,
+            "diff_pixels": 6231,
+            "total_pixels": 480000,
+            "diff_ratio": 0.01298125,
+            "max_abs_diff": 95,
+            "identical": false,
+            "index": 4
+          },
+          {
+            "a": "frameA_005.png",
+            "b": "frameB_005.png",
+            "shape_mismatch": false,
+            "diff_pixels": 6204,
+            "total_pixels": 480000,
+            "diff_ratio": 0.012925,
+            "max_abs_diff": 84,
+            "identical": false,
+            "index": 5
+          }
+        ],
+        "reasons": [
+          "6/6 采样帧两次渲染不一致"
+        ]
+      }
+    },
+    "seek_consistency": {
+      "name": "seek_consistency",
+      "passed": false,
+      "detail": {
+        "tolerance_ratio": 0.001,
+        "min_pass_rate": 0.95,
+        "total_pairs": 5,
+        "passed_pairs": 0,
+        "pass_rate": 0.0,
+        "worst_diff_ratio": 0.0149875,
+        "pairs": [
+          {
+            "a": "seek_seq_000.png",
+            "b": "seek_alt_000.png",
+            "shape_mismatch": false,
+            "diff_pixels": 4585,
+            "total_pixels": 480000,
+            "diff_ratio": 0.00955208,
+            "max_abs_diff": 18,
+            "identical": false,
+            "index": 0,
+            "point": {
+              "a": 0.0,
+              "b": 0.1
+            },
+            "within_tolerance": false
+          },
+          {
+            "a": "seek_seq_001.png",
+            "b": "seek_alt_001.png",
+            "shape_mismatch": false,
+            "diff_pixels": 6187,
+            "total_pixels": 480000,
+            "diff_ratio": 0.01288958,
+            "max_abs_diff": 65,
+            "identical": false,
+            "index": 1,
+            "point": {
+              "a": 0.1,
+              "b": 0.3
+            },
+            "within_tolerance": false
+          },
+          {
+            "a": "seek_seq_002.png",
+            "b": "seek_alt_002.png",
+            "shape_mismatch": false,
+            "diff_pixels": 6044,
+            "total_pixels": 480000,
+            "diff_ratio": 0.01259167,
+            "max_abs_diff": 46,
+            "identical": false,
+            "index": 2,
+            "point": {
+              "a": 0.3,
+              "b": 0.5
+            },
+            "within_tolerance": false
+          },
+          {
+            "a": "seek_seq_003.png",
+            "b": "seek_alt_003.png",
+            "shape_mismatch": false,
+            "diff_pixels": 7194,
+            "total_pixels": 480000,
+            "diff_ratio": 0.0149875,
+            "max_abs_diff": 31,
+            "identical": false,
+            "index": 3,
+            "point": {
+              "a": 0.5,
+              "b": 0.7
+            },
+            "within_tolerance": false
+          },
+          {
+            "a": "seek_seq_004.png",
+            "b": "seek_alt_004.png",
+            "shape_mismatch": false,
+            "diff_pixels": 6166,
+            "total_pixels": 480000,
+            "diff_ratio": 0.01284583,
+            "max_abs_diff": 84,
+            "identical": false,
+            "index": 4,
+            "point": {
+              "a": 0.7,
+              "b": 0.9
+            },
+            "within_tolerance": false
+          }
+        ],
+        "reasons": [
+          "seek 通过率 0.00% < 95%"
+        ]
+      }
+    },
+    "layout_violation": {
+      "name": "layout_violation",
+      "passed": false,
+      "detail": {
+        "violation_count": 2,
+        "off_canvas_count": 0,
+        "overlap_count": 2,
+        "clipped_off_canvas_count": 1,
+        "elements_examined": 16,
+        "text_elements": 12,
+        "canvas": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 800,
+          "y1": 600
+        },
+        "off_canvas": [],
+        "overlaps": [
+          {
+            "a": {
+              "selector": "body > main.app > header.app-header > div.stats > span.pill:nth-of-type(1)",
+              "text": "共 3"
+            },
+            "b": {
+              "selector": "strong#statTotal",
+              "text": "3"
+            },
+            "overlap_area": 140.9,
+            "overlap_ratio": 1.0
+          },
+          {
+            "a": {
+              "selector": "body > main.app > header.app-header > div.stats > span.pill:nth-of-type(2)",
+              "text": "完成 1"
+            },
+            "b": {
+              "selector": "strong#statDone",
+              "text": "1"
+            },
+            "overlap_area": 140.9,
+            "overlap_ratio": 1.0
+          }
+        ],
+        "clipped_off_canvas": [
+          {
+            "selector": "form#todoForm > label.sr-only",
+            "tag": "label",
+            "text": "新待办内容",
+            "rect": [
+              -9999.0,
+              122.4,
+              -9919.0,
+              146.4
+            ],
+            "overflow_px": 9999.0,
+            "clipped": true
+          }
+        ],
+        "reasons": [
+          "越界 0 处，文本重叠 2 处"
+        ]
+      }
+    }
+  },
+  "aux_checks": {
+    "animation_activity": {
+      "name": "animation_activity",
+      "passed": true,
+      "detail": {
+        "claim": true,
+        "pairs": 5,
+        "moving_pairs": 5,
+        "max_diff_pixels": 11041,
+        "frame_diffs": [
+          {
+            "a": "frameA_000.png",
+            "b": "frameA_001.png",
+            "shape_mismatch": false,
+            "diff_pixels": 9188,
+            "total_pixels": 480000,
+            "diff_ratio": 0.01914167,
+            "max_abs_diff": 66,
+            "identical": false,
+            "pair": [
+              0,
+              1
+            ]
+          },
+          {
+            "a": "frameA_001.png",
+            "b": "frameA_002.png",
+            "shape_mismatch": false,
+            "diff_pixels": 11041,
+            "total_pixels": 480000,
+            "diff_ratio": 0.02300208,
+            "max_abs_diff": 153,
+            "identical": false,
+            "pair": [
+              1,
+              2
+            ]
+          },
+          {
+            "a": "frameA_002.png",
+            "b": "frameA_003.png",
+            "shape_mismatch": false,
+            "diff_pixels": 9236,
+            "total_pixels": 480000,
+            "diff_ratio": 0.01924167,
+            "max_abs_diff": 185,
+            "identical": false,
+            "pair": [
+              2,
+              3
+            ]
+          },
+          {
+            "a": "frameA_003.png",
+            "b": "frameA_004.png",
+            "shape_mismatch": false,
+            "diff_pixels": 8024,
+            "total_pixels": 480000,
+            "diff_ratio": 0.01671667,
+            "max_abs_diff": 95,
+            "identical": false,
+            "pair": [
+              3,
+              4
+            ]
+          },
+          {
+            "a": "frameA_004.png",
+            "b": "frameA_005.png",
+            "shape_mismatch": false,
+            "diff_pixels": 7119,
+            "total_pixels": 480000,
+            "diff_ratio": 0.01483125,
+            "max_abs_diff": 45,
+            "identical": false,
+            "pair": [
+              4,
+              5
+            ]
+          }
+        ],
+        "reasons": []
+      }
+    }
+  },
+  "verdict": {
+    "passed": false,
+    "status": "fail",
+    "usable_for_training": false,
+    "failed_gates": [
+      "frame_determinism",
+      "seek_consistency",
+      "layout_violation"
+    ],
+    "not_applicable": [],
+    "aux_failed": [],
+    "gate1_render_success": true,
+    "note": "passed 只反映口径 v1.0-draft 的 4 项 Gate；usable_for_training 额外要求 aux 检查（animation_activity）不告警。动画死掉的产物 Gate 全过却不可用，建议在 CP1 变更单中把该检查登记为渲染成功率子项。"
+  },
+  "render": {
+    "ok": true,
+    "error": null,
+    "error_type": null,
+    "kind": "html",
+    "canvas": {
+      "x0": 0,
+      "y0": 0,
+      "x1": 800,
+      "y1": 600
+    },
+    "timeline": {
+      "mode": "waapi",
+      "unit": "normalized",
+      "duration_seconds": null,
+      "has_render_at": false,
+      "animations": 3,
+      "smil_count": 0,
+      "smil_duration": null,
+      "probe": {
+        "has_render_at": false,
+        "renderAt_arity": 0,
+        "duration": null,
+        "duration_ms": null,
+        "unit": null,
+        "animations": 3,
+        "smil_count": 0,
+        "smil_duration": null,
+        "svg_elements": 0,
+        "has_gsap": false,
+        "viewport": {
+          "w": 800,
+          "h": 600
+        },
+        "doc": {
+          "w": 800,
+          "h": 600
+        },
+        "title": "待办事项 · Memore-D1"
+      },
+      "requested": "auto"
+    },
+    "claims_animation": {
+      "claims": true,
+      "signals": [
+        "css animation shorthand"
+      ],
+      "weak_signals": [
+        "仅 @keyframes 定义"
+      ]
+    },
+    "frames_a": [
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0043\\verify\\frameA_000.png",
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0043\\verify\\frameA_001.png",
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0043\\verify\\frameA_002.png",
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0043\\verify\\frameA_003.png",
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0043\\verify\\frameA_004.png",
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0043\\verify\\frameA_005.png"
+    ],
+    "frames_b": [
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0043\\verify\\frameB_000.png",
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0043\\verify\\frameB_001.png",
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0043\\verify\\frameB_002.png",
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0043\\verify\\frameB_003.png",
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0043\\verify\\frameB_004.png",
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0043\\verify\\frameB_005.png"
+    ],
+    "frames_a_count": 6,
+    "frames_b_count": 6,
+    "seek": {
+      "applicable": true,
+      "mode": "waapi",
+      "reason": null,
+      "pairs": [
+        {
+          "a": 0.0,
+          "b": 0.1,
+          "seq_frame": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0043\\verify\\seek_seq_000.png",
+          "seek_frame": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0043\\verify\\seek_alt_000.png"
+        },
+        {
+          "a": 0.1,
+          "b": 0.3,
+          "seq_frame": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0043\\verify\\seek_seq_001.png",
+          "seek_frame": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0043\\verify\\seek_alt_001.png"
+        },
+        {
+          "a": 0.3,
+          "b": 0.5,
+          "seq_frame": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0043\\verify\\seek_seq_002.png",
+          "seek_frame": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0043\\verify\\seek_alt_002.png"
+        },
+        {
+          "a": 0.5,
+          "b": 0.7,
+          "seq_frame": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0043\\verify\\seek_seq_003.png",
+          "seek_frame": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0043\\verify\\seek_alt_003.png"
+        },
+        {
+          "a": 0.7,
+          "b": 0.9,
+          "seq_frame": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0043\\verify\\seek_seq_004.png",
+          "seek_frame": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0043\\verify\\seek_alt_004.png"
+        }
+      ]
+    },
+    "dom_summary": {
+      "elements": 16,
+      "scanned": 16,
+      "canvas": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 800,
+        "y1": 600
+      },
+      "viewport": {
+        "w": 800,
+        "h": 600
+      },
+      "doc": {
+        "w": 800,
+        "h": 600
+      },
+      "animations": 3
+    },
+    "errors": {
+      "page_errors": [],
+      "console_errors": [],
+      "request_failures": [],
+      "timeouts": [],
+      "fatal": null,
+      "aborted": false
+    },
+    "timings": {
+      "pass_a_ms": 872,
+      "pass_b_ms": 810,
+      "dom_ms": 315,
+      "seek_ms": 4038,
+      "total_ms": 7843
+    }
+  },
+  "errors": []
+}

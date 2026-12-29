@@ -1,0 +1,15 @@
+{
+  "model": "qwen4-35b-a3b",
+  "free_quota": 1000000,
+  "runs": [
+    {"run": 1, "tokens": 171319, "calls": 52, "note": "timeout 1500s 中断"},
+    {"run": 2, "tokens": 212714, "calls": 55, "note": "timeout 1800s 中断"},
+    {"run": 3, "tokens": 256543, "calls": 67, "note": "完整跑完"},
+    {"run": 4, "tokens": 247193, "calls": 67, "note": "完整跑完"},
+    {"run": 5, "tokens": 116404, "calls": 34, "note": "达到 token 预算上限自动停止"}
+  ],
+  "total_tokens": 1004173,
+  "total_calls": 275,
+  "quota_used_pct": 100.4,
+  "note": "预算在调用前检查, 最后一次调用略微超出(超 4173 tokens)"
+}

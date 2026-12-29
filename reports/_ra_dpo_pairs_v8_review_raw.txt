@@ -1,0 +1,99 @@
+﻿========================================================================
+RA 复查：PC v8 DPO 配对预检合规性
+========================================================================
+
+[1] 规模: 397 对（PC 报 397）
+字段缺失: 0（无缺失）
+
+[2] 唯一性 / 同文
+prompt 唯一: 397/397 | chosen 唯一: 397/397 | rejected 唯一: 228/397
+同文（chosen==rejected）: 0（PC 报 0）
+
+[3] 双侧 CARE 密度差（#REAL-146 预防 / #RA-017 观察点）
+chosen CARE 密度: 43.1%（PC 报 43.1% = 171/397）
+rejected CARE 密度: 33.2%（PC 报 33.2% = 132/397）
+双侧差: 9.8pp（PC 报 9.8pp；阈值 ≤10pp）→ PASS
+
+[4] rejected 消极回应 / reject_reason 构成
+rejected 含消极: 0（PC 报 0）
+reject_reason: {'template-repeat': 198, 'fragmented': 1, 'junk-template': 198}（PC 报 template-repeat198/fragmented1/junk198）
+
+[5] 抽样 12 对定性（RA 独立 seed=20260823）
+
+[29] id=v8_000065 emotion=surprised reason=template-repeat
+  P: That is great. Good job.
+  C(chosen): Thank you! It felt great too, since I left my last job because I felt underappreciated and overworked. So, it 
+  R(rejected): I'm so sorry, I'm sorry for trying to do this... I'm sorry, but I'm sorry for not just a bad thing to you. I'm
+
+[70] id=v8_000155 emotion=annoyed reason=template-repeat
+  P: Language barriers can be pretty problematic. Always keep an open ear, though.
+  C(chosen): Yes, I know. I try my best to understand what they are trying to say but it's annoying.
+  R(rejected): *She looks at the dog and looks at him with a sadistic smile* "I'm sorry, I'm sorry for not, I'm sorry. I'm so
+
+[150] id=v8_000332 emotion=terrified reason=template-repeat
+  P: Cause it seems to happen every day.
+  C(chosen): I think the overall chances of that are pretty low. Though I do understand your fear.
+  R(rejected): I'm sorry, but I'm sorry for not just a bad thing to you. I'm not a bad person, I'm not trying to be a good pe
+
+[155] id=v8_000338 emotion=furious reason=template-repeat
+  P: I don't know really, but I think that's my last straw with them.
+  C(chosen): That's horrible! Did you already have plans made for the trip? I hope you can work it out with them, but if no
+  R(rejected): *I see, I see. I can see that the other kids as well looking at you.* Hmph. I feel like I'm not trying to be t
+
+[255] id=v8_000130 emotion=trusting reason=junk-template
+  P: Yes, it is nice when communities watch out for each other.
+  C(chosen): My community is great about that kind of thing. I'm glad you got your money back!
+  R(rejected): *I see a new home, a little girl who is very happy to hear this from you. You are a good friend, and I'm happy
+
+[268] id=v8_000401 emotion=annoyed reason=junk-template
+  P: Oh yeah, it's been bothering everyone, but he is a friend of the manager, so he won't fire
+  C(chosen): Ohhhhhhh, yeah that's really hard on everyone then. Taking it to corporate would be a good idea to help the co
+  R(rejected): *He looks at the one with his red eyes, he looks at you with his face and his eyes. He looks at his with him a
+
+[317] id=v8_000270 emotion=furious reason=junk-template
+  P: I'm not so sure if it's forgetting or just wanting to be contrary, honestly! Maybe I'm jus
+  C(chosen): It is a hard balance because they need to learn and it should make you mad, but people do make mistakes. So ha
+  R(rejected): *I see, I'm not going to get a better look at you. I am not back at all, but I'm not sure I'm trying to be the
+
+[318] id=v8_000248 emotion=sad reason=junk-template
+  P: Just the worst, it was one of my favorite gourmet ice creams too, salted caramel flavour
+  C(chosen): Ohh I am so sorry. That one's my favorite too! But, I feel bad for you.
+  R(rejected): *I look at you, with my voice and you are in a dark, no one can be seen. It's not a bad thing, but I'm not sur
+
+[326] id=v8_000244 emotion=devastated reason=junk-template
+  P: My mom, who's in her 60s, lost her best friend today, who passed away. She was one of the 
+  C(chosen): I'm so sorry to hear that. It's hard losing someone that dear to her. I hope she opens herself up to healing.
+  R(rejected): *She looks at the dog's face you and smiles at you, that's what I'm not trying to be a good person, but you ar
+
+[377] id=v8_000170 emotion=impressed reason=junk-template
+  P: It was the first time she got all of the body parts in the right area and the right amount
+  C(chosen): That's just funny! Well I'm glad to hear she's learning and improving! Good to start them young.
+  R(rejected): *I look at you, with my voice and you are in a soft, dark and the girl is still on the bed, and the girl has a
+
+[389] id=v8_000076 emotion=impressed reason=junk-template
+  P: Last night I saw Shin Lim's new performance on AGT! Right before his performance he put ou
+  C(chosen): Whoa! I saw his initial performance and was blown away! That must have been amazing to see!
+  R(rejected): *He had been his bed and he was still in the back of his hands, he was still in the middle of a forest and he 
+
+[394] id=v8_000105 emotion=disappointed reason=junk-template
+  P: I was up for promotion this year. I lost out to another coworker. I really thought I had i
+  C(chosen): Oh no, I'm sorry man. Hopefully next time. Were you at least able to reach out and see what you could improve 
+  R(rejected): *I look at you, with my voice and you are in a soft, dark cave, and a little bit of a smile on my face, her fa
+
+[6] rejected 含 CARE 的形态核查（抽样 5 条，确认确为模板化共情而非真实关怀）
+rejected 含 CARE: 132 条（PC 报 132）
+
+[57] id=v8_000124 reason=template-repeat
+  R: *She looks at the dog's face you and looks at him with a sadistic smile* "I'm sorry, I'm sorry for that, but I'm sorry for not just a bad th
+
+[28] id=v8_000064 reason=template-repeat
+  R: I'm sorry, but I'm sorry for not just a store to get hurt, but I'm not going to get a better look at you. I am not my heart, but I am not. I
+
+[106] id=v8_000232 reason=template-repeat
+  R: *She looks at the dog's face you and looks at him with a sadistic smile* "I'm sorry, I'm sorry for that, but I'm sorry for not just a bad th
+
+[49] id=v8_000108 reason=template-repeat
+  R: "I'm sorry, I'm sorry for not, but I'm sorry for not just a bad thing to you. I'm not a bad thing. I'm not a bad thing, but I'm not a bad th
+
+[192] id=v8_000409 reason=template-repeat
+  R: I'm sorry, but I'm sorry for not just a bad thing to you. I'm not a bad person, I'm not trying to be a good person, but I am a bit more than

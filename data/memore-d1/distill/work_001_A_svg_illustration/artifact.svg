@@ -1,0 +1,91 @@
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7f3ea"/>
+      <stop offset="1" stop-color="#ece5d5"/>
+    </linearGradient>
+    <linearGradient id="petal" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#e8a7b6"/>
+      <stop offset="0.55" stop-color="#f3cdd6"/>
+      <stop offset="1" stop-color="#fbf0f2"/>
+    </linearGradient>
+    <linearGradient id="petalDeep" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#d98a9e"/>
+      <stop offset="0.6" stop-color="#ecb6c3"/>
+      <stop offset="1" stop-color="#f6dde3"/>
+    </linearGradient>
+    <radialGradient id="leaf" cx="0.5" cy="0.45" r="0.7">
+      <stop offset="0" stop-color="#5a6e5a"/>
+      <stop offset="0.7" stop-color="#3c4f42"/>
+      <stop offset="1" stop-color="#2a3a30"/>
+    </radialGradient>
+    <radialGradient id="leafLight" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0" stop-color="#7d9078"/>
+      <stop offset="0.8" stop-color="#55685a"/>
+      <stop offset="1" stop-color="#42544a"/>
+    </radialGradient>
+    <linearGradient id="stem" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#42544a"/>
+      <stop offset="0.5" stop-color="#5f7263"/>
+      <stop offset="1" stop-color="#384a40"/>
+    </linearGradient>
+    <filter id="blurSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+    <filter id="blurWash" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <!-- 宣纸底色 -->
+  <rect x="0" y="0" width="400" height="300" fill="url(#paper)"/>
+
+  <!-- 远山淡墨晕染 -->
+  <path d="M0 120 Q60 90 120 112 T250 105 T400 118 L400 150 L0 150 Z"
+        fill="#9aa5a0" opacity="0.18" filter="url(#blurWash)"/>
+  <path d="M0 140 Q90 118 180 135 T400 132 L400 165 L0 165 Z"
+        fill="#7e8b85" opacity="0.14" filter="url(#blurWash)"/>
+
+  <!-- 水面淡墨 -->
+  <ellipse cx="200" cy="235" rx="170" ry="26" fill="#8fa098" opacity="0.12" filter="url(#blurWash)"/>
+
+  <!-- 大片荷叶（左下） -->
+  <path d="M120 232
+           C60 220 34 186 52 158
+           C66 136 108 128 150 142
+           C196 158 210 196 188 220
+           C170 238 148 240 120 232 Z"
+        fill="url(#leaf)" opacity="0.85"/>
+  <path d="M120 232 C60 220 34 186 52 158 C66 136 108 128 150 142"
+        fill="none" stroke="#1f2c24" stroke-width="1.4" opacity="0.45"/>
+  <!-- 叶脉 -->
+  <g stroke="#22332a" stroke-width="0.9" opacity="0.5" fill="none">
+    <path d="M124 226 C104 200 88 180 70 166"/>
+    <path d="M124 226 C100 214 76 206 58 200"/>
+    <path d="M124 226 C118 196 116 172 116 148"/>
+    <path d="M124 226 C136 198 150 176 150 148"/>
+    <path d="M124 226 C150 214 170 206 186 200"/>
+  </g>
+  <!-- 荷叶枯笔飞白 -->
+  <path d="M60 170 C80 150 110 142 140 148" fill="none"
+        stroke="#e9e2d2" stroke-width="2" opacity="0.35" stroke-linecap="round"/>
+
+  <!-- 小荷叶（右上，半卷） -->
+  <path d="M300 150
+           C268 144 254 122 266 106
+           C276 92 306 90 328 102
+           C350 114 352 136 338 146
+           C328 153 314 153 300 150 Z"
+        fill="url(#leafLight)" opacity="0.8"/>
+  <g stroke="#2c3d33" stroke-width="0.7" opacity="0.45" fill="none">
+    <path d="M302 147 C288 130 278 118 270 108"/>
+    <path d="M302 147 C300 128 300 112 300 98"/>
+    <path d="M302 147 C314 130 322 118 328 106"/>
+  </g>
+  <!-- 卷边 -->
+  <path d="M266 106 C276 92 306 90 328 102" fill="none"
+        stroke="#22312a" stroke-width="1.2" opacity="0.5"/>
+
+  <!-- 花茎 -->
+  <path d="M222 246 C220 210 216 170 210

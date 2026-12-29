@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memore-D1 · 登录</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --card: #171a23;
+    --field: #1f2430;
+    --border: #2b3242;
+    --text: #e8ebf2;
+    --muted: #8a93a6;
+    --accent: #5b8cff;
+    --accent-hover: #4a7bf0;
+    --error: #ff6b6b;
+    --success: #4ade80;
+    --radius: 14px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow-x: hidden;
+  }
+
+  /* 背景装饰 */
+  .bg-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(600px 400px at 20% 15%, rgba(91,140,255,.10), transparent 70%),
+      radial-gradient(500px 350px at 85% 85%, rgba(139,92,246,.08), transparent 70%);
+  }
+
+  main {
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px 32px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    display: grid;
+    gap: 22px;
+    opacity: 0;
+    transform: translateY(24px) scale(.98);
+    will-change: opacity, transform;
+  }
+
+  header.brand { text-align: center; display: grid; gap: 8px; }
+
+  .logo {
+    width: 56px; height: 56px;
+    margin: 0 auto;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #5b8cff, #8b5cf6);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 22px; letter-spacing: .5px;
+    box-shadow: 0 8px 24px rgba(91,140,255,.35);
+  }
+
+  h1 { font-size: 1.35rem; font-weight: 600; }
+  header.brand p { color: var(--muted); font-size: .875rem; }
+
+  form { display: grid; gap: 18px; }
+
+  .field { display: grid; gap: 6px; }
+
+  .field label {
+    font-size: .8125rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .input-wrap { position: relative; display: flex; }
+
+  .input-wrap input {
+    width: 100%;
+    background: var(--field);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 14px;
+    font-size: .95rem;
+    color: var(--text);
+    outline: none;
+    transition: border-color .18s, box-shadow .18s;
+  }
+
+  .input-wrap input::placeholder { color: #566076; }
+
+  .input-wrap input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(91,140,255,.18);
+  }
+
+  .input-wrap input.invalid {
+    border-color: var(--error);
+    box-shadow: 0 0 0 3px rgba(255,107,107,.15);
+  }
+
+  .toggle-pw {
+    position: absolute;
+    right: 6px; top: 50%;
+    transform: translateY(-50%);
+    background: none; border: none;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    font-size: .75rem;
+  }
+  .toggle-pw:hover { color: var(--text); background: rgba(255,255,255,.05); }
+
+  .error-msg {
+    font-size: .75rem;
+    color: var(--error);
+    min-height: 1em;
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  .error-msg.show { opacity: 1; transform: translateY(0); }
+
+  button[type="submit"] {
+    position: relative;
+    border: none;
+    border-radius: 10px;
+    padding: 13px;
+    font-size: .95rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    cursor: pointer;
+    transition: background .18s, transform .1s;
+    overflow: hidden;
+  }
+  button[type="submit"]:hover:not(:disabled) { background: var(--accent-hover); }
+  button[type="submit"]:active:not(:disabled) { transform: scale(.985); }
+  button[type="submit"]:disabled { opacity: .7; cursor: wait; }
+
+  .spinner {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 18px; height: 18px;
+    margin: -9px 0 0 -9px;
+    border: 2px solid rgba(255,255,255,.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    opacity: 0;
+  }
+  button.loading .btn-label { visibility: hidden; }
+  button.loading .spinner { opacity: 1; }
+
+  .success-banner {
+    background: rgba(74,222,128,.12);
+    border: 1px solid rgba(74,222,128,.4);
+    color: var(--success);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: .85rem;
+    text-align: center;
+    display: none;
+  }
+
+  footer.hint {
+    text-align: center;
+    font-size: .8125rem;
+    color: var(--muted);
+  }
+  footer.hint a { color: var(--accent); text-decoration: none; }
+  footer.hint a:hover { text-decoration: underline; }
+
+  @media (max-width: 420px) {
+    .card { padding: 30px 22px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<main>
+  <section class="card" id="card" aria-labelledby="title">
+    <header class="brand">
+      <div class="logo" aria-hidden="true">M</div>
+      <h1 id="title">欢迎回来</h1>
+      <p>登录 Memore-D1 继续使用</p>
+    </header>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="username">用户名</label>
+        <div class="input-wrap">
+          <input type="text" id="username" name="username"
+                 placeholder="请输入用户名" autocomplete="username"
+                 aria-describedby="usernameError">
+        </div>
+        <p class="error-msg" id="usernameError" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="password">密码</label>
+        <div class="input-wrap">
+          <input type="password" id="password" name="password"
+                 placeholder="请输入密码" autocomplete="current-password"
+                 aria-describedby="passwordError">
+          <button type="button" class="toggle-pw" id="togglePw"
+                  aria-label="显示密码">显示</button>
+        </div>
+        <p class="error-msg" id="passwordError" role="alert"></p>
+      </div>
+
+      <div class="success-banner" id="successBanner" role="status">
+        ✓ 登录成功，正在进入…
+      </div>
+
+      <button type="submit" id="submitBtn">
+        <span class="btn-label">登 录</span>
+        <span class="spinner" aria-hidden="true"></span>
+      </button>
+    </form>
+
+    <footer class="hint">
+      还没有账号？<a href="#" onclick="return false">立即注册</a>
+    </footer>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- 确定性时间轴动画（t 驱动，不使用 wall-clock） ---------- */
+  var card = document.getElementById("card");
+  var ENTER_DURATION = 650; // ms
+
+  function clamp01(x) { return Math.min(1, Math.max(0, x)); }
+  function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+
+  // 根据动画时间 t（0 ~ ENTER_DURATION）渲染卡片状态
+  function renderEnterAt(t) {
+    var p = easeOutCubic(clamp01(t / ENTER_DURATION));
+    card.style.opacity = p.toFixed(3);
+    var y = 24 * (1 - p);
+    var s = 0.98 + 0.02 * p;
+    card.style.transform = "translateY(" + y + "px) scale(" + s + ")";
+  }
+
+  var animStart = null;
+  function tick(now) {
+    if (animStart === null) animStart = now;
+    var t = now - animStart; // 确定性时间轴参数
+    renderEnterAt(t);
+    if (t < ENTER_DURATION) requestAnimationFrame(tick);
+  }
+
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    renderEnterAt(ENTER_DURATION); // 直接渲染终态
+  } else {
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- 密码显隐 ---------- */
+  var pwInput = document.getElementById("password");
+  var togglePw = document.getElementById("togglePw");
+  togglePw.addEventListener("click", function () {
+    var show = pwInput.type === "password";
+    pwInput.type = show ? "text" : "password";
+    togglePw.textContent = show ? "隐藏" : "显示";
+    togglePw.setAttribute("aria-label", show ? "隐藏密码" : "显示密码");
+  });
+
+  /* ---------- 表单校验与提交（模拟异步，纯前端演示） ---------- */
+  var form = document.getElementById("loginForm");
+  var username = document.getElementById("username");
+  var submitBtn = document.getElementById("submitBtn");
+  var banner = document.getElementById("successBanner");
+  var usernameError = document.getElementById("usernameError");
+  var passwordError = document.getElementById("passwordError");
+
+  function setError(input, msgEl, msg) {
+    if (msg) {
+      input.classList.add("invalid");
+      msgEl.textContent = msg;
+      msgEl.classList.add("show");
+    } else {
+      input.classList.remove("invalid");
+      msgEl.textContent = "";
+      msgEl.classList.remove("show");
+    }
+  }
+
+  [username, pwInput].forEach(function (el) {
+    el.addEventListener("input", function () {
+      setError(el, el === username ? usernameError : passwordError, "");
+    });
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (submitBtn.disabled) return;
+
+    var ok = true;
+    if (!username.value.trim()) {
+      setError(username, usernameError, "请输入用户名");
+      ok = false;
+    }
+    if (!pwInput.value) {
+      setError(pwInput, passwordError, "请输入密码");
+      ok = false;
+    }
+    if (!ok) return;
+
+    submitBtn.disabled = true;
+    submitBtn.classList.add("loading");
+
+    // 模拟请求耗时（确定性步骤，仅用于演示 UI 状态）
+    var steps = 0;
+    var timer = setInterval(function () {
+      steps++;
+      if (steps >= 12) {
+        clearInterval(timer);
+        submitBtn.classList.remove("loading");
+        banner.style.display = "block";
+        submitBtn.textContent = "已完成";
+        submitBtn.disabled = true;
+      }
+    }, 100);
+  });
+})();
+</script>
+</body>
+</html>

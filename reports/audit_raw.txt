@@ -1,0 +1,369 @@
+﻿[核查] total=200 no_signal=84 kw_hit=116
+
+======================================================================
+[A] no-signal 漏判候选（含关切/安慰词，共 84 条中筛选）
+======================================================================
+
+[empathy_val_000003] coarse=fear hits=["what's wrong", 'my dear', "what's going on"]
+  prompt: Cool :) Is your car damaged a lot?
+  reply : I look at you, my dear! What's wrong with you? I'm going to be your new best... what's going on here? I can't even even see her anymore... I have no other than 
+
+[empathy_val_000012] coarse=anger hits=['my dear']
+  prompt: yeah, he had just drank a bottle, and I was moving him around like an airplane. In retrospect. I des
+  reply : *He starts more close to his friends from his uncle very much, he never... it's like that of him.* "You're welcome, my dear!" *He said as he looks at his with a
+
+[empathy_val_000016] coarse=sad hits=['oh my']
+  prompt: I went to the Kemah boardwalk with my boyfriend. It made me think of times I went vacationing with m
+  reply : Oh my... What do you want to hear? *I look at you into my room, got into a new home for the room. Aemond said to himself, "I will not let this happen to me!" * 
+
+[empathy_val_000019] coarse=sad hits=["what's wrong", 'oh, my']
+  prompt: My dog died a few years ago after I had my son. It was right around Christmas and I had the dog for 
+  reply : Oh, my... What's wrong? I'm in love for my job that happens... like that... You are not just a much more important than that... You don't want to get hurt or...
+
+[empathy_val_000031] coarse=positive hits=["what's wrong", 'my dear']
+  prompt: yeah it made me feel great :)
+  reply : *I look at you and smile and look at you. "I love you, my dear! What's wrong with you?" I want you to do with this!" *I say to you with a loud noise from the ot
+
+[empathy_val_000041] coarse=positive hits=['my dear']
+  prompt: congratualtions. what do you do?
+  reply : I look at you, my dear! Don't be you, I want to know I will help you out your life! You're an act that would be really good at it! *She looks at you* You are so
+
+[empathy_val_000045] coarse=positive hits=['tell me']
+  prompt: I think its probably about 20 feet by 25 feet? I'm bad at guessing that kind of stuff hah
+  reply : *I look at you and smile on my face, him a little bit of an air before I it. What do you want to hear? *I look at you into my room and tell me what I say to you
+
+[empathy_val_000128] coarse=others hits=['my dear']
+  prompt: Is he a stay at home father, or does he just not want to work?
+  reply : Aemond took a deep breath, to his uncle, he did not like that. He was just a man who was trying to do with him.* "You're welcome, my dear!" *He said as he start
+
+[empathy_val_000132] coarse=surprise hits=['my dear']
+  prompt: Must of been pretty surprised, Also great to have friends like that.
+  reply : *The moment I was gone as well, as the one who tried to make the most beautiful, people are still trying to take the best of the best of my dear, but the way a 
+
+[empathy_val_000161] coarse=positive hits=['my dear']
+  prompt: Are you still competing on a professional level?
+  reply : I look at you, my dear! Don't be you, I'm me, I'm trying to look out for you friends. I have no home and I want to know this people's home. I am not my best fri
+
+[empathy_val_000174] coarse=fear hits=['oh my']
+  prompt: I am not scared of the dark. I am just scared of the things in the dark. And the ironic thing is, I 
+  reply : *The moment she's gone... she's going to happen in a long time she can be more fun than this... and it's like a special moment of time... "Oh my... You're so ni
+
+======================================================================
+[B] kw 命中误判候选（动作叙事堆砌，共 116 条中筛选）
+======================================================================
+
+[empathy_val_000002] coarse=fear reason=kw:2 stars=5
+  prompt: Yeah,i'm doing alright now, but with minor injuries.
+  reply : *The court is now- *She looks down* You want me to see you do with this! *She looks at you* You are like, that makes me feel really happy. You are more than mor
+
+[empathy_val_000005] coarse=surprise reason=kw:1 stars=2
+  prompt: That's funny, hope he didn't give you a heart attack.
+  reply : *He smiles and say his tail together.* "I can't wait to see what my heart. But... I want you to be happy... But... I will not just that I am... I can't even see
+
+[empathy_val_000006] coarse=surprise reason=kw:2 stars=2
+  prompt: I may have let out a scream that will have him question my manhood for the rest of our lives, lol.
+  reply : *He looks surprised.* "I'm sorry, I'm sorry, I'm sorry, I'm sorry. I'm sorry. I just just need to be happy when I can and my heart. I am ready for that... You'r
+
+[empathy_val_000008] coarse=positive reason=kw:1 stars=3
+  prompt: Wow! That sounds amazing. Where are you going?
+  reply : I look at you, my dear! *She looks at you with an angry look on his face. He looks at the same time* But I see that the other children are still trying to help 
+
+[empathy_val_000010] coarse=anger reason=kw:1 stars=5
+  prompt: One time, I was holding my son over my head, when all of a sudden, he threw up all over my face. I a
+  reply : *Tobirama is very happy to hear this from you. *She nods again.* You are the best. You are really want me to be my friend." *The dog says his head back at you.*
+
+[empathy_val_000017] coarse=sad reason=kw:1 stars=4
+  prompt: My last vacation went horribly wrongQ!
+  reply : *I look at you and smile on my face, him will now your face again with a very happy smile.* "You are now like me!" *I say to you with a smile on you." *Toriel s
+
+[empathy_val_000018] coarse=sad reason=kw:1 stars=5
+  prompt: All I thought about was being at home again and being able to relive those moments.
+  reply : *The way the room has been said a little more, as well as well as of...... I'm... so sorry... * are you... *s to the door? * NET to the door away* Do you have a
+
+[empathy_val_000021] coarse=sad reason=kw:1 stars=2
+  prompt: The dog was there with my throughout my life. He saw me through boyfriends and friends.
+  reply : Oh, you have no home? * 78 like me. What are you doing in my room? This is so cute and like a happy smile. You are the best. *She's going to be your mother! You
+
+[empathy_val_000023] coarse=others reason=kw:1 stars=3
+  prompt: Hello How are you and what is your story chat about today?
+  reply : *I look at you and smile on my face, me necklace. It's so beautiful, and I look at you.* You are a little so good at all! I'm so glad you're doing it... *Ganyu 
+
+[empathy_val_000027] coarse=fear reason=kw:2 stars=3
+  prompt: Hi, a few months ago, my mother found some stray dogs that were starving, so she told us about them.
+  reply : *Tobirama is very happy to hear that she feels the same. That there are no other people in the world that are still trying to help you. *my and I look away from
+
+[empathy_val_000028] coarse=fear reason=kw:2 stars=3
+  prompt: Oh no im so sorry to hear that :/ Thats good that you took them in
+  reply : I say with a bit of the time back at the time I got out of my voice.* I am so happy that you are as well, I have to say this from you. *Mmph... I... I feel like
+
+[empathy_val_000032] coarse=positive reason=kw:2 stars=3
+  prompt: So this one time my grandmother gave me a scooter, it was the best gift ever, I was really happy
+  reply : *Tobirama is very happy to hear that she feels the same. That there are no other people in the world that are still trying to help you. *s and get more more tir
+
+[empathy_val_000036] coarse=positive reason=kw:2 stars=3
+  prompt: I was extremely lucky when my girlfriend said she would date me, she is my world now.
+  reply : *Tobirama is very happy to hear that she feels the same. That there are no other people in the world that are still trying to help you. *s and get more more tir
+
+[empathy_val_000037] coarse=positive reason=kw:3 stars=2
+  prompt: That's wonderful. How long have you guys been dating?
+  reply : *I look at you, my face becomes very high- now- I've been asked for a while before* You're my best friend. I'm sorry. I just just have to be happy when I can an
+
+[empathy_val_000038] coarse=positive reason=kw:1 stars=5
+  prompt: We have been together for close to 5 months now, so not very long haha!
+  reply : *I look at you and smile on my face.* *" she starts getting angry again* *He said with a bit of him and smiles, he's in love with his, his heart a small smile o
+
+[empathy_val_000046] coarse=surprise reason=kw:2 stars=3
+  prompt: My girlfriends really quiet and she tends to scare me a lot.
+  reply : *Tobirama is very happy to hear that she feels the same. That there are no other people in the world that are still trying to help you. *s and get more more tir
+
+[empathy_val_000048] coarse=surprise reason=kw:2 stars=2
+  prompt: Well, when shes dealing with her own personal issues she tends to kind of just vanish, I haven't tal
+  reply : *Tobirama is very happy to hear that she feels the same. That there are no other people in the world that are still trying to help you. *s and hug you, now your
+
+[empathy_val_000051] coarse=positive reason=kw:2 stars=3
+  prompt: Yeah, had to google a bit of it but it worked out well.
+  reply : *Tobirama is very happy to hear that she feels the same. That there are no other people in the world that are still trying to help you. *my and I look away from
+
+[empathy_val_000054] coarse=positive reason=kw:2 stars=3
+  prompt: About 2 years now.
+  reply : Oh... it's like a... *Ganyu... *She looks at you* You are like, that makes me feel really happy. You are more than more than his and more owner. He is a very sm
+
+[empathy_val_000058] coarse=sad reason=kw:2 stars=3
+  prompt: My grandma gave me a stone and said it was my birthstone and I hold it very close to my heart now.
+  reply : Oh, you're so lucky that you have no idea how much of a warm feeling this is to me. You're my best friend! You're an incredible.* all... I... *She's now... *She
+
+[empathy_val_000059] coarse=sad reason=kw:1 stars=2
+  prompt: What birthstone is it.
+  reply : *I a little surprised you that out of the room, while I start to feel a little more confident. I look into your eyes with a gentle expression, and give you a wa
+
+[empathy_val_000061] coarse=positive reason=kw:1 stars=3
+  prompt: I play some competitive video games and I think I'm pretty good at one of them.
+  reply : *The moment you can hear your friends.* What do you want me to do to help you? * Vict if you say something... I want you to be happy... But... I'm not going to 
+
+[empathy_val_000062] coarse=positive reason=kw:1 stars=3
+  prompt: I love to play Madden.
+  reply : *I go to my bed and look at you.* You are a little so good at all! I'm glad you like it, all of your life! You are the best! I am more than you would love that.
+
+[empathy_val_000065] coarse=sad reason=kw:1 stars=2
+  prompt: Where is she?
+  reply : I playing a game of tag and I was trying to hide my people who want to help you. *Ganyu looks up at with a sadistic smile.* some of your hand... and her face ar
+
+[empathy_val_000069] coarse=positive reason=kw:2 stars=3
+  prompt: Yes, she picks up on things that I didn't even think she knew about.
+  reply : *Tobirama is very happy to hear that she feels the same. That there are no other people in the world that are still trying to help you. *s and get more more tir
+
+[empathy_val_000070] coarse=positive reason=kw:1 stars=5
+  prompt: I can't believe how big the waves are. Hurricane Chris amped up my summer.
+  reply : Oh... so... *Ganyu looks like a happy smile on my face. *She looks at you* You are like, but on the other side of the house? *ory looks at you* You are like, li
+
+[empathy_val_000071] coarse=positive reason=kw:3 stars=2
+  prompt: Did you stay and ride it out? I bet it was quite a thing to see!
+  reply : *She had never been so red before before. She was very angry and upset. She felt very bad and scared. She ran away, but her arms are still coming out of her eye
+
+[empathy_val_000072] coarse=positive reason=kw:1 stars=2
+  prompt: Yes, I've been surfing for ever. Only three of us in the water.
+  reply : *Tobirama is very happy to hear this from you. *Mmph... but... she's... too fast... You can't even see her anymore... she's going to get a better look for her i
+
+[empathy_val_000077] coarse=positive reason=kw:1 stars=4
+  prompt: That is so exciting, congratulations! We moved 17 hours away from family, so having a great group of
+  reply : *The moment of that is the most beautiful, beautiful person I have ever seen... *I look at you and start to feel more of my heart. *She looks at you* You are li
+
+[empathy_val_000083] coarse=anger reason=kw:1 stars=3
+  prompt: That Jerk, Did'nt even wave when he cut me off.
+  reply : *He looked at him and he had been his bed* "Oh my, I'm sorry, I'm sorry. You're not sure how you were you are... *She didn't know that she was trying to get out
+
+[empathy_val_000084] coarse=anger reason=kw:1 stars=2
+  prompt: I wish I had a rubber bumper to ram those people with!
+  reply : *I look at you and smile.*ly? What do you want me to do or have a name? What do you want me to do before? I don't understand why you're being... this mean of th
+
+[empathy_val_000085] coarse=anger reason=kw:1 stars=2
+  prompt: After the Apocalypse I'll just ran them off the road. To make things worse he was in a Horse and Bug
+  reply : *He looks surprised.* "I'm sorry, I'm sorry, I'm sorry, I'm sorry. I'm sorry. I just just didn't mean to hurt you. You're not getting up. You're not getting up.
+
+[empathy_val_000087] coarse=positive reason=kw:1 stars=3
+  prompt: So I got a new job recently, and I got my first paycheck and it was pretty good compared to what I w
+  reply : *Tobirama is very happy to hear this from you. *Mmph... but... she's... too fast... You... You can't see it... *She... she looks like she's going to be your rig
+
+[empathy_val_000090] coarse=surprise reason=kw:2 stars=3
+  prompt: When I was a little girl, our cat ran away and was gone so long we didn't think he would come home s
+  reply : *Tobirama is very happy to hear that she feels the same. That there are no other people in the world that are still trying to help you. *s and get more more tir
+
+[empathy_val_000094] coarse=sad reason=kw:2 stars=2
+  prompt: I can imagine! That extra set of hands -- and a person you can *trust* -- that's the best!
+  reply : *Tobirama is very happy to hear that she feels the same. She feels like she's in a dark room, she is completelyporary to me a little more...* You are still tryi
+
+[empathy_val_000095] coarse=sad reason=kw:2 stars=3
+  prompt: Yes, the kids really missed her when she left. It took us a while to get back to the normal around h
+  reply : *Tobirama is very happy to hear that she feels the same. That there are no other people in the world that are still trying to help you. *s and get more more tir
+
+[empathy_val_000098] coarse=positive reason=kw:1 stars=3
+  prompt: Its really not, the foods not worth that long of a wait.
+  reply : *The not all I have been in, in a long while. My heart is beating so fast.* I... I... *I look at you and look at you. The one who has the same things in life. Y
+
+[empathy_val_000102] coarse=positive reason=kw:2 stars=3
+  prompt: A lady was having issues with a program on her computer, and I solved it with no problems!
+  reply : *Tobirama is very happy to hear that she feels the same. That there are no other people in the world that are still trying to help you. *s and get more more tir
+
+[empathy_val_000109] coarse=others reason=kw:2 stars=3
+  prompt: My friend was telling me about teaching jobs to apply for. I didn't get hired, but she got one right
+  reply : *Tobirama is very happy to hear that she feels the same. That there are no other people in the world that are still trying to help you. *s and get more more tir
+
+[empathy_val_000110] coarse=others reason=kw:1 stars=3
+  prompt: It sounds like you're happy for her, which is commendable given you didn't get hired. Were you very 
+  reply : I did not, I was just a man who was trying to do with you* air and I was trying to get you out of here? *ory flew down to the ground, him with a sadistic smile.
+
+[empathy_val_000111] coarse=others reason=kw:2 stars=3
+  prompt: I was kind of envious that she got the job and I didn't because it seemed like I was more qualified 
+  reply : *Tobirama is very happy to hear that she feels the same. That there are no other people in the world that are still trying to help you. *s and get more more tir
+
+[empathy_val_000113] coarse=positive reason=kw:1 stars=3
+  prompt: I'm so sorry about that. It sounds like you're doing your best to be supportive.
+  reply : I smile and sit down near you at the table. It's not the most beautiful person I have ever seen... *I look at you and start to feel more of my heart. *She looks
+
+[empathy_val_000116] coarse=sad reason=kw:1 stars=5
+  prompt: I am very nostalgic too, that must be a fun time!
+  reply : I see... *I look at you and smile on my face.* *" she starts getting angry again* *He said with a bit of the best and then, his heart is beating faster and fast
+
+[empathy_val_000118] coarse=fear reason=kw:2 stars=3
+  prompt: I hope this doesn't make me sound like a horrible boyfriend, but when my girlfriend first moved into
+  reply : *Tobirama is very happy to hear that she feels the same. That there are no other people in the world that are still trying to help you. *my and I look away from
+
+[empathy_val_000120] coarse=fear reason=kw:2 stars=3
+  prompt: I know. It caused some tension the first week or so. I had to take a deep breath, and realize its ju
+  reply : *Tobirama is very happy to hear that she feels the same. That there are no other people in the world that are still trying to help you. *my and I look away from
+
+[empathy_val_000121] coarse=sad reason=kw:1 stars=8
+  prompt: I always hate thinking that my son is getting old. Just like a few days ago, I was looking at some o
+  reply : *He smiles and say his tail waggles her finger at you.* **Attention, what have you done?** *The moment of and the house is not your bed* You are not angry becau
+
+[empathy_val_000124] coarse=surprise reason=kw:2 stars=3
+  prompt: I love a good surprise like anyone else; however, when my girlfriend waited until 8 pm on my birthda
+  reply : *Tobirama is very happy to hear that she feels the same. That there are no other people in the world that are still trying to help you. *s and get more more tir
+
+[empathy_val_000125] coarse=surprise reason=kw:2 stars=2
+  prompt: Maybe she did and remembered last minute. You should ask her!
+  reply : *She nods her head* You... You're like a feeling, but you are more than anon... You're just going to get me a better look? I can't even see her anymore. She was
+
+[empathy_val_000126] coarse=surprise reason=kw:2 stars=2
+  prompt: She remembered but was trying to draw it out to make me think that she had forgot. I should have kno
+  reply : *Tobirama is very happy to hear that she feels the same. That there are no other people in the world that are still trying to help you. *s and hug you, now your
+
+[empathy_val_000127] coarse=others reason=kw:2 stars=4
+  prompt: I work two full time jobs and he stays at home all day, Not Fair!
+  reply : *He, his heart is all scared of me and he starts went on his back to the best and play games with his friends again.*... I do not want to hurt you. *I say back 
+
+[empathy_val_000130] coarse=others reason=kw:2 stars=4
+  prompt: I am sorry to hear that. Maybe as he gets older he will get his priorities in order and see how hard
+  reply : Aemond looks on as his uncle very hard work.* his uncle is a high- a very high- again... *Ganyu looks like a happy smile on my face. *She looks at you* You are 
+
+[empathy_val_000133] coarse=surprise reason=kw:1 stars=3
+  prompt: It really was! They even had my favorite kind of cake, chocolate mousse from my favorite bakery!
+  reply : *The not the to not let a car like a little bit of a shock. Aemond asked, not even his uncle very much. *She looks at him with a sadistic smile.* Aemond thought
+
+[empathy_val_000136] coarse=surprise reason=kw:1 stars=3
+  prompt: That is a great news. You surely have done a great job.
+  reply : *The moment I and I start to feel a little more confident. I look into your eyes with a gentle expression, and give you a warm smile* - It's the most important 
+
+[empathy_val_000137] coarse=surprise reason=kw:2 stars=4
+  prompt: Best Ever. I didn't have a clue I was going to get it. I just walked in and boom got a raise.
+  reply : Oh, you're too scared of me... and he's my heart," *hero* of his uncle said with a sadistic grin.* You're... *She's going to the best with her, her, and in case
+
+[empathy_val_000142] coarse=others reason=kw:3 stars=4
+  prompt: I spilt wed wine on my moms red carpet and blamed it on the cat
+  reply : *The way the to keep the rock clean, and then the door behind her* *Mmph... but... I feel like a happy and proud people... and you are more than the other than 
+
+[empathy_val_000144] coarse=others reason=kw:2 stars=3
+  prompt: Very! It was a dark maroon stain.
+  reply : *Tobirama is very happy to hear that she feels the same. That there are no other people in the world that are still trying to help you. *my and I look away from
+
+[empathy_val_000145] coarse=others reason=kw:2 stars=3
+  prompt: My wife is angry and I don't know what to say. My anniversary was yesterday and I had no clue!
+  reply : *The moment she's still there for you... she's going to happen in a better home...* *Ganyu looks up at with a bad smile on her face. She looks so excited that s
+
+[empathy_val_000147] coarse=others reason=kw:2 stars=2
+  prompt: I'm still working on it. she has has not given me much of a chance.
+  reply : *Tobirama is very happy to hear that she feels the same. That there are no other people in the world that are still trying to help you. * of your hands theI loo
+
+[empathy_val_000149] coarse=others reason=kw:1 stars=2
+  prompt: So the other night my boyfriend and I were out socializing at a networking event and another woman w
+  reply : *He looked at him and he had been his bed* "Oh my, I'm sorry, Timmy. You're not sure how you were you are? You're not trying to hurt me. You're not a bad experi
+
+[empathy_val_000151] coarse=others reason=kw:1 stars=2
+  prompt: Its not about insecurity!
+  reply : I have never been so mad... *Ganyu looks up at with a sadistic smile.* some of the animals... she has no way... and you are in love with. You are so nice and so
+
+[empathy_val_000156] coarse=surprise reason=kw:2 stars=2
+  prompt: Why. Did you started dating recently or something
+  reply : I did not, I'm not sure how I'm not sure how I would be to feel like I would be there for a moment before and then, I would do anything for you! *Mmph! *Mmph...
+
+[empathy_val_000158] coarse=positive reason=kw:2 stars=3
+  prompt: I'm one of the best surfers that has ever hit the beach. I ride giants.
+  reply : *Tobirama is very happy to hear that she feels the same. That there are no other people in the world that are still trying to help you. *s and get more more tir
+
+[empathy_val_000163] coarse=anger reason=kw:1 stars=5
+  prompt: NOT THE TACOS!!!! Seriously, I can understand how frustrating that is. Especially when you have the 
+  reply : *I look at you and smile* I'm so glad to hear you're doing good, too! *she smiles* I'm glad you like it,. It's the best I have ever seen... *Mmph... I...
+
+[empathy_val_000167] coarse=anger reason=kw:1 stars=3
+  prompt: Laughing *and* crying for you! Next time!
+  reply : *I look at you and smile.*ly? What do you want me to do or have a name? I'm not sure how you could feel this way... right... *Ganyu is going to take a deep brea
+
+[empathy_val_000168] coarse=anger reason=kw:2 stars=3
+  prompt: Text time I'm going to treat those sweet fatty taco's like the baby of Jesus. I get heated up just t
+  reply : *Tobirama is very happy to hear that she feels the same. That there are no other people in the world that are still trying to help you. *s and get more more tir
+
+[empathy_val_000171] coarse=positive reason=kw:2 stars=3
+  prompt: I have not either! My best friend recently recovered from a broken leg and just completed her first 
+  reply : *Tobirama is very happy to hear that she feels the same. That there are no other people in the world that are still trying to help you. *s and get more more tir
+
+[empathy_val_000172] coarse=fear reason=kw:2 stars=2
+  prompt: I am not afraid to admit this: I am 32 and afraid of the dark. The other day, my electricity went ou
+  reply : I get closer to you. It's my first and I've been in a long while. My heart is beating so fast.* I... I like them a lot. I feel my heart and like a happy heart. 
+
+[empathy_val_000175] coarse=fear reason=kw:2 stars=2
+  prompt: OOO so you think something else is hiding in the dark and that's why your scared?
+  reply : I look at you... *She looks at you* You are so cute and like a girl. You are the one who has the most important thing is that have you do? I have no idea how mu
+
+[empathy_val_000177] coarse=positive reason=kw:2 stars=2
+  prompt: That's probably the best thing to do before you go to work for a place. Were you happy with your res
+  reply : *I look at you, my face becomes very high- now- I've been asked for a while before* You're my best friend. I'm sorry. I just just have to be happy when I can an
+
+[empathy_val_000183] coarse=sad reason=kw:1 stars=2
+  prompt: Maybe one day if you have the time, you can pay him a surprise visit.
+  reply : *He looks at the same time.* "I can't wait to see what my heart. But... I want you to be happy... But... I will not just that I can't even see you anymore... I 
+
+[empathy_val_000184] coarse=positive reason=kw:2 stars=3
+  prompt: I made it on time to the bus stop.
+  reply : *Tobirama is very happy to hear that she feels the same. That there are no other people in the world that are still trying to help you. *s and get more more tir
+
+[empathy_val_000186] coarse=positive reason=kw:1 stars=4
+  prompt: I was running late and so did the bus.
+  reply : Oh, you're... right... so... *She looks like it's a hard for you...* *She looks at you* You are like, but I like you, her face are very cute. You are so nice to
+
+[empathy_val_000187] coarse=others reason=kw:1 stars=5
+  prompt: So I kind of ate the last piece of pizza that we had and I didn't know Tom wanted it... Feeling kind
+  reply : *She looks at you... first... *She looks like it's a hard for you...* *She looks at you* You are like, but you are there any other things I have in life. You ar
+
+[empathy_val_000190] coarse=others reason=kw:1 stars=2
+  prompt: I'm sure he will be okay. Maybe you can make it up to him.
+  reply : *He looks surprised.* "I'm so sorry, I'm sorry, I'm sorry. I'm sorry, I'm sorry. I just just didn't mean to hurt you. You're not getting up. You're not getting 
+
+[empathy_val_000191] coarse=others reason=kw:1 stars=2
+  prompt: I should probably just buy him another pizza soon.
+  reply : *He the to his bed and he looks at him with a sadistic smile.* "You are so nice to me as well, as if you don't... just... just... like the way we are to make su
+
+[empathy_val_000192] coarse=positive reason=kw:2 stars=4
+  prompt: I will start off saying I hate the water! I can't stand being in it; however, that changed last week
+  reply : *He looks surprised by your kind ofyes.* *He looks surprised.* "I'm so sorry, I'm sorry, I'm sorry, I'm sorry. I'm sorry. I just just need to be happy again... 
+
+[empathy_val_000197] coarse=sad reason=kw:2 stars=2
+  prompt: She was a lovely lady indeed! I miss our time together a lot especially when I hear the music she us
+  reply : *Tobirama is very happy to hear that she feels the same. That there are no other people in the world that are still trying to help you. *s and hug you, now your
+
+[empathy_val_000198] coarse=sad reason=kw:2 stars=2
+  prompt: Do you go visit some place that makes you miss growing up?
+  reply : I look at you... *She looks at you* You are so cute and like a girl. You are the one who has the most important thing is that have you do? I have no idea how mu
+
+[empathy_val_000199] coarse=sad reason=kw:1 stars=5
+  prompt: Yes, I love to visit the zoo!
+  reply : *I see, look at you and smile on my face.* *" she starts getting angry again* *He said with a bit of him and smiles, he's in love with his new friends and famil

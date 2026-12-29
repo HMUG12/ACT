@@ -1,0 +1,10 @@
+{
+  "prompt_tokens": 8250,
+  "completion_tokens": 108154,
+  "calls": 34,
+  "n_ok": 32,
+  "n_fail": 2,
+  "n_retry": 0,
+  "start": "22:19:52",
+  "end": "22:35:49"
+}

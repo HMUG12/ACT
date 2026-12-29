@@ -1,0 +1,66 @@
+# Memora 基线训练配置
+# 基于 nanosarvam Tiny 配置，适配 RTX A2000 8GB
+# 供 PA 使用
+# 版本：v1.0 | 2026-08-15
+
+# 模型配置
+model:
+  hidden_dim: 1024
+  num_layers: 12
+  num_attention_heads: 16
+  num_kv_heads: 4
+  vocab_size: 50257  # 与实际 tokenizer（EleutherAI/gpt-neo-125M）一致
+  max_seq_len: 512
+  intermediate_size: 2048
+
+# MoE 配置
+moe:
+  num_experts: 8
+  active_experts_per_token: 2
+  expert_hidden_dim: 512
+
+# 训练配置
+training:
+  batch_size: 1
+  accumulation_steps: 16
+  max_seq_len: 512
+  learning_rate: 0.0001  # 与实际脚本 baseline_train.py 一致（PyYAML 将 1e-4 解析为字符串，故用小数）
+  weight_decay: 0.1    # 与实际脚本 baseline_train.py 一致
+  warmup_steps: 100
+  num_epochs: 1
+  gradient_clip: 1.0
+
+# 显存优化
+memory_optimization:
+  fp16: true
+  use_8bit_adam: true
+  gradient_checkpointing: true
+  mixed_precision_scaler: true  # GradScaler
+
+# 优化器
+optimizer:
+  name: adamw
+  lr: 0.0001  # 与实际脚本 baseline_train.py 一致（PyYAML 将 1e-4 解析为字符串，故用小数）
+  beta1: 0.9
+  beta2: 0.95
+  eps: 0.00000001  # 1e-8（PyYAML 将 1e-8 解析为字符串，故用小数）
+
+# 数据
+data:
+  dataset: tiny_stories
+  data_path: "data/processed/tiny_stories"
+  shuffle: true
+  num_workers: 0  # Windows 下设为 0
+
+# 日志与保存
+logging:
+  log_interval: 10
+  save_interval: 500
+  output_dir: "logs/pretrain"
+  save_dir: "models/checkpoints"
+
+# 预期显存构成（估算）
+# 权重: ~2.5 GB
+# 优化器: ~1.0 GB (8-bit Adam)
+# 激活值: ~0.4 GB (梯度检查点)
+# 总计:  ~3.9 GB

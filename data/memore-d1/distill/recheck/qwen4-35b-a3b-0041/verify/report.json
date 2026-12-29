@@ -1,0 +1,493 @@
+{
+  "report_version": "1.0.0",
+  "generated_at": "2026-12-28T20:38:13+0800",
+  "input": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0041\\a.html",
+  "out_dir": "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0041\\verify",
+  "config": {
+    "frames": 6,
+    "width": 800,
+    "height": 600,
+    "timeout_ms": 15000,
+    "timeline": "auto",
+    "settle_ms": 0,
+    "seek": true,
+    "collect_dom": true,
+    "thresholds": {
+      "white_level": 250,
+      "min_nonwhite_ratio": 0.005,
+      "determinism_max_diff_pixels": 0,
+      "seek_tolerance_ratio": 0.001,
+      "seek_min_pass_rate": 0.95,
+      "overlap_area_ratio": 0.1,
+      "offcanvas_tolerance_px": 1.0,
+      "animation_min_moving_pairs": 1
+    }
+  },
+  "gates": {
+    "render_success": {
+      "name": "render_success",
+      "passed": true,
+      "detail": {
+        "reasons": [],
+        "frame_count": 1,
+        "page_errors": [],
+        "console_errors": [],
+        "request_failures": [],
+        "timeouts": [],
+        "fatal": null,
+        "blank_check": [
+          {
+            "file": "frameA_000.png",
+            "width": 800,
+            "height": 600,
+            "total_pixels": 480000,
+            "nonwhite_pixels": 363681,
+            "nonwhite_ratio": 0.757669,
+            "blank": false
+          }
+        ],
+        "min_nonwhite_ratio": 0.005
+      }
+    },
+    "frame_determinism": {
+      "name": "frame_determinism",
+      "passed": true,
+      "detail": {
+        "total_pairs": 1,
+        "failed_pairs": 0,
+        "max_diff_pixels": 0,
+        "worst_diff_pixels": 0,
+        "pairs": [
+          {
+            "a": "frameA_000.png",
+            "b": "frameB_000.png",
+            "shape_mismatch": false,
+            "diff_pixels": 0,
+            "total_pixels": 480000,
+            "diff_ratio": 0.0,
+            "max_abs_diff": 0,
+            "identical": true,
+            "index": 0
+          }
+        ],
+        "reasons": []
+      }
+    },
+    "seek_consistency": {
+      "name": "seek_consistency",
+      "passed": null,
+      "detail": {
+        "skipped": true,
+        "reason": "not_applicable_static_or_disabled",
+        "timeline_mode": "static"
+      }
+    },
+    "layout_violation": {
+      "name": "layout_violation",
+      "passed": false,
+      "detail": {
+        "violation_count": 31,
+        "off_canvas_count": 31,
+        "overlap_count": 0,
+        "clipped_off_canvas_count": 0,
+        "elements_examined": 45,
+        "text_elements": 44,
+        "canvas": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 800,
+          "y1": 600
+        },
+        "off_canvas": [
+          {
+            "selector": "main#plans > article.plan:nth-of-type(1) > h2",
+            "tag": "h2",
+            "text": "基础版",
+            "rect": [
+              199.0,
+              942.9,
+              601.0,
+              971.7
+            ],
+            "overflow_px": 371.7,
+            "clipped": false
+          },
+          {
+            "selector": "main#plans > article.plan:nth-of-type(1) > p.desc:nth-of-type(1)",
+            "tag": "p",
+            "text": "个人与小型项目的起点",
+            "rect": [
+              199.0,
+              975.7,
+              601.0,
+              996.5
+            ],
+            "overflow_px": 396.5,
+            "clipped": false
+          },
+          {
+            "selector": "main#plans > article.plan:nth-of-type(1) > div.price > span.currency:nth-of-type(1)",
+            "tag": "span",
+            "text": "¥",
+            "rect": [
+              199.0,
+              1046.5,
+              210.1,
+              1078.5
+            ],
+            "overflow_px": 478.5,
+            "clipped": false
+          },
+          {
+            "selector": "main#plans > article.plan:nth-of-type(1) > div.price > span.period:nth-of-type(3)",
+            "tag": "span",
+            "text": "/ 月",
+            "rect": [
+              263.9,
+              1054.5,
+              287.2,
+              1076.9
+            ],
+            "overflow_px": 476.9,
+            "clipped": false
+          },
+          {
+            "selector": "main#plans > article.plan:nth-of-type(1) > p.billed-note:nth-of-type(2)",
+            "tag": "p",
+            "text": "按月计费，可随时取消",
+            "rect": [
+              199.0,
+              1091.7,
+              601.0,
+              1110.8
+            ],
+            "overflow_px": 510.8,
+            "clipped": false
+          },
+          {
+            "selector": "main#plans > article.plan:nth-of-type(1) > ul > li:nth-of-type(1)",
+            "tag": "li",
+            "text": "最多 3 个项目",
+            "rect": [
+              199.0,
+              1134.8,
+              601.0,
+              1171.2
+            ],
+            "overflow_px": 571.2,
+            "clipped": false
+          },
+          {
+            "selector": "main#plans > article.plan:nth-of-type(1) > ul > li:nth-of-type(2)",
+            "tag": "li",
+            "text": "5 GB 云端存储",
+            "rect": [
+              199.0,
+              1171.2,
+              601.0,
+              1207.6
+            ],
+            "overflow_px": 607.6,
+            "clipped": false
+          },
+          {
+            "selector": "main#plans > article.plan:nth-of-type(1) > ul > li:nth-of-type(3)",
+            "tag": "li",
+            "text": "基础数据分析",
+            "rect": [
+              199.0,
+              1207.6,
+              601.0,
+              1244.0
+            ],
+            "overflow_px": 644.0,
+            "clipped": false
+          },
+          {
+            "selector": "main#plans > article.plan:nth-of-type(1) > ul > li:nth-of-type(4)",
+            "tag": "li",
+            "text": "社区支持",
+            "rect": [
+              199.0,
+              1244.0,
+              601.0,
+              1280.4
+            ],
+            "overflow_px": 680.4,
+            "clipped": false
+          },
+          {
+            "selector": "main#plans > article.plan:nth-of-type(1) > ul > li.disabled:nth-of-type(5)",
+            "tag": "li",
+            "text": "团队协作",
+            "rect": [
+              199.0,
+              1280.4,
+              601.0,
+              1316.8
+            ],
+            "overflow_px": 716.8,
+            "clipped": false
+          },
+          {
+            "selector": "main#plans > article.plan:nth-of-type(1) > ul > li.disabled:nth-of-type(6)",
+            "tag": "li",
+            "text": "API 访问",
+            "rect": [
+              199.0,
+              1316.8,
+              601.0,
+              1353.2
+            ],
+            "overflow_px": 753.2,
+            "clipped": false
+          },
+          {
+            "selector": "main#plans > article.plan:nth-of-type(1) > button.cta",
+            "tag": "button",
+            "text": "开始试用",
+            "rect": [
+              199.0,
+              1381.2,
+              601.0,
+              1429.2
+            ],
+            "overflow_px": 829.2,
+            "clipped": false
+          },
+          {
+            "selector": "main#plans > article.plan.featured:nth-of-type(2) > ul > li:nth-of-type(2)",
+            "tag": "li",
+            "text": "100 GB 云端存储",
+            "rect": [
+              200.0,
+              593.9,
+              600.0,
+              630.3
+            ],
+            "overflow_px": 30.3,
+            "clipped": false
+          },
+          {
+            "selector": "main#plans > article.plan.featured:nth-of-type(2) > ul > li:nth-of-type(3)",
+            "tag": "li",
+            "text": "高级数据分析与报表",
+            "rect": [
+              200.0,
+              630.3,
+              600.0,
+              666.7
+            ],
+            "overflow_px": 66.7,
+            "clipped": false
+          },
+          {
+            "selector": "main#plans > article.plan.featured:nth-of-type(2) > ul > li:nth-of-type(4)",
+            "tag": "li",
+            "text": "优先邮件支持",
+            "rect": [
+              200.0,
+              666.7,
+              600.0,
+              703.1
+            ],
+            "overflow_px": 103.1,
+            "clipped": false
+          },
+          {
+            "selector": "main#plans > article.plan.featured:nth-of-type(2) > ul > li:nth-of-type(5)",
+            "tag": "li",
+            "text": "团队协作（最多 10 人）",
+            "rect": [
+              200.0,
+              703.1,
+              600.0,
+              739.5
+            ],
+            "overflow_px": 139.5,
+            "clipped": false
+          },
+          {
+            "selector": "main#plans > article.plan.featured:nth-of-type(2) > ul > li.disabled:nth-of-type(6)",
+            "tag": "li",
+            "text": "API 访问",
+            "rect": [
+              200.0,
+              739.5,
+              600.0,
+              775.9
+            ],
+            "overflow_px": 175.9,
+            "clipped": false
+          },
+          {
+            "selector": "main#plans > article.plan.featured:nth-of-type(2) > button.cta",
+            "tag": "button",
+            "text": "开始试用",
+            "rect": [
+              200.0,
+              803.9,
+              600.0,
+              851.9
+            ],
+            "overflow_px": 251.9,
+            "clipped": false
+          },
+          {
+            "selector": "main#plans > article.plan:nth-of-type(3) > h2",
+            "tag": "h2",
+            "text": "企业版",
+            "rect": [
+              199.0,
+              1519.2,
+              601.0,
+              1548.0
+            ],
+            "overflow_px": 948.0,
+            "clipped": false
+          },
+          {
+            "selector": "main#plans > article.plan:nth-of-type(3) > p.desc:nth-of-type(1)",
+            "tag": "p",
+            "text": "面向大规模组织的完整方案",
+            "rect": [
+              199.0,
+              1552.0,
+              601.0,
+              1572.8
+            ],
+            "overflow_px": 972.8,
+            "clipped": false
+          }
+        ],
+        "overlaps": [],
+        "clipped_off_canvas": [],
+        "reasons": [
+          "越界 31 处，文本重叠 0 处"
+        ]
+      }
+    }
+  },
+  "aux_checks": {
+    "animation_activity": {
+      "name": "animation_activity",
+      "passed": null,
+      "detail": {
+        "reasons": [
+          "not_applicable_static"
+        ],
+        "claim": false
+      }
+    }
+  },
+  "verdict": {
+    "passed": false,
+    "status": "fail",
+    "usable_for_training": false,
+    "failed_gates": [
+      "layout_violation"
+    ],
+    "not_applicable": [
+      "seek_consistency"
+    ],
+    "aux_failed": [],
+    "gate1_render_success": true,
+    "note": "passed 只反映口径 v1.0-draft 的 4 项 Gate；usable_for_training 额外要求 aux 检查（animation_activity）不告警。动画死掉的产物 Gate 全过却不可用，建议在 CP1 变更单中把该检查登记为渲染成功率子项。"
+  },
+  "render": {
+    "ok": true,
+    "error": null,
+    "error_type": null,
+    "kind": "html",
+    "canvas": {
+      "x0": 0,
+      "y0": 0,
+      "x1": 800,
+      "y1": 600
+    },
+    "timeline": {
+      "mode": "static",
+      "unit": "normalized",
+      "duration_seconds": null,
+      "has_render_at": false,
+      "animations": 0,
+      "smil_count": 0,
+      "smil_duration": null,
+      "probe": {
+        "has_render_at": false,
+        "renderAt_arity": 0,
+        "duration": null,
+        "duration_ms": null,
+        "unit": null,
+        "animations": 0,
+        "smil_count": 0,
+        "smil_duration": null,
+        "svg_elements": 0,
+        "has_gsap": false,
+        "viewport": {
+          "w": 800,
+          "h": 600
+        },
+        "doc": {
+          "w": 800,
+          "h": 2179
+        },
+        "title": "Memore-D1 · 定价方案"
+      },
+      "requested": "auto"
+    },
+    "claims_animation": {
+      "claims": false,
+      "signals": [],
+      "weak_signals": []
+    },
+    "frames_a": [
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0041\\verify\\frameA_000.png"
+    ],
+    "frames_b": [
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\distill\\recheck\\qwen4-35b-a3b-0041\\verify\\frameB_000.png"
+    ],
+    "frames_a_count": 1,
+    "frames_b_count": 1,
+    "seek": {
+      "applicable": false,
+      "mode": "static",
+      "reason": "static_or_disabled",
+      "pairs": []
+    },
+    "dom_summary": {
+      "elements": 45,
+      "scanned": 45,
+      "canvas": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 800,
+        "y1": 600
+      },
+      "viewport": {
+        "w": 800,
+        "h": 600
+      },
+      "doc": {
+        "w": 800,
+        "h": 2179
+      },
+      "animations": 0
+    },
+    "errors": {
+      "page_errors": [],
+      "console_errors": [],
+      "request_failures": [],
+      "timeouts": [],
+      "fatal": null,
+      "aborted": false
+    },
+    "timings": {
+      "pass_a_ms": 1008,
+      "pass_b_ms": 921,
+      "dom_ms": 397,
+      "total_ms": 4110
+    }
+  },
+  "errors": []
+}

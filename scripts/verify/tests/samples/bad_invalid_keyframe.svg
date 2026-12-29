@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <!-- 样例 5（应被判定「动画无变化」）：关键帧值写成非法值（cx 不接受字符串），
+       浏览器会把整段关键帧丢弃 —— CSSAnimation 对象仍在（getAnimations()=1），
+       但没有任何有效关键帧，画面零变化。
+       这类「声明看起来对、实际被解析器丢掉」的产物是最难肉眼发现的，必须靠帧差抓。 -->
+  <style>
+    @keyframes slide {
+      0%   { cx: "left"; }
+      100% { cx: "right"; }
+    }
+    #ball { animation: slide 3s linear infinite; }
+  </style>
+  <rect width="800" height="600" fill="#f2f5fd"/>
+  <text x="60" y="78" font-family="sans-serif" font-size="32" fill="#1a2b52">关键帧值非法：解析器直接丢弃</text>
+  <text x="60" y="112" font-family="sans-serif" font-size="18" fill="#5a6a8a">keyframes 里写 cx:"left" 是无效值</text>
+  <circle id="ball" cx="50" cy="320" r="36" fill="#3a6ea5"/>
+</svg>

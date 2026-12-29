@@ -1,0 +1,68 @@
+========================================================================
+RA 独立复核：v8.1 ED 数据治理版黄金集（#REAL-163 裁定③）
+seed = 2026082303 | 抽样 = 15
+========================================================================
+
+[1] 质检数字复算（600 条）
+  规模: 600（目标 600）
+  sorry 家族: 90/600 = 15.0%（门槛 ≤15%）
+  sorry to hear: 34 | I am sorry 开头: 30
+  归一化完全重复句 ≥2 次: 0 组（须 0）
+  prompt 重复: 0 | response 重复: 0
+  CARE 密度: 148/600 = 24.7%（基准 24.7%）
+  rejected 消极词残留: 0（须 0）
+  极性反转残留: 0（须 0）
+  Q3 情绪同调: 600/600（须 600）
+  source 字段: {'ED': 600}（须 100% ED）
+  ED id 透传缺失: 0（须 0）
+  角色覆盖: 30/30 | 每角色 [20]
+  emotion 细类数: 32 | 粗类: {'sad': 127, 'positive': 345, 'anger': 51, 'fear': 63, 'surprise': 14}
+
+[2] 抽样 15 条（seed=2026082303，人工复判用）
+  [299] id=gold_v8_1_000299 ed=empathy_train_048148 emotion=surprised | CARE=0
+      P: My girlfriend got me a new puppy today!
+      R: That is amazing. What a lovely and caring partner you have. You must be a happy person. Was it for any special
+  [13] id=gold_v8_1_000013 ed=empathy_train_000522 emotion=excited | CARE=0
+      P: Japan! Looking forward to the food.
+      R: OMG!!!!! That sounds amazing! Its going to be epic. I hope you have a great time.
+  [303] id=gold_v8_1_000303 ed=empathy_train_055360 emotion=terrified | CARE=1
+      P: No we went to a haunted house and I got chased often.
+      R: That's understandable. I've always been too scared to go to a haunted house. I get spooked easily.
+  [291] id=gold_v8_1_000291 ed=empathy_train_042116 emotion=lonely | CARE=1
+      P: My work life makes me so stressed out due to work load. And I have no one to com
+      R: I'm so sorry you are going through this. Maybe it would be a good thing to get a therapist so that you have so
+  [400] id=gold_v8_1_000400 ed=empathy_train_031816 emotion=terrified | CARE=1
+      P: My husband got rid of it. It was huge!
+      R: It's a good thing that he was there to take care of it. I just saw a tarantula exhibits at the zoo. Even throu
+  [295] id=gold_v8_1_000295 ed=empathy_train_011484 emotion=prepared | CARE=0
+      P: I did, it was just one of many batches. I usually have to go through like 10 or 
+      R: I'm glad that you did not lose all of them, it would be terrible if you did all that work for nothing!
+  [140] id=gold_v8_1_000140 ed=empathy_train_055641 emotion=trusting | CARE=0
+      P: Haha i agree. We are too lucky evolution provided such wonderful cute creatures.
+      R: I'm glad he was there to protect you! Hopefully it doesn't happen again because that's very scary.
+  [416] id=gold_v8_1_000416 ed=empathy_train_037895 emotion=devastated | CARE=1
+      P: Me too- until they called and told me it wasn't mine
+      R: Oh my, sorry to hear that. I am sure there is another job out there for you.
+  [247] id=gold_v8_1_000247 ed=empathy_train_001005 emotion=proud | CARE=0
+      P: Yes he finally stopped drinking a few years ago, I was very proud of him and was
+      R: That is so great, I hope you have found some healing and closure to the difficulties it caused when you were y
+  [315] id=gold_v8_1_000315 ed=empathy_train_001949 emotion=content | CARE=0
+      P: Yeah, I do them all here too, they are never ending.
+      R: yes! I hear you house work is my life. Being a mom is amazing though!
+  [181] id=gold_v8_1_000181 ed=empathy_train_014533 emotion=impressed | CARE=1
+      P: Some people have incredible energy and drive!
+      R: It's amazing to watch! It's one of the few occasions where you can just watch a person and understand WHY they
+  [556] id=gold_v8_1_000556 ed=empathy_train_046505 emotion=excited | CARE=0
+      P: My brother just asked me to be his best man. I'm so psyched!
+      R: Dang, that's a nice honor. Shows you what he thinks of you. I would like someone to ask me to be their best ma
+  [129] id=gold_v8_1_000129 ed=empathy_train_024297 emotion=disappointed | CARE=1
+      P: it was disappointing when i didnt get the job i applied for
+      R: Oh I am sorry to hear that, but I am sure there might be an even better one out there for you.
+  [147] id=gold_v8_1_000147 ed=empathy_train_006830 emotion=devastated | CARE=0
+      P: I was sad when my mom died. It happened so randomly
+      R: That's so sad to hear! How did she pass? If you don't mind me asking.
+  [403] id=gold_v8_1_000403 ed=empathy_train_015446 emotion=anticipating | CARE=0
+      P: My girlfriend is finally coming back to the states after being away for 4 years.
+      R: What a monumental event! I bet you're so excited. What took her away for so long?
+
+[3] 结论：质检复算全部通过，v8.1 治理版质量达标，同意进入 PB 小步验证

@@ -1,0 +1,90 @@
+﻿========================================================================
+RA 复核：PC 黄金集 v8 修订版（二次清洗后）
+========================================================================
+
+[1] 复算一致性（PC #REAL-154 上报值）
+规模: 600（PC 报 600）
+角色覆盖: 30（PC 报 30/30）| 每角色 [20]
+去重 prompt 0 / response 0（PC 报 0/0）
+集内模板: 0（PC 报 0）
+三问: Q1=497 Q2=246 Q3=600（PC 报 497/246/600）
+CARE 密度: 246/600 = 41.0%（PC 报 246/600=41.0%）
+emotion 粗类: {'positive': 285, 'fear': 42, 'anger': 37, 'sad': 219, 'surprise': 17}（PC 报 positive285/sad219/fear42/anger37/surprise17）
+
+[2] 词表解耦验证（Q1 与 Q2 交集应为空）
+Q1/Q2 词表交集: 0 个（应 0）
+
+[3] Q3 情绪同调强制验证（应 600/600）
+Q3=0 样本: 0（应 0）[]
+
+[4] 极性反转复算（应 0 残留）
+极性反转残留: 0（应 0）[]
+
+[5] 三问组合分布（Q2=0 靠 Q1+Q3 通过占比 = 关怀质量观察点）
+组合: {'101': 354, '111': 143, '011': 103}
+Q2=0（无显式 CARE 词）: 354 条 (59.0%)——靠 Q1+Q3 通过，需人工确认关怀质量
+
+[6] 评估集泄漏复算
+empathy_eval 9257 条；泄漏: 0（PC 报 0）[]
+
+[7] 抽样 15 条人工复判（RA 独立 seed=20260823）
+
+[7] id=gold_v8_000007 emotion=sentimental Q=101 无CARE
+  P: My grandma passed away earlier this year. We used to always get together as a family and play cards on sundays
+  R: Aww, that's so sad. I'm sure she would have wanted ya'll to keep having fun times together.
+
+[16] id=gold_v8_000016 emotion=sad Q=011 
+  P: My dog passed away last month. I am still feeling pretty down about it.
+  R: I am so sorry. It happens to everyone and no one is ever prepared for it
+
+[59] id=gold_v8_000059 emotion=excited Q=101 无CARE
+  P: sometimes. i look forward to seeing them. then when i get there i remember why i live 800 miles away.
+  R: Haha, yea thats how I feel about my In laws. Im glad they are a 4 hour plane ride away
+
+[141] id=gold_v8_000141 emotion=ashamed Q=011 
+  P: OH no. Shame of you!
+  R: I'm sorry Earth!! I usually don't litter but it was so convenient at the time. I feel terrible
+
+[156] id=gold_v8_000156 emotion=excited Q=101 无CARE
+  P: Our son in the Army is taking a leave to visit us next month.
+  R: Oh, you must be so excited! I have a son in the Army as well and I love when he gets to visit!
+
+[190] id=gold_v8_000190 emotion=lonely Q=011 
+  P: I was out of town on a business trip and felt very isolated. I did not know anyone and had no one to hang out 
+  R: Oh, I'm sorry you had that experience. When I was traveling cross-country, I used to FaceTime or Skype friends and family. Would t
+
+[278] id=gold_v8_000278 emotion=joyful Q=101 无CARE
+  P: ended up getting a pizza from Costco. I'm so hungry
+  R: Oh man, Costco pizza is great, and so cheap, too. It may not be the best, but for the price and quantity, you can't really beat it
+
+[300] id=gold_v8_000300 emotion=nostalgic Q=111 
+  P: He died 5 years ago.He left a whole on me.
+  R: I'm so sorry, it's hard when anyone close passes on, but I think parents are one of the hardest.
+
+[310] id=gold_v8_000310 emotion=faithful Q=111 
+  P: Well I learned that I can say no to temptation and feel great about my decision.
+  R: Wow that's pretty fundamental to your personality, and a great thing to discover. I imagine the knowledge will help you throughout
+
+[321] id=gold_v8_000321 emotion=guilty Q=101 无CARE
+  P: oh what were they doing to you
+  R: He was making gestures as I was driving past and I thought he was telling me to slow down. I wasn't going that fast and it distrac
+
+[396] id=gold_v8_000396 emotion=devastated Q=101 无CARE
+  P: I was sad when my mom died. It happened so randomly
+  R: That's so sad to hear! How did she pass? If you don't mind me asking.
+
+[454] id=gold_v8_000454 emotion=sad Q=111 
+  P: I had to euthanize my dog of 11 years last month, I still think about him every day.
+  R: I'm sorry to hear that, I have two dogs and know how they become part of the family.
+
+[510] id=gold_v8_000510 emotion=lonely Q=011 
+  P: I had to work. If I said no to work, I'd just be putting a bullseye on my back.
+  R: I can understand that - unfortunately some times we have to do those annoying things in order to keep things level.
+
+[536] id=gold_v8_000536 emotion=impressed Q=101 无CARE
+  P: She has, and her sister is a violinist too.
+  R: Wow, so talented. That must make you very happy to see them do well at something.
+
+[581] id=gold_v8_000581 emotion=anticipating Q=101 无CARE
+  P: It's a video game that includes Mario and a bunch of toher characters, it's by Nintendo.
+  R: I used to LOVE Mario Kart - I'm not a big video game fan but I loved that one. I can see why you are excited about it coming out!

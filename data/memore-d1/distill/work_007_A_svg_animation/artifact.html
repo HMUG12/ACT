@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>字母A弹出旋转动画</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #1e1e2e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  svg {
+    background: #2a2a3d;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+</style>
+</head>
+<body>
+
+<svg id="stage" width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd166"/>
+      <stop offset="100%" stop-color="#ef476f"/>
+    </linearGradient>
+  </defs>
+  <g id="aGroup">
+    <text id="letterA" x="200" y="150"
+          text-anchor="middle"
+          dominant-baseline="central"
+          font-family="Georgia, 'Times New Roman', serif"
+          font-weight="bold"
+          font-size="140"
+          fill="url(#gradA)">A</text>
+  </g>
+</svg>
+
+<script>
+(function () {
+  var group = document.getElementById('aGroup');
+  var letter = document.getElementById('letterA');
+
+  // 将 transform 基准点固定在画布中心 (200,150)
+  var CX = 200, CY = 150;
+
+  function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+
+  function lerp(a, b, p) { return a + (b - a) * p; }
+
+  // 缓动函数（确定性，仅依赖输入）
+  function easeOutBack(x) {
+    // 弹出带回弹
+    var c1 = 1.70158;
+    var c3 = c1 + 1;
+    var y = x - 1;
+    return 1 + c3 * y * y * y + c1 * y * y;
+  }
+
+  function easeInOutCubic(x) {
+    return x < 0.5
+      ? 4 * x * x * x
+      : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  }
+
+  /**
+   * 渲染 t (0..1) 时刻的画面
+   * 时间轴规划（总时长 3s）：
+   *   0.00 - 0.35  : 从小到大弹出（带回弹，scale 0 -> 1）
+   *   0.35 - 0.40  : 短暂停留
+   *   0.40 - 0.85  : 旋转一圈（0 -> 360 度）
+   *   0.85 - 1.00  : 停留
+   */
+  window.renderAt = function (t) {
+    t = clamp01(t);
+
+    // 弹出缩放
+    var popStart = 0.0, popEnd = 0.35;
+    var scale;
+    if (t <= popStart) {
+      scale = 0;
+    } else if (t >= popEnd) {
+      scale = 1;
+    } else {
+      var p = (t - popStart) / (popEnd - popStart);
+      scale = easeOutBack(p);
+      if (scale < 0) scale = 0; // 防止负缩放
+    }
+
+    // 旋转角度
+    var rotStart = 0.40, rotEnd = 0.85;
+    var angle;
+    if (t <= rotStart) {
+      angle = 0;
+    } else if (t >= rotEnd) {
+      angle = 360;
+    } else {
+      var rp = (t - rotStart) / (rotEnd - rotStart);
+      angle = 360 * easeInOutCubic(rp);
+    }
+
+    // 应用 transform（以画布中心为基准）
+    group.setAttribute(
+      'transform',
+      'translate(' + CX + ',' + CY + ') rotate(' + angle + ') scale(' + scale + ') translate(' + (-CX) + ',' + (-CY) + ')'
+    );
+
+    // 透明度：出现瞬间淡入
+    var opacity = clamp01(t / 0.05);
+    letter.setAttribute('opacity', opacity);
+  };
+
+  // 初始化到 t=0 状态
+  window.renderAt(0);
+})();
+</script>
+
+</body>
+</html>

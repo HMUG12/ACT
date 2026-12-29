@@ -1,0 +1,139 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Memore-D1 碰撞动画</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #1a1a2e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  #stage {
+    display: block;
+    background: #16213e;
+    border: 2px solid #0f3460;
+    border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+
+<svg id="stage" width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景网格 -->
+  <g stroke="#22315e" stroke-width="1">
+    <line x1="0" y1="75"  x2="400" y2="75"/>
+    <line x1="0" y1="150" x2="400" y2="150"/>
+    <line x1="0" y1="225" x2="400" y2="225"/>
+    <line x1="100" y1="0" x2="100" y2="300"/>
+    <line x1="200" y1="0" x2="200" y2="300"/>
+    <line x1="300" y1="0" x2="300" y2="300"/>
+  </g>
+
+  <!-- 地面 -->
+  <rect x="0" y="230" width="400" height="4" fill="#0f3460"/>
+
+  <!-- 碰撞闪光 -->
+  <circle id="flash" cx="200" cy="200" r="0" fill="#ffd460" opacity="0"/>
+
+  <!-- 碰撞碎片 -->
+  <g id="debris"></g>
+
+  <!-- 左方块 -->
+  <g id="blockL">
+    <rect x="0" y="180" width="40" height="40" rx="4" fill="#e94560"/>
+    <rect x="6" y="186" width="28" height="6" rx="3" fill="#ff8fa3" opacity="0.7"/>
+  </g>
+
+  <!-- 右方块 -->
+  <g id="blockR">
+    <rect x="0" y="180" width="40" height="40" rx="4" fill="#4ea8de"/>
+    <rect x="6" y="186" width="28" height="6" rx="3" fill="#90e0ef" opacity="0.7"/>
+  </g>
+
+  <!-- 冲击文字 -->
+  <text id="bang" x="200" y="150" text-anchor="middle"
+        font-family="monospace" font-size="28" font-weight="bold"
+        fill="#ffd460" opacity="0">BAM!</text>
+</svg>
+
+<script>
+(function () {
+  var blockL = document.getElementById('blockL');
+  var blockR = document.getElementById('blockR');
+  var flash  = document.getElementById('flash');
+  var bang   = document.getElementById('bang');
+  var debrisG = document.getElementById('debris');
+
+  // 参数：总时长 3s，碰撞发生在 2s（归一化 2/3）
+  var T_COLLIDE = 2 / 3;
+
+  var SIZE = 40;
+  var Y = 180;
+  var LEFT_START = 0;      // 左方块起始 x
+  var RIGHT_START = 360;   // 右方块起始 x
+  var LEFT_IMPACT = 160;   // 碰撞时左方块 x（右块 = 200，正好接触）
+  var RIGHT_IMPACT = 200;
+  var REBOUND_L = 130;     // 碰撞后回弹位置
+  var REBOUND_R = 230;
+  var REBOUND_END = 0.85;  // 回弹缓动结束点（相对碰撞后的进度）
+
+  // 预创建碎片（确定性参数）
+  var particles = [];
+  for (var i = 0; i < 8; i++) {
+    var el = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    var angle = (i / 8) * Math.PI * 2;
+    var dist = 30 + (i % 3) * 12;
+    var sz = 4 + (i % 3) * 2;
+    el.setAttribute('width', sz);
+    el.setAttribute('height', sz);
+    el.setAttribute('rx', 1);
+    el.setAttribute('fill', i % 2 === 0 ? '#ffd460' : '#ffffff');
+    debrisG.appendChild(el);
+    particles.push({ el: el, dx: Math.cos(angle) * dist, dy: Math.sin(angle) * dist });
+  }
+
+  function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+  function easeInQuad(t) { return t * t; }
+  function easeOutBack(t) {
+    var c1 = 1.70158, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  }
+  function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+  window.renderAt = function (t) {
+    t = clamp01(t);
+
+    var lx, rx;
+
+    if (t <= T_COLLIDE) {
+      // 阶段1：相向加速靠近（0 ~ 2s）
+      var p = (t === 0) ? 0 : easeInQuad(t / T_COLLIDE);
+      lx = LEFT_START  + (LEFT_IMPACT  - LEFT_START)  * p;
+      rx = RIGHT_START + (RIGHT_IMPACT - RIGHT_START) * p;
+    } else {
+      // 阶段2：碰撞后回弹并稳定（2s ~ 3s）
+      var p2 = clamp01((t - T_COLLIDE) / (1 - T_COLLIDE));
+      var e = easeOutBack(p2);
+      lx = LEFT_IMPACT  + (REBOUND_L  - LEFT_IMPACT)  * e;
+      rx = RIGHT_IMPACT + (REBOUND_R - RIGHT_IMPACT) * e;
+    }
+
+    // 碰撞后的轻微弹跳（垂直抖动）
+    var bounceL = 0, bounceR = 0;
+    if (t > T_COLLIDE) {
+      var pb = clamp01((t - T_COLLIDE) / (1 - T_COLLIDE));
+      var decay = Math.max(0, 1 - pb * 2);
+      bounceL = -Math.sin(pb * Math.PI * 3) * 8 * decay;
+      bounceR = -Math.sin(pb * Math.PI * 3 + Math.PI) * 8 * decay;
+    }
+
+    // 碰撞前的轻微形变（挤压）
+    var squash = 0;
+    if (t > T_COLLIDE * 0.85 && t <= T_COLLIDE) {
+      squash = (t - T_COLLIDE * 0.85) / (T_COLLIDE *

@@ -1,0 +1,115 @@
+﻿========================================================================
+RA 独立复核：PC 黄金集 empathy_gold_mix_v8.json
+========================================================================
+
+[1] 复算一致性
+规模: 600 条（PC 报 600）
+角色覆盖: 30 个角色（PC 报 30）
+每角色样本数: [20]（PC 报每角色 20）
+prompt 重复 0 / response 重复 0（PC 报 0/0）
+三问: Q1=535 Q2=442 Q3=335（PC 报 535/442/335）
+集内重复模板(norm_core≥3): 0 个（PC 报 0）
+CARE 词密度: 442/600 = 73.7%（PC 报 442/600=73.7%）
+emotion 粗类: {'sad': 217, 'positive': 227, 'fear': 60, 'anger': 75, 'surprise': 21}（PC 报 positive227/sad217/anger75/fear60/surprise21）
+
+[2] 词表双计检测（Q1 与 Q2 词表重叠 → 单串凑满 2 问）
+Q1/Q2 词表显式重叠子串 14 个: ['are you alright', 'are you okay', 'cheer up', "don't worry", 'dont worry', 'i get it', 'i hope you', 'i know how', "i'm here", 'im here', 'that must', 'that sounds', "what's wrong", 'whats wrong']
+Q1&Q2 同时命中且命中子串重叠（单串双计）: 203 条 (33.8%)
+
+[3] 情绪同调检测（通过 ≥2 问但 Q3=0 → 不回应情绪）
+通过 ≥2 问但 Q3=0（情绪不同调）: 265 条 (44.2%)
+
+[4] 评估集泄漏复算
+empathy_eval 共 9257 条；黄金集 prompt 泄漏: 0 条（PC 报 0）
+
+[5] 抽样 20 条人工复判（seed=42 独立抽样）
+
+[7] id=gold_v8_000007 emotion=proud Q=101 
+  P: Nope because trusting people has gotten me mugged, stabbed, heartbroken, robbed, and rendered homeless. Every 
+  R: Thats great. It seems like you turned your life around. It just seems like it would get lonely not being able to trust anyone.
+
+[16] id=gold_v8_000016 emotion=impressed Q=110 [双计+不同调]
+  P: I went to a Cirqe d' Sole show recently and was quite amazed by the different acts! I couldn't smiling while w
+  R: That sounds like a lot of fun. I have always wanted to go to one of those shows.
+  命中重叠子串: ['that sounds']
+
+[59] id=gold_v8_000059 emotion=confident Q=111 [双计]
+  P: Thanks! Its good to actually get some money out of it. We play folk music with a rock twist. Its great music.
+  R: Nice, I really like folk music. I hope you guys put off a great show.
+  命中重叠子串: ['i hope you']
+
+[141] id=gold_v8_000141 emotion=terrified Q=110 [不同调]
+  P: Wow, that must've been awful! How did it all turn out?
+  R: I apologize, they couldn't wake my sister up. Thank God she ended up being okay, the EMT's checked her out...we have no idea what 
+
+[143] id=gold_v8_000143 emotion=guilty Q=011 
+  P: Oh no, how did he take it?
+  R: He looked like he understood that I was really sorry and that it was an accident but he couldn't help but grab his foot in pain!
+
+[156] id=gold_v8_000156 emotion=disappointed Q=011 
+  P: I recently got the news that my grandfather has cancer. I was so had to hear that because he is a great guy an
+  R: I am so sorry to hear that. That kind of news is always hard to receive.
+
+[190] id=gold_v8_000190 emotion=impressed Q=101 
+  P: I was pleased with my youngest daughters progress in learning the piano last night as she played for us.
+  R: You must be so proud. Im sure she put in a lot of work to learn.
+
+[278] id=gold_v8_000278 emotion=excited Q=101 
+  P: Heck yeah! I loved that game on the n64, we used to play it all the time in college!
+  R: That's so cool, I'm glad you enjoyed it too! This one has a lot of new characters.
+
+[300] id=gold_v8_000300 emotion=content Q=111 [双计]
+  P: Yeah! I was actually giddy that she remembered as silly as that sounds.
+  R: No that sounds great, I don't go to the same places enough for that, maybe I'll get lucky someday!
+  命中重叠子串: ['that sounds']
+
+[310] id=gold_v8_000310 emotion=impressed Q=110 [双计+不同调]
+  P: Thank you! She drives an old cadillac and she drives it like a Ferrari. It's pretty grand watching her drive s
+  R: Haha... That sounds awesome. Wish I could carpool with her. I hate driving, but it sounds like she loves it.
+  命中重叠子串: ['that sounds']
+
+[321] id=gold_v8_000321 emotion=trusting Q=110 [双计+不同调]
+  P: I recently quit a really bad job, but I didn't have another job lined up
+  R: I lost my job, so I know how you feel. It is tough not have a source of income.
+  命中重叠子串: ['i know how']
+
+[396] id=gold_v8_000396 emotion=anticipating Q=111 [双计]
+  P: I can't stop thinking about my job interview tomorrow.
+  R: You must be really excited of the interview and i hope you will do well
+  命中重叠子串: ['i hope you']
+
+[401] id=gold_v8_000401 emotion=disappointed Q=111 
+  P: a band called Death, they are no longer around and rarely put out new merchandise
+  R: Oh, I bet I could guess what kind of music they'd play. Sorry about your shirt problem, though.
+
+[454] id=gold_v8_000454 emotion=furious Q=101 
+  P: I'm scared she will leave me. This is because I don't have a child with her yet
+  R: I know you are scared, but this was a choice you made, now you have to deal with the consequences.
+
+[495] id=gold_v8_000495 emotion=ashamed Q=111 
+  P: Hey there, I had an embarrassing situation today..
+  R: Oh, I'm sorry to hear that! It can be tough when we feel that we have lost face in front of others.
+
+[510] id=gold_v8_000510 emotion=excited Q=101 
+  P: Yea. I'm so used to living in the center of the city. Nothing but cars and buildings. I already feel so relaxe
+  R: Sometimes it means increased work commute, or higher costs of living. But sometimes that can be worth it in terms of the health be
+
+[511] id=gold_v8_000511 emotion=content Q=110 [不同调]
+  P: I am ok making average money in my life.
+  R: oddly enough so am I. I just want to be comfortable. How do you feel about that?
+
+[536] id=gold_v8_000536 emotion=ashamed Q=111 [双计]
+  P: No, it was minor. I had a previous injury to my arm, not sure what is messed up in it really... Doctor said it
+  R: oh man I hope you got a second opinion? I would be so worried about your injury. I am so sorry.
+  命中重叠子串: ['i hope you']
+
+[546] id=gold_v8_000546 emotion=confident Q=101 
+  P: Yes, first time. I wasn't even nervous actually. I surprised myself. It was a lot of fun.
+  R: wow that's amazing man, first time for me was so amazing too and are you planning to go again?
+
+[581] id=gold_v8_000581 emotion=proud Q=101 
+  P: My nephew starts fooball this year!
+  R: oh really? that's very coincidental because my son also started football this year are you happy?
+
+[6] 叠加风险：单串双计 且 情绪不同调
+双计且不同调: 156 条 (26.0%)
