@@ -22,6 +22,7 @@ import json
 import os
 import sys
 import time
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -39,7 +40,7 @@ GATE_ORDER = [
     "seek_consistency",
     "layout_violation",
 ]
-AUX_ORDER = ["animation_activity"]
+AUX_ORDER = ["animation_activity", "code_complete"]
 
 
 # --------------------------------------------------------------------------- #
@@ -87,11 +88,17 @@ def verify_artifact(
     layout_horizontal_only: bool = False,
     thresholds: Optional[Dict[str, Any]] = None,
     write_report: bool = True,
+    raw_output: Optional[str] = None,
 ) -> Dict[str, Any]:
     """渲染 + 4 项 Gate 判定，返回报告 dict。不抛异常（渲染/依赖问题都进 error 字段）。
 
     ``layout_horizontal_only``：layout_violation 只查水平越界（WebUI 类产物专用——
-    页面垂直方向可滚动，高于视口不是缺陷）。
+    页面垂直方向可滚动，高于视口不是缺陷）。2026-12-31 修正：只对 kind=html 生效，
+    SVG 产物即使传 True 也按四边判（SVG 画布是固定视口，没有"垂直可滚动"一说）。
+
+    ``raw_output``：模型原始输出（含 ``` 围栏/前后说明文字）。给了它，aux
+    ``code_complete`` 才能查「围栏闭合 / 代码前是否夹着中文段落」；不给则只查
+    产物文件自身的收尾标签。
     """
     th = dict(M.DEFAULT_THRESHOLDS)
     if thresholds:
@@ -116,6 +123,7 @@ def verify_artifact(
             "seek": do_seek,
             "collect_dom": collect_dom,
             "layout_horizontal_only": layout_horizontal_only,
+            "raw_output_given": bool(raw_output),
             "thresholds": th,
         },
         "gates": {},
@@ -156,6 +164,20 @@ def verify_artifact(
     frames_a: List[str] = [p for p in (rr.get("frames_a") or []) if p and os.path.isfile(p)]
     frames_b: List[str] = [p for p in (rr.get("frames_b") or []) if p and os.path.isfile(p)]
 
+    # 2026-12-31：horizontal_only 只对 html 产物生效（SVG 画布固定，四边都算）
+    kind = rr.get("kind") or "svg"
+    eff_horizontal_only = bool(layout_horizontal_only and kind == "html")
+    report["config"]["layout_horizontal_only_effective"] = eff_horizontal_only
+
+    # ---- 文本级 aux：代码完整性（与渲染无关，独立于 gate1 判定） ---------- #
+    try:
+        _src_text = Path(input_path).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        _src_text = ""
+    report["aux_checks"]["code_complete"] = M.check_code_complete(
+        _src_text, raw_output=raw_output, kind=kind
+    )
+
     # ---- Gate 1：渲染成功率 ---------------------------------------------- #
     g1 = M.check_render_success(rr.get("errors") or {}, frames_a, th)
     report["gates"]["render_success"] = g1
@@ -174,6 +196,7 @@ def verify_artifact(
             "passed": None,
             "detail": {"skipped": True, "reason": "gate1_render_success_failed"},
         }
+        # code_complete 是源码级判定，不依赖渲染，前面已经算好，保留
     else:
         # ---- Gate 2：帧确定性 -------------------------------------------- #
         report["gates"]["frame_determinism"] = M.check_frame_determinism(frames_a, frames_b, th)
@@ -207,7 +230,9 @@ def verify_artifact(
         if dom:
             report["gates"]["layout_violation"] = M.check_layout_violation(
                 dom.get("elements") or [], canvas, th,
-                horizontal_only=layout_horizontal_only,
+                horizontal_only=eff_horizontal_only,
+                hidden_overflow=dom.get("hidden_overflow") or [],
+                page_overflow_x=float(dom.get("page_overflow_x") or 0.0),
             )
         else:
             report["gates"]["layout_violation"] = {
@@ -260,8 +285,10 @@ def verify_artifact(
         "gate1_render_success": gate1_passed,
         "note": (
             "passed 只反映口径 v1.0-draft 的 4 项 Gate；usable_for_training 额外要求 "
-            "aux 检查（animation_activity）不告警。动画死掉的产物 Gate 全过却不可用，"
-            "建议在 CP1 变更单中把该检查登记为渲染成功率子项。"
+            "aux 检查（animation_activity 动画活性 / code_complete 代码完整性）不告警。"
+            "2026-12-31 变更单：layout_violation 增补「隐藏横向溢出」硬通道；"
+            "aux 增补 code_complete；animation_activity 阈值 1 对 → >=80% 相邻帧对；"
+            "末帧空白允许；horizontal_only 只对 html 生效。"
         ),
     }
 
@@ -302,6 +329,8 @@ def _trim_render(rr: Dict[str, Any]) -> Dict[str, Any]:
             "viewport": dom.get("viewport"),
             "doc": dom.get("doc"),
             "animations": dom.get("animations"),
+            "hidden_overflow": (dom.get("hidden_overflow") or [])[:10],
+            "page_overflow_x": dom.get("page_overflow_x"),
         },
         "errors": rr.get("errors"),
         "timings": rr.get("timings"),
@@ -403,6 +432,8 @@ def _gate_brief(name: str, d: Dict[str, Any]) -> str:
     if name == "layout_violation":
         return (
             f"越界 {d.get('off_canvas_count')}，重叠 {d.get('overlap_count')}，"
+            f"隐藏横向溢出 {d.get('hidden_overflow_count', 0)}"
+            f"（页级 {d.get('page_overflow_x', 0)}px），"
             f"检查元素 {d.get('elements_examined')}（裁剪内越界 {d.get('clipped_off_canvas_count')} 记 informational）"
         )
     if name == "animation_activity":
@@ -411,9 +442,17 @@ def _gate_brief(name: str, d: Dict[str, Any]) -> str:
         if d.get("pairs") is None:
             return "采样帧不足，不适用"
         return (
-            f"动画采样 {d.get('pairs')} 对，其中 {d.get('moving_pairs')} 对画面有变化，"
+            f"动画采样 {d.get('pairs')} 对，其中 {d.get('moving_pairs')} 对画面有变化"
+            f"（要求 >= {d.get('min_moving_pairs', 1)} 对），"
             f"max diff={d.get('max_diff_pixels')}px"
         )
+    if name == "code_complete":
+        if d.get("skipped"):
+            return f"跳过（{d.get('reason')}）"
+        reasons_cc = d.get("reasons") or []
+        if not reasons_cc:
+            return f"代码完整（{d.get('chars')} 字符）"
+        return "; ".join(reasons_cc)[:110]
     return ""
 
 
@@ -550,6 +589,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--settle-ms", type=int, default=0, help="每帧额外静置毫秒")
     p.add_argument("--no-seek", action="store_true", help="跳过可 seek 性验证")
     p.add_argument("--no-dom", action="store_true", help="跳过 DOM 通道（越界/重叠）")
+    p.add_argument("--horizontal-only", action="store_true",
+                   help="layout 只查水平越界（WebUI/HTML 页面专用；SVG 会自动忽略）")
     p.add_argument("--env-check", action="store_true", help="只做依赖自检")
     p.add_argument("--selftest", action="store_true", help="跑内置样例自测")
     p.add_argument("--verbose", action="store_true", help="打印指标明细")
@@ -588,6 +629,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         settle_ms=args.settle_ms,
         do_seek=not args.no_seek,
         collect_dom=not args.no_dom,
+        layout_horizontal_only=args.horizontal_only,
     )
 
     if args.json:

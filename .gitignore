@@ -11,7 +11,6 @@ __pycache__/
 *.pyc
 
 # 密钥与个人环境：绝不入库
-scripts/distill/.api_key
-scripts/distill/.api_key_new
+scripts/distill/.api_key*
 *.pem
 .env

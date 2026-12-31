@@ -71,26 +71,63 @@ class DependencyError(RuntimeError):
 _SVG_ROOT_RE = re.compile(r"<svg[\s>]", re.IGNORECASE)
 
 # 强信号 = 产物真的声明了"会动的东西"（有驱动源）。命中任一即视为 claims_animation。
+# 2026-12-31 修正：改为「只在代码区域做正则匹配」，不再对整份源码做子串匹配——
+# 旧实现会把 ``<p>我们提供 window.renderAt(t) 接口</p>`` 这种文案当动画声明，
+# 实测蒸馏集 34/309=11% 静态产物被误杀（rootcause 第 3 条）。
 _ANIMATION_STRONG_SIGNALS: Tuple[Tuple[str, str], ...] = (
-    ("renderAt", "renderAt(t) 接口"),
-    ("animation:", "css animation shorthand"),
-    ("animation-name", "css animation-name"),
-    ("animationDuration", "css animationDuration"),
-    ("<animateTransform", "SMIL animateTransform"),
-    ("<animateMotion", "SMIL animateMotion"),
-    ("<animate ", "SMIL animate"),
-    ("<set ", "SMIL set"),
-    ("requestAnimationFrame", "rAF 时钟"),
-    ("setInterval", "定时器时钟"),
-    ("gsap", "GSAP 时间轴"),
-    ("TweenMax", "GSAP TweenMax"),
-    ("TweenLite", "GSAP TweenLite"),
+    (
+        r"(?:window|globalThis)\s*(?:\.\s*renderAt|\[\s*['\"]renderAt['\"]\s*\])\s*=",
+        "window.renderAt 赋值",
+    ),
+    (r"(?<![\w-])animation\s*:(?!\s*(?:none|inherit|initial|unset)\b)", "css animation shorthand"),
+    (r"(?<![\w-])animation-name\s*:", "css animation-name"),
+    (r"(?<![\w-])animation-duration\s*:", "css animation-duration"),
+    (r"\banimationDuration\s*[:=]", "WAAPI animationDuration"),
+    (r"\banimationName\s*[:=]", "WAAPI animationName"),
+    (r"\.animate\s*\(", "WAAPI element.animate()"),
+    (r"<animateTransform\b", "SMIL animateTransform"),
+    (r"<animateMotion\b", "SMIL animateMotion"),
+    (r"<animate\b", "SMIL animate"),
+    (r"<set\b", "SMIL set"),
+    (r"\brequestAnimationFrame\s*\(", "rAF 时钟"),
+    (r"\bgsap\b", "GSAP 时间轴"),
+    (r"\bTweenMax\b", "GSAP TweenMax"),
+    (r"\bTweenLite\b", "GSAP TweenLite"),
 )
-# 弱信号 = 只写了关键帧定义却没被引用（可能只是 hover 用的样式），不单独构成 claims，
-# 但会在报告里留痕便于归因。
+# 弱信号 = 只写了关键帧定义/通用定时器，不足以单独构成 claims（可能是静态样式或
+# 与画面无关的 UI 轮询），但在报告里留痕便于归因。
+# setInterval 2026-12-31 从强信号降为弱信号：WebUI 里拿它做计时器/轮询很常见，
+# 且渲染引擎根本不把它当时间轴（mode 仍为 static），强判会误杀静态页面。
 _ANIMATION_WEAK_SIGNALS: Tuple[Tuple[str, str], ...] = (
-    ("@keyframes", "仅 @keyframes 定义"),
+    (r"@keyframes\b", "仅 @keyframes 定义"),
+    (r"\bsetInterval\s*\(", "setInterval 定时器（非确定性时间轴）"),
 )
+
+# 这些标签里的内容属于"代码/样式声明区"，是 claims 判定的合法证据来源
+_CODE_REGION_RES: Tuple[re.Pattern, ...] = (
+    re.compile(r"<style\b[^>]*>.*?</style\s*>", re.S | re.I),
+    re.compile(r"<script\b[^>]*>.*?</script\s*>", re.S | re.I),
+)
+_ATTR_PROSE_RE = re.compile(
+    r"\b(?:aria-label|alt|title|placeholder|content|value|data-label)\s*=\s*(\"[^\"]*\"|'[^']*')",
+    re.I,
+)
+
+
+def code_regions_only(text: str) -> str:
+    """只保留「代码区域」：标签本身（属性）+ <style>/<script> 内容，剔除全部文案。
+
+    剔除对象：标签之间的文本节点（含 SVG ``<text>`` 文案）、注释、以及
+    aria-label/alt/title 等人类可读属性值。
+    """
+    keep = [m.group(0) for rx in _CODE_REGION_RES for m in rx.finditer(text)]
+    masked = text
+    for rx in _CODE_REGION_RES:
+        masked = rx.sub("\n", masked)
+    masked = re.sub(r"<!--.*?-->", " ", masked, flags=re.S)
+    markup = re.sub(r">[^<]*<", "><", masked)      # 去掉标签间文案
+    markup = _ATTR_PROSE_RE.sub(" ", markup)        # 去掉可读属性文案
+    return markup + "\n" + "\n".join(keep)
 
 
 def detect_source_kind(path: str) -> str:
@@ -111,14 +148,18 @@ def source_claims_animation(text: str) -> Dict[str, Any]:
     为什么读源码而不只看 ``document.getAnimations()``：Qwen3-VL 那类缺陷
     （``@keyframes`` 里写了非法属性值）会让浏览器把关键帧整体丢弃，
     ``getAnimations()`` 可能为空 —— 只看运行时就会把"坏动画"误判成"静态图"。
+
+    2026-12-31：匹配范围收窄到 :func:`code_regions_only`（代码/样式/属性区），
+    文案不再能触发；``renderAt`` 必须匹配赋值形式 ``window.renderAt =``。
     """
+    scope = code_regions_only(text)
     signals: List[str] = []
     weak: List[str] = []
-    for needle, label in _ANIMATION_STRONG_SIGNALS:
-        if needle in text:
+    for pattern, label in _ANIMATION_STRONG_SIGNALS:
+        if re.search(pattern, scope):
             signals.append(label)
-    for needle, label in _ANIMATION_WEAK_SIGNALS:
-        if needle in text:
+    for pattern, label in _ANIMATION_WEAK_SIGNALS:
+        if re.search(pattern, scope):
             weak.append(label)
     return {"claims": bool(signals), "signals": signals, "weak_signals": weak}
 
@@ -314,22 +355,39 @@ _JS_COLLECT_DOM = r"""
     return true;
   };
 
-  const clippedBy = (el) => {
+  const clipScopeOf = (el) => {
+    // 2026-12-31 修正：只认「最近的裁剪祖先」的实际裁剪盒，且 html/body 不计入。
+    // 旧实现向上找「任一」祖先带 overflow:hidden 就返回 true —— 防溢出配方里
+    // 一句 overflow:hidden 就能把 214px 的横向溢出洗成 informational（rootcause 第 4 条）。
+    const html = document.documentElement, body = document.body;
     let p = el.parentElement;
-    while (p) {
+    while (p && p !== html && p !== body) {
       const cs = getComputedStyle(p);
-      const ov = `${cs.overflow} ${cs.overflowX} ${cs.overflowY}`;
-      if (/hidden|clip|scroll|auto/.test(ov)) return true;
-      if (cs.clipPath && cs.clipPath !== 'none') return true;
+      const clx = /hidden|clip|scroll|auto/.test(cs.overflowX);
+      const cly = /hidden|clip|scroll|auto/.test(cs.overflowY);
+      const cp = cs.clipPath && cs.clipPath !== 'none';
+      if (clx || cly || cp) {
+        const pr = p.getBoundingClientRect();
+        return [pr.left, pr.top, pr.right, pr.bottom];
+      }
       p = p.parentElement;
     }
-    // SVG 元素受最近 <svg> 的 viewBox/overflow 裁剪（浏览器默认 overflow:hidden）
+    // SVG 元素受最近 <svg> 自身视口/viewBox 裁剪（浏览器默认 overflow:hidden）
     const svgRoot = el.ownerSVGElement;
     if (svgRoot) {
       const cs = getComputedStyle(svgRoot);
-      if (/hidden|clip/.test(cs.overflow)) return true;
+      if (/hidden|clip/.test(cs.overflow)) {
+        const sr = svgRoot.getBoundingClientRect();
+        return [sr.left, sr.top, sr.right, sr.bottom];
+      }
     }
-    return false;
+    return null;
+  };
+
+  const isClippedByScope = (r, scope) => {
+    if (!scope) return false;
+    return r.left < scope[0] - 0.5 || r.top < scope[1] - 0.5 ||
+           r.right > scope[2] + 0.5 || r.bottom > scope[3] + 0.5;
   };
 
   const hasDirectText = (el) => {
@@ -358,25 +416,55 @@ _JS_COLLECT_DOM = r"""
     try { r = el.getBoundingClientRect(); } catch (e) { continue; }
     if (!r || r.width <= 0 || r.height <= 0) continue;
     scanned++;
+    const scope = clipScopeOf(el);
     elements.push({
       seq: seq++,
       tag: el.tagName ? el.tagName.toLowerCase() : '?',
       selector: selectorOf(el),
       text: isText ? txt.slice(0, 80) : '',
       is_text: !!isText,
-      clipped: clippedBy(el),
+      clipped: isClippedByScope(r, scope),
+      clip_rect: scope,
       rect: [r.left, r.top, r.right, r.bottom]
     });
   }
+  // 隐藏横向溢出通道：容器 overflow-x 裁剪/可滚动但 scrollWidth > clientWidth。
+  // html/body 不计入（它们由 page_overflow_x 单独报）。
+  const hiddenOverflow = [];
+  const htmlEl = document.documentElement, bodyEl = document.body;
+  for (const el of document.querySelectorAll('*')) {
+    if (hiddenOverflow.length >= 100) break;
+    if (!(el instanceof HTMLElement)) continue;
+    if (el === htmlEl || el === bodyEl) continue;
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none') continue;
+    if (!/hidden|clip|scroll|auto/.test(cs.overflowX)) continue;
+    const d = (el.scrollWidth || 0) - (el.clientWidth || 0);
+    if (d <= 1) continue;
+    hiddenOverflow.push({
+      tag: el.tagName ? el.tagName.toLowerCase() : '?',
+      selector: selectorOf(el),
+      text: (el.textContent || '').trim().slice(0, 60),
+      overflow_x: Math.round(d * 10) / 10,
+      overflow_style: cs.overflowX,
+      ellipsis: (cs.textOverflow === 'ellipsis' && cs.whiteSpace === 'nowrap')
+    });
+  }
+  const pageOverflowX = Math.max(
+    0,
+    Math.max(htmlEl.scrollWidth, bodyEl ? bodyEl.scrollWidth : 0) - htmlEl.clientWidth
+  );
   return {
     canvas,
     elements,
     scanned,
     viewport: { w: window.innerWidth, h: window.innerHeight },
     doc: {
-      w: Math.max(document.documentElement.scrollWidth, document.body ? document.body.scrollWidth : 0),
-      h: Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0)
+      w: Math.max(htmlEl.scrollWidth, bodyEl ? bodyEl.scrollWidth : 0),
+      h: Math.max(htmlEl.scrollHeight, bodyEl ? bodyEl.scrollHeight : 0)
     },
+    page_overflow_x: pageOverflowX,
+    hidden_overflow: hiddenOverflow,
     animations: (document.getAnimations ? document.getAnimations().length : 0)
   };
 }

@@ -200,7 +200,7 @@ def call_api(prompt, model, max_tokens=4096, timeout=300):
     }
 
 
-def verify_render(code, subtask, idx, workdir):
+def verify_render(code, subtask, idx, workdir, raw_output=None):
     import run_verify as rv
     ext = ".html" if subtask in ("A_svg_animation", "A_webui_page") else ".svg"
     src = (workdir / f"a{ext}").resolve()
@@ -213,8 +213,10 @@ def verify_render(code, subtask, idx, workdir):
         src.write_text(code, encoding="utf-8")
     vout = (workdir / "verify").resolve()
     # WebUI 类只查横向越界（页面垂直可滚动，高于视口不是缺陷——合规报告 v4 后的口径修正）
+    # 2026-12-31：raw_output 传入原始回复，让 aux code_complete 能查围栏闭合/截断
     rep = rv.verify_artifact(str(src), str(vout), frames=6, write_report=True,
-                             layout_horizontal_only=(subtask == "A_webui_page"))
+                             layout_horizontal_only=(subtask == "A_webui_page"),
+                             raw_output=raw_output)
     v = rep.get("verdict") or {}
     return {"ok": bool(v.get("usable_for_training")), "status": v.get("status"),
             "failed_gates": v.get("failed_gates"), "aux_failed": v.get("aux_failed")}
@@ -364,7 +366,7 @@ def run_model(model, tasks, token_budget, max_tokens, run_tag):
         if cls == "A":
             wd = (OUT / f"bulk_work/{mtag}_{run_tag}_{idx:04d}").resolve()
             wd.mkdir(parents=True, exist_ok=True)
-            v = verify_render(code, subtask, idx, wd)
+            v = verify_render(code, subtask, idx, wd, raw_output=text)
         else:
             v = verify_json(code, subtask)
 

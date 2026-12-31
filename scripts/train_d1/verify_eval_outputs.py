@@ -36,8 +36,12 @@ def main():
                                encoding="utf-8")
             else:
                 src.write_text(code, encoding="utf-8")
+            # 2026-12-31 修正：horizontal_only 只对 webui 生效（与蒸馏管线同口径），
+            # 并把模型原始回复交给 code_complete 查截断/围栏
             rep = rv.verify_artifact(str(src), str((td / "v").resolve()), frames=6,
-                                     write_report=False, layout_horizontal_only=True)
+                                     write_report=False,
+                                     layout_horizontal_only=(r["subtask"] == "A_webui_page"),
+                                     raw_output=r["output"])
         v = rep.get("verdict") or {}
         ok = bool(v.get("usable_for_training"))
         n_ok += ok

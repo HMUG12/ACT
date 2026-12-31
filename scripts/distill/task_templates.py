@@ -182,6 +182,111 @@ def e_spec(vague_request: str) -> str:
 只输出 JSON。"""
 
 
+# ---------- B 自评（RSI 闭环，CP5） ----------
+
+def b_self_eval(code: str, prompt: str = "", observations: str = "") -> str:
+    """B-4 自评（RSI）：看代码 + 渲染观测 → 预测 Gate 结果 + 评分 + 最该改的一处。
+
+    与 b_spatial/b_dynamics/b_aesthetic 的区别：自评的目标是**校准**——
+    输出与渲染验证器（machine truth）逐项对齐，供「老师评自评」时找偏差。
+
+    2026-12-31 修正：原签名 ``b_self_eval()`` 没有任何入参，纯文本调用时模型
+    根本看不到要评的东西（实测：回复「未包含任何可渲染的代码，无从验证」，
+    输出不可用）。现要求把产物代码（以及可选的原始需求/渲染观测）拼进 prompt，
+    保证纯文本老师（如 DeepSeek）也能产出可对齐的 JSON 自评。
+    """
+    parts = [SYSTEM_RULES, "", "下面是你自己生成的产物，请对照验收标准做自评。"]
+    if prompt:
+        parts.append(f"\n【原始需求】\n{prompt.strip()[:600]}")
+    parts.append(f"\n【产物代码】\n```\n{code.strip()[:4000]}\n```")
+    if observations:
+        parts.append(f"\n【渲染观测（验证器只给现象、不给结论）】\n{observations.strip()[:800]}")
+    parts.append("""
+请按验收标准逐项判断（每项 true=通过 / false=不通过），并给出理由：
+1. render_success：能否正常渲染出画面（非空白、无报错）
+2. frame_determinism：动效是否确定（同样的 t 每次得到同一画面；静态图填 null）
+3. seek_consistency：seek 到同一时刻的画面是否一致（静态图填 null）
+4. layout_violation：是否存在元素越界（横向溢出）或文本块重叠
+5. code_complete：代码是否完整（闭合标签、结尾合法、无截断）
+
+再给：整体 1-5 分（1 最差 5 最好）、一句最关键的批评、最该优先改的 1 处（位置 + 原因）。
+
+输出 JSON（严格遵守键名）：
+{"gates": {"render_success": true, "frame_determinism": true, "seek_consistency": null, "layout_violation": true, "code_complete": true},
+  "score": 1-5, "critique": "...", "top_fix": {"where": "...", "why": "..."}}
+只输出 JSON，不要其他文字。""")
+    return "\n".join(parts)
+
+
+# ---------- F 代码能力（CP5） ----------
+
+def f_code_impl(spec: str, signature: str = "", tests: str = "") -> str:
+    """F-1 代码实现：功能规格 → 可执行 JS 函数（可单测）"""
+    tests_block = ("行为要求 / 边界用例：\n" + tests) if tests else ""
+    return f"""{SYSTEM_RULES}
+
+任务：用原生 JavaScript 实现下面这个小函数（浏览器与 Node 均可运行）。
+规格：{spec}
+{("函数签名（必须与之一致）：" + signature) if signature else ""}
+{tests_block}
+要求：
+- 纯函数（除非规格要求操作 DOM），不依赖任何外部库；
+- 不使用 Math.random() / Date.now()（除非规格允许）；
+- 输入非法时按规格给默认行为，不抛未捕获异常。
+输出：只输出 ```js 代码块。"""
+
+
+def f_code_debug(code: str, symptom: str) -> str:
+    """F-2 代码调试：带 bug 的代码 + 症状 → 修好的完整代码"""
+    return f"""{SYSTEM_RULES}
+
+下面的代码有一个 bug：
+【代码】
+{code}
+
+【症状】
+{symptom}
+
+任务：定位并修复 bug，输出**完整**的修复后代码（不是 diff），并只附一行根因说明。
+输出：先 ```js 代码块，然后一行 `根因：...`。"""
+
+
+def f_code_explain(code: str, question: str = "这段代码做了什么？") -> str:
+    """F-3 代码理解：代码 → 结构化解释"""
+    return f"""{SYSTEM_RULES}
+
+【代码】
+{code}
+
+问题：{question}
+请输出 JSON：{{"purpose": "一句话概括", "steps": ["执行步骤，逐步"], "outputs": "输入 X 时输出 Y（示例）", "gotchas": ["容易出错的点"]}}
+只输出 JSON。"""
+
+
+# ---------- G 回复风格（精简发言 / 按需展开，CP5） ----------
+
+def g_brief_done(done_summary: str) -> str:
+    """G-1 完成回执：任务完成后只回一句，不展开过程"""
+    return f"""{SYSTEM_RULES}
+
+系统状态：你刚为用户完成了下面这件事（内部摘要，用户看不到）：{done_summary}
+
+请给用户一句简短回执（不超过 25 个字），不描述过程、不贴代码、不列改动清单，
+并告知可追问细节（措辞如「已完成，需要细节可以问我」）。
+输出：只输出这句回执，不要引号、不要 JSON。"""
+
+
+def g_brief_followup(detail: str, question: str = "你改了什么？") -> str:
+    """G-2 按需展开：用户追问时才给细节，一句话说清"""
+    return f"""{SYSTEM_RULES}
+
+用户追问：{question}
+内部事实：{detail}
+
+请用不超过 40 个字、一句话回答（不要列长清单、不要复述无关背景）。
+输出：只输出这一句回答。"""
+
+
 TEMPLATES = {
     "A_svg_illustration": a_svg_illustration,
     "A_svg_animation": a_svg_animation,
@@ -189,16 +294,24 @@ TEMPLATES = {
     "B_spatial": b_spatial,
     "B_dynamics": b_dynamics,
     "B_aesthetic": b_aesthetic,
+    "B_self_eval": b_self_eval,
     "C_fix": c_fix,
     "D_plan": d_plan,
     "E_spec": e_spec,
+    "F_code_impl": f_code_impl,
+    "F_code_debug": f_code_debug,
+    "F_code_explain": f_code_explain,
+    "G_brief_done": g_brief_done,
+    "G_brief_followup": g_brief_followup,
 }
 
 # 任务类别 → 模板组
 TASK_CLASSES = {
     "A": ["A_svg_illustration", "A_svg_animation", "A_webui_page"],
-    "B": ["B_spatial", "B_dynamics", "B_aesthetic"],
+    "B": ["B_spatial", "B_dynamics", "B_aesthetic", "B_self_eval"],
     "C": ["C_fix"],
     "D": ["D_plan"],
     "E": ["E_spec"],
+    "F": ["F_code_impl", "F_code_debug", "F_code_explain"],
+    "G": ["G_brief_done", "G_brief_followup"],
 }

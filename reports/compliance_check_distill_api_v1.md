@@ -160,3 +160,30 @@
 ## 三、一句话总结（v3 修订）
 
 **用户的纠偏是对的：apikey 蒸馏是纯合同层约束，开源许可证（MIT/Apache）只在自托管时保护你，走 API 就得按"平台协议 + 原厂协议"两层叠加来判断。v3 按实际访问路径修正后的白名单：qwen ×9（灰区可辩护）+ Kimi ×4（国内开放平台协议全文核过，无禁止条款，输出 IP 归用户，升级绿灯）；GLM ×5 维持砍掉；DeepSeek ×3 降级待查——百炼上挂的是硅基流动销售，得查硅基流动 EULA，想要绿灯就走 DeepSeek 官方平台直连。所有阿里订阅套餐（Coding Plan/Token Plan）都禁批量脚本，但免费额度只认通用 sk- 密钥，批量蒸馏走按量通道不触订阅条款——CP3 那次的疑点只剩"当时用的哪把 key"，待用户控制台核实。**
+
+---
+
+### 3.6 v6 核查（2026-12-31）：kourichat 中转站 20 把 key
+
+用户提供 `https://api.kourichat.com` + 20 把 `sk-kouri-` 前缀 key，要求"训练可用的就用上"。
+
+**实测这条通道是什么：**
+- `GET /v1/models` 返回 32 个模型：Gemini 4 系（neon/helium/carbon/hydrogen 及其 code-times 变体）、Grok 4.5/4.6/4.7、GLM 5.3/5.4/5.3-flash/flashx、DeepSeek v4-pro / v4.1-flash / v4-flash 多日期快照、Step 3.5/3.7/5、MiniMax m2.5/m2.7/m3/m4 —— 典型**第三方聚合中转站**，不是任何一家的官方平台。
+- 20 把 key 通用（每把都能调各家模型），5 把抽样全通：deepseek-v4-flash 3.2s、gemini-4-neon-code-times 7.4s、glm-5.3-flash 34.9s、grok-4.6 带 thinking、step-3.5-flash 20 token 内空正文。
+
+**按前几版同一把尺子（"谁的条款在管，由访问路径决定"）逐家判：**
+
+| 模型家族 | 上游条款对"用输出训练"的态度 | 走中转站这条路径 | 判定 |
+|---|---|---|---|
+| Gemini（Google） | 生成式 AI 附加条款：禁止用输出开发竞争模型 | 未经授权的转售渠道 | 🔴 禁入训练集 |
+| Grok（xAI） | 商业条款：禁止用输出训练其他模型 | 同上 | 🔴 |
+| GLM（智谱） | v2 审计结论：一刀切禁止 | 同上 | 🔴（本就在黑名单） |
+| Step / MiniMax | 未见允许蒸馏的明文；商用条款默认禁止反向训练 | 同上 | 🔴（无依据） |
+| DeepSeek | 官方协议 4.2(3) **明文允许用输出做训练/蒸馏** | 中转≠官方直连，渠道本身灰区 | 🟡 灰色可用 |
+
+**执行口径（已按此推进）：**
+1. **进训练集的，只允许 deepseek-v4 系**（协议依据在，输出权利干净；灰的只是渠道）。整批数据打 `channel=kourichat-relay` 标签，万一渠道出问题可一键整批剔除。
+2. Gemini/Grok/GLM/Step/MiniMax 一律不进训练集、不进评测标准答案（避免"用禁止蒸馏模型的输出去调另一个模型"）。
+3. 中转站 key 随时可能失效/限额，**不能作为唯一数据源**：CP5 的 B/C/F/G 数据仍以"qwen 官方免费额度 + 开源权重自托管"为主，kouri 的 deepseek 只作补齐。
+4. 20 把 key 不写进仓库（存 `scripts/distill/.api_key_kouri`，已被 `.gitignore` 的 `.api_key*` 覆盖）；用完后建议换一批。
+5. 若日后要彻底干净：把带 `kourichat-relay` 标签的行全部过滤掉即可，其他数据不受影响。

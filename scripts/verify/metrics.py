@@ -21,7 +21,9 @@
 
 from __future__ import annotations
 
+import math
 import os
+import re
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 try:  # 依赖缺失时给出可执行的修复指引，而不是 ImportError 回溯
@@ -44,6 +46,7 @@ __all__ = [
     "check_seek_consistency",
     "check_layout_violation",
     "check_animation_activity",
+    "check_code_complete",
     "value_to_score",
 ]
 
@@ -62,8 +65,12 @@ DEFAULT_THRESHOLDS: Dict[str, Any] = {
     # §2.7 重叠/越界
     "overlap_area_ratio": 0.10,     # 交叠面积 > 较小方面积 10% 记违例
     "offcanvas_tolerance_px": 1.0,  # 允许 1px 采样舍入
+    # §2.7 隐藏溢出通道：overflow:hidden/auto 容器里 scrollWidth 超过 clientWidth
+    "hidden_overflow_tolerance_px": 1.0,
     # 实现级补充判定：动画活性
-    "animation_min_moving_pairs": 1,
+    # 2026-12-31 修正：原阈值 1 对太松（6 帧里只有 1 对变化也算"有动画"），
+    # 改为相邻帧对中至少 80% 发生变化（n 帧 → n-1 对，末态滞留允许 1 对不动）。
+    "animation_min_moving_ratio": 0.8,
 }
 
 
@@ -184,15 +191,25 @@ def check_render_success(
         reasons.append("no_frames_produced")
 
     blank_details: List[Dict[str, Any]] = []
+    blank_indices: List[int] = []
     if frame_paths:
-        for p in frame_paths:
+        min_ratio = float(thresholds["min_nonwhite_ratio"])
+        for i, p in enumerate(frame_paths):
             st = blank_stats(p, thresholds["white_level"])
+            st["index"] = i
             blank_details.append(st)
-            if st["nonwhite_ratio"] < float(thresholds["min_nonwhite_ratio"]):
-                reasons.append(
-                    f"blank_frame {st['file']} nonwhite_ratio={st['nonwhite_ratio']}"
-                )
-                break
+            if st["nonwhite_ratio"] < min_ratio:
+                blank_indices.append(i)
+        # 末帧允许空白（淡出/末态为空是合法设计，2026-12-31 口径修正）；
+        # 其余任何一帧空白直接判失败（原先只要有一帧空白即 fail，过严）。
+        last_idx = len(frame_paths) - 1
+        hard_blank = [i for i in blank_indices if i != last_idx]
+        for i in hard_blank:
+            st = blank_details[i]
+            reasons.append(
+                f"blank_frame {st['file']} nonwhite_ratio={st['nonwhite_ratio']}"
+            )
+    last_blank_only = bool(frame_paths) and blank_indices == [len(frame_paths) - 1] and len(frame_paths) > 1
 
     passed = not reasons
     return _result(
@@ -206,6 +223,8 @@ def check_render_success(
         timeouts=timeouts[:5],
         fatal=fatal,
         blank_check=blank_details[:5],
+        blank_frame_indices=blank_indices,
+        last_frame_blank_info=last_blank_only,
         min_nonwhite_ratio=float(thresholds["min_nonwhite_ratio"]),
     )
 
@@ -324,22 +343,33 @@ def check_layout_violation(
     thresholds: Mapping[str, Any] = DEFAULT_THRESHOLDS,
     include_clipped: bool = False,
     horizontal_only: bool = False,
+    hidden_overflow: Optional[Sequence[Mapping[str, Any]]] = None,
+    page_overflow_x: float = 0.0,
 ) -> Dict[str, Any]:
-    """DOM 通道：元素 bounding box 越界 + 文本块两两重叠。
+    """DOM 通道：元素 bounding box 越界 + 文本块两两重叠 + 隐藏横向溢出。
 
     ``elements``: render.py 注入 JS 采集的元素列表，每项
-        {"tag","text","is_text","rect":[x0,y0,x1,y1],"clipped":bool,"selector":str}
+        {"tag","text","is_text","rect":[x0,y0,x1,y1],"clipped":bool,
+         "clip_rect":[x0,y0,x1,y1]|None,"selector":str}
     ``canvas``: {"x0","y0","x1","y1"}（视口/画布在页面坐标系中的矩形）
 
     ``include_clipped``：被 overflow/clip 裁剪的越界元素默认只记 informational
     （口径 §2.7 明确"先求可视裁剪区再判越界"——视觉上不可见即不算违例）。
+    2026-12-31 修正：``clipped`` 只认"最近裁剪祖先实际裁到该元素"，
+    html/body 不计入（见 render.py clipScopeOf），避免 overflow:hidden 把溢出洗白。
 
     ``horizontal_only``：只查水平越界（x 轴），忽略垂直方向。用于 WebUI 类产物：
     页面在浏览器里垂直方向天然可滚动，页面高度超过视口不是缺陷
     （CP3 实测：1000+px 高的完整页面被 800x600 视口误判越界，通过率仅 11%）。
+
+    ``hidden_overflow``：render.py 采集的"容器 overflow-x 裁剪/滚动 + scrollWidth >
+    clientWidth"节点列表；``page_overflow_x``：页面级横向溢出像素。
+    两者是 2026-12-31 新增的硬通道——214px 的 ``<code>`` 横向溢出正是被
+    overflow:hidden 洗成 0 违例的（见 rootcause-memore-d1-2026-12-29.md 第 4 条）。
     """
     tol = float(thresholds["offcanvas_tolerance_px"])
     ov_ratio_th = float(thresholds["overlap_area_ratio"])
+    ho_tol = float(thresholds.get("hidden_overflow_tolerance_px", tol))
 
     norm: List[Dict[str, Any]] = []
     for el in elements:
@@ -417,7 +447,36 @@ def check_layout_violation(
         if len(overlaps) >= 200:
             break
 
-    violation_count = len(off_canvas) + len(overlaps)
+    # ---- 隐藏横向溢出通道（overflow:hidden/auto 把 scrollWidth 藏起来） ------ #
+    hidden: List[Dict[str, Any]] = []
+    for h in hidden_overflow or []:
+        if h.get("ellipsis"):
+            continue  # text-overflow:ellipsis + nowrap 是有意的省略号截断，不算缺陷
+        d = float(h.get("overflow_x") or 0.0)
+        if d > ho_tol:
+            hidden.append(
+                {
+                    "selector": h.get("selector", ""),
+                    "tag": h.get("tag", "?"),
+                    "text": (h.get("text") or "")[:40],
+                    "overflow_x": round(d, 1),
+                    "overflow_style": h.get("overflow_style", ""),
+                }
+            )
+    page_overflow = float(page_overflow_x or 0.0)
+    page_overflow_bad = page_overflow > ho_tol
+    if page_overflow_bad:
+        hidden.append(
+            {
+                "selector": "html",
+                "tag": "html",
+                "text": "页面级横向溢出（doc.scrollWidth > 视口宽）",
+                "overflow_x": round(page_overflow, 1),
+                "overflow_style": "page",
+            }
+        )
+
+    violation_count = len(off_canvas) + len(overlaps) + len(hidden)
     passed = violation_count == 0
     return _result(
         "layout_violation",
@@ -426,6 +485,8 @@ def check_layout_violation(
         off_canvas_count=len(off_canvas),
         overlap_count=len(overlaps),
         clipped_off_canvas_count=len(clipped_off_canvas),
+        hidden_overflow_count=len(hidden),
+        page_overflow_x=round(page_overflow, 1),
         elements_examined=len(norm),
         text_elements=len(texts),
         canvas={
@@ -438,9 +499,13 @@ def check_layout_violation(
         off_canvas=off_canvas[:20],
         overlaps=overlaps[:20],
         clipped_off_canvas=clipped_off_canvas[:10],
+        hidden_overflow=hidden[:20],
         reasons=[]
         if passed
-        else [f"越界 {len(off_canvas)} 处，文本重叠 {len(overlaps)} 处"],
+        else [
+            f"越界 {len(off_canvas)} 处，文本重叠 {len(overlaps)} 处，"
+            f"被裁剪隐藏的横向溢出 {len(hidden)} 处"
+        ],
     )
 
 
@@ -485,18 +550,89 @@ def check_animation_activity(
         diffs.append(d)
         if not d["identical"]:
             moving += 1
-    passed = moving >= int(thresholds["animation_min_moving_pairs"])
+    ratio = float(thresholds.get("animation_min_moving_ratio", 0.8))
+    need = max(1, int(math.ceil(ratio * len(diffs) - 1e-9)))
+    passed = moving >= need
     return _result(
         "animation_activity",
         passed,
         claim=True,
         pairs=len(diffs),
         moving_pairs=moving,
+        min_moving_pairs=need,
+        min_moving_ratio=ratio,
         max_diff_pixels=max((d["diff_pixels"] or 0) for d in diffs),
         frame_diffs=diffs,
         reasons=[]
         if passed
-        else ["所有采样帧像素完全一致：动画声明存在但画面无变化（疑似无效属性/无效关键帧）"],
+        else [
+            f"相邻帧只有 {moving}/{len(diffs)} 对有变化（要求 >= {need} 对）："
+            "动画声明存在但画面几乎不动（疑似无效属性/无效关键帧/末帧滞留）"
+        ],
+    )
+
+
+# --------------------------------------------------------------------------- #
+# 实现级补充判定：代码完整性（aux，2026-12-31 新增）
+# --------------------------------------------------------------------------- #
+_CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+_FENCE_RE = re.compile(r"```")
+
+
+def check_code_complete(
+    source: str,
+    raw_output: Optional[str] = None,
+    kind: str = "svg",
+) -> Dict[str, Any]:
+    """产物代码是否"写完整了"——专门抓截断样本（max_tokens 用尽 / 中途停笔）。
+
+    背景（rootcause 第 5 条）：评测 6 题里 6/6 代码围栏未闭合、4/6 中途截断，
+    旧验证器全部判 pass 并标 usable_for_training=True；只有这一项能让"写了一半"
+    的产物进不了训练集。
+
+    判定（任一命中即 fail）：
+      1. 围栏不闭合：``raw_output`` 里 ``` 出现奇数次；
+      2. 收尾标签缺失：SVG 不以 ``</svg>`` 结尾 / HTML 不以 ``</html>`` 结尾
+         （先 strip 尾随空白；允许尾随 0~2 个右花括号/分号这种 JS 残渣之外的内容一律不算）；
+      3. 代码前有中文段落：模型先聊天再给代码（``raw_output`` 第一个围栏前有 CJK）。
+    ``raw_output`` 为空时只做第 2 项（对已经抽出的代码文件也能跑）。
+    """
+    src = (source or "").strip()
+    raw = (raw_output or "").strip()
+    reasons: List[str] = []
+    info: Dict[str, Any] = {"kind": kind}
+
+    if raw:
+        n_fence = len(_FENCE_RE.findall(raw))
+        info["fence_count"] = n_fence
+        if n_fence % 2 == 1:
+            reasons.append(f"代码围栏未闭合（``` 出现 {n_fence} 次）")
+        elif n_fence >= 2:
+            head = raw.split("```", 1)[0]
+            if _CJK_RE.search(head):
+                reasons.append("代码块前有中文说明段落（要求只输出代码块）")
+    if len(src) < 40:
+        reasons.append(f"代码过短（{len(src)} 字符），疑似被截断")
+
+    low = src.lower()
+    if kind == "svg":
+        if not low.rstrip().endswith("</svg>"):
+            reasons.append("SVG 未以 </svg> 结尾（疑似截断）")
+    else:
+        has_close = low.rstrip().endswith("</html>")
+        # 允许模型只给片段后被外层包壳：此时由 raw_output 的围栏闭合项兜底
+        info["ends_with_html_close"] = has_close
+        if raw and not has_close:
+            reasons.append("HTML 未以 </html> 结尾（疑似截断）")
+
+    passed = not reasons
+    return _result(
+        "code_complete",
+        passed,
+        reasons=reasons,
+        chars=len(src),
+        raw_chars=len(raw),
+        **info,
     )
 
 
