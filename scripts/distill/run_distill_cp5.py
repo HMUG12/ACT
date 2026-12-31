@@ -365,19 +365,35 @@ SPEC_PROMPT = """你是编程题库设计者。请设计 {n} 道「单个 JavaSc
 不要输出其他文字。"""
 
 
-def part_spec_bank(n, key_idx):
-    txt, u, _ = call([{"role": "user", "content": SPEC_PROMPT.format(n=n)}], 12000, key_idx, temperature=0.8)
-    arr = extract_json(txt)
-    if isinstance(arr, dict):
-        arr = arr.get("items") or arr.get("questions") or []
-    bank = []
-    for i, it in enumerate(arr or []):
-        if not isinstance(it, dict) or not all(k in it for k in ("spec", "signature", "tests")):
-            continue
-        if not re.search(r"function\s+\w+\s*\(", it["signature"]):
-            continue
-        bank.append({"id": f"spec-{i:03d}", **it})
-    return bank, u
+def part_spec_bank(n, key_idx, chunk=20):
+    batches = [(i, min(chunk, n - i)) for i in range(0, n, chunk)]
+
+    def one(args):
+        i, k = args
+        try:
+            txt, u, _ = call([{"role": "user", "content": SPEC_PROMPT.format(n=k)}],
+                             12000, key_idx + i, temperature=0.8)
+            arr = extract_json(txt)
+            if isinstance(arr, dict):
+                arr = arr.get("items") or arr.get("questions") or []
+            print(f"spec batch {i // chunk + 1}/{len(batches)}: {len(arr or [])} items", flush=True)
+            return arr or [], u
+        except Exception as e:  # noqa: BLE001
+            print(f"spec batch #{i // chunk} failed:", str(e)[:100], flush=True)
+            return [], {}
+
+    merged, seen = [], set()
+    for arr, _ in pmap(one, batches):
+        for it in arr:
+            if not isinstance(it, dict) or not all(k in it for k in ("spec", "signature", "tests")):
+                continue
+            sig = str(it["signature"]).strip()
+            if not re.search(r"function\s+\w+\s*\(", sig) or sig in seen:
+                continue
+            seen.add(sig)
+            merged.append(it)
+    bank = [{"id": f"spec-{i:03d}", **it} for i, it in enumerate(merged)]
+    return bank, {}
 
 
 def part_code_impl(bank, key_idx, limit=None):

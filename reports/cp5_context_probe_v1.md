@@ -80,5 +80,5 @@ USE_HUB_KERNELS=NO python -u context_probe.py --lengths 32768,65536,98304 \
 1. ~~查清 173 KB/token 来源~~ → **已完成**：KV 就是 40.0 KB/token；多出来的是"全位置算 logits"的一次性缓冲（64K 单次申请 18.5 GiB），分块 prefill 可消。
 2. ~~8GB 硬限帧实测~~ → **已完成**：fp16 KV 下 8K 通过（7.31 G）、16K/32K OOM；32K 要进 8GB 需 KV int8 + 权重再压同时上（未实施）。
 3. ~~补测 120K 召回率~~ → **已完成**：121,029 tokens，召回 3/3，92 s，峰值 15.74 G。
-4. 训练侧长度：token 长度分布（1999 条）≤3072 占 76.2%、≤4096 占 84.1%、≤5120 占 96.9%、≤8192 占 100%。原训练脚本 8192/5120 均 OOM；新增 `logits_to_keep` 尾部裁剪 + `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` 后，**4096 冒烟 30 步通过（0 NaN，842.9 tok/s，峰值 21.69 G）**，8192 仍在反向 OOM。4096 全量 1 epoch（1681 条，211 步）已启动，作为基线恢复训练。
+4. 训练侧长度：token 长度分布（1999 条）≤3072 占 76.2%、≤4096 占 84.1%、≤5120 占 96.9%、≤8192 占 100%。原训练脚本 8192/5120 均 OOM；新增 `logits_to_keep` 尾部裁剪 + `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` 后，**4096 冒烟 30 步通过（0 NaN，842.9 tok/s，峰值 21.69 G）**，8192 仍在反向 OOM。**4096 全量 1 epoch 已完成：1681 条、210 步、2,812,783 tokens、3340.8 s、841.9 tok/s、峰值 22.01 G、0 NaN，adapter 已保存 `out_full4096/epoch1`**。多模态训练链路已实测 1 步：单张渲染帧样本 loss=1.8427、grad_norm=5.4664、0 NaN、峰值 10.98 G。
 5. 若 CP1 选 A 路线：实现 KV int8 + 3-bit 权重，重跑本脚本 8GB 限帧 16K/32K + 召回。

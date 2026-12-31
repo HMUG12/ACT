@@ -105,7 +105,7 @@ def build_examples(processor, data_path, max_len, max_samples, image_root=None):
 def collate(batch, pad_id):
     mx = max(len(x["ids"]) for x in batch)
     ids, labels, attn = [], [], []
-    mm_types = [], [], []
+    mm_types = []
     has_mm = any(x["extras"] for x in batch)
     for x in batch:
         a, b = x["ids"], x["labels"]
