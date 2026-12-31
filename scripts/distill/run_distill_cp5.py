@@ -200,7 +200,9 @@ def row(task_class, subtask, messages, verify, usage, multimodal=False):
             "task_class": task_class, "subtask": subtask, "messages": messages,
             "verify": verify, "multimodal": multimodal,
             "meta": {"model": MODEL, "family": "deepseek", "channel": "kourichat-relay",
-                     "usage": {"p": usage.get("prompt_tokens", 0), "c": usage.get("completion_tokens", 0)}}}
+                     "usage": {"p": usage.get("prompt_tokens", 0),
+                               "c": usage.get("completion_tokens", 0),
+                               **({"cost": usage["cost"]} if usage.get("cost") is not None else {})}}}
 
 
 # --------------------------------------------------------------------------- #
@@ -293,7 +295,7 @@ def gate_agreement(pred, truth):
 
 
 def part_self_eval(n, key_idx):
-    rows = load_bulk(ok=True)
+    rows = load_bulk(ok=True) + load_bulk(ok=False)
     random.shuffle(rows)
 
     def one(args):
@@ -321,41 +323,63 @@ def part_self_eval(n, key_idx):
 
 
 def part_fix(n, key_idx):
-    """失败样本 → 自评批评 → 修复 → 4 Gate 重验。"""
+    """失败样本 → 自评批评 → 修复 → 4 Gate 重验（API 并发，Playwright 主线程串行）。"""
     seeds = load_bulk(ok=False)
     random.shuffle(seeds)
-    out, tried = [], 0
-    for rec in seeds:
-        if len(out) >= n:
-            break
-        tried += 1
+    seeds = seeds[: min(len(seeds), max(n, 1) * 2)]
+
+    def prep(args):
+        i, rec = args
         code = rec["messages"][1]["content"]
         subtask = rec["subtask"]
         uprompt = rec["messages"][0]["content"]
         try:
             obs = json.dumps(rec.get("verify") or {}, ensure_ascii=False)[:600]
-            txt, _, _ = call([{"role": "user", "content": T.b_self_eval(code, prompt=uprompt, observations=obs)}], 900, key_idx)
+            txt, _, _ = call([{"role": "user", "content": T.b_self_eval(code, prompt=uprompt, observations=obs)}],
+                             900, key_idx + i)
             se = extract_json(txt) or {}
             tf = se.get("top_fix")
             if isinstance(tf, dict):
                 tf_txt = f"最该改：{tf.get('where', '')}（{tf.get('why', '')}）"
             else:
                 tf_txt = f"最该改：{json.dumps(tf, ensure_ascii=False) if tf else '（自评未给出）'}"
-            critique = (f"验证器结论：{obs}。自评：{se.get('critique', '')} {tf_txt}")
-            # WebUI 产物动辄 15K 字符（≈5K token），4000 会截断 → code_complete 直接判死
-            fixed, u, _ = call([{"role": "user", "content": T.c_fix(code, critique)}], 8000, key_idx)
+            critique = f"验证器结论：{obs}。自评：{se.get('critique', '')} {tf_txt}"
+            return {"rec": rec, "code": code, "subtask": subtask, "critique": critique}
+        except Exception as e:  # noqa: BLE001
+            print(f"fix prep skip #{i}:", str(e)[:100], flush=True)
+            return None
+
+    def gen(args):
+        i, c = args
+        try:
+            prompt = T.c_fix(c["code"], c["critique"])
+            fixed, u, _ = call([{"role": "user", "content": prompt}], 8000, key_idx + i + 1)
             new_code = extract_code(fixed)
-            v = verify_fixed(new_code, subtask, raw_output=fixed)
+            return {**c, "prompt": prompt, "new_code": new_code, "raw": fixed, "u": u}
+        except Exception as e:  # noqa: BLE001
+            print(f"fix gen skip #{i}:", str(e)[:100], flush=True)
+            return None
+
+    prepped = [x for x in pmap(prep, list(enumerate(seeds))) if x]
+    print(f"fix prep done: {len(prepped)}/{len(seeds)}", flush=True)
+    generated = [x for x in pmap(gen, list(enumerate(prepped))) if x]
+    print(f"fix gen done: {len(generated)}/{len(prepped)}", flush=True)
+    out = []
+    for i, c in enumerate(generated):
+        if len(out) >= n:
+            break
+        try:
+            v = verify_fixed(c["new_code"], c["subtask"], raw_output=c["raw"])
             if v["ok"]:
                 out.append(row("C", "C_fix",
-                               [{"role": "user", "content": T.c_fix(code, critique)},
-                                {"role": "assistant", "content": new_code}], v, u))
-                print(f"  fix OK {subtask} (+{len(out)})", flush=True)
+                               [{"role": "user", "content": c["prompt"]},
+                                {"role": "assistant", "content": c["new_code"]}], v, c["u"]))
+                print(f"  fix OK {c['subtask']} (+{len(out)})", flush=True)
             else:
-                print(f"  fix still bad {subtask} {v['status']} {v['failed_gates']} {v['aux_failed']}", flush=True)
+                print(f"  fix still bad {c['subtask']} {v['status']} {v['failed_gates']} {v['aux_failed']}", flush=True)
         except Exception as e:  # noqa: BLE001
-            print("fix skip:", str(e)[:100], flush=True)
-    print(f"fix: {len(out)}/{tried} passed re-verify", flush=True)
+            print("fix verify skip:", str(e)[:100], flush=True)
+    print(f"fix: {len(out)}/{len(generated)} passed re-verify", flush=True)
     return out
 
 
