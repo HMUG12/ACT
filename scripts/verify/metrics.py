@@ -200,10 +200,10 @@ def check_render_success(
             blank_details.append(st)
             if st["nonwhite_ratio"] < min_ratio:
                 blank_indices.append(i)
-        # 末帧允许空白（淡出/末态为空是合法设计，2026-12-31 口径修正）；
-        # 其余任何一帧空白直接判失败（原先只要有一帧空白即 fail，过严）。
+        # 多帧产物允许末帧空白（淡出/末态为空是合法设计）；单帧空白页必须失败。
         last_idx = len(frame_paths) - 1
-        hard_blank = [i for i in blank_indices if i != last_idx]
+        allow_last_blank = len(frame_paths) > 1
+        hard_blank = [i for i in blank_indices if not (allow_last_blank and i == last_idx)]
         for i in hard_blank:
             st = blank_details[i]
             reasons.append(
@@ -579,6 +579,41 @@ _CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 _FENCE_RE = re.compile(r"```")
 
 
+def _html_fragment_balanced(text: str) -> bool:
+    """HTML 片段标签是否闭合；用于堵住“外层包壳把截断片段补完整”的绕过。"""
+    from html.parser import HTMLParser
+
+    void = {"area", "base", "br", "col", "embed", "hr", "img", "input",
+            "link", "meta", "param", "source", "track", "wbr"}
+
+    class P(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.stack = []
+            self.bad = False
+
+        def handle_starttag(self, tag, attrs):
+            if tag not in void:
+                self.stack.append(tag)
+
+        def handle_startendtag(self, tag, attrs):
+            return
+
+        def handle_endtag(self, tag):
+            if not self.stack or self.stack[-1] != tag:
+                self.bad = True
+            else:
+                self.stack.pop()
+
+    p = P()
+    try:
+        p.feed(text)
+        p.close()
+    except Exception:
+        return False
+    return not p.bad and not p.stack
+
+
 def check_code_complete(
     source: str,
     raw_output: Optional[str] = None,
@@ -592,16 +627,17 @@ def check_code_complete(
 
     判定（任一命中即 fail）：
       1. 围栏不闭合：``raw_output`` 里 ``` 出现奇数次；
-      2. 收尾标签缺失：SVG 不以 ``</svg>`` 结尾 / HTML 不以 ``</html>`` 结尾
-         （先 strip 尾随空白；允许尾随 0~2 个右花括号/分号这种 JS 残渣之外的内容一律不算）；
+      2. 收尾/结构缺失：SVG 不以 ``</svg>`` 结尾；HTML 原文若含 ``<html>`` 必须以
+         ``</html>`` 结尾，若为片段则标签必须闭合（不能被外层包装器补完整）；
       3. 代码前有中文段落：模型先聊天再给代码（``raw_output`` 第一个围栏前有 CJK）。
-    ``raw_output`` 为空时只做第 2 项（对已经抽出的代码文件也能跑）。
+    ``raw_output`` 为空时只检查已经抽出的 source。
     """
     src = (source or "").strip()
     raw = (raw_output or "").strip()
     reasons: List[str] = []
     info: Dict[str, Any] = {"kind": kind}
 
+    raw_code = ""
     if raw:
         n_fence = len(_FENCE_RE.findall(raw))
         info["fence_count"] = n_fence
@@ -611,18 +647,34 @@ def check_code_complete(
             head = raw.split("```", 1)[0]
             if _CJK_RE.search(head):
                 reasons.append("代码块前有中文说明段落（要求只输出代码块）")
+            raw_code = raw.split("```")[1].strip()
+            first_line, sep, rest = raw_code.partition("\n")
+            if sep and first_line.strip().lower() in ("svg", "html", "xml"):
+                raw_code = rest.strip()
+        else:
+            raw_code = raw
     if len(src) < 40:
         reasons.append(f"代码过短（{len(src)} 字符），疑似被截断")
 
     low = src.lower()
+    raw_low = raw_code.lower()
     if kind == "svg":
         if not low.rstrip().endswith("</svg>"):
             reasons.append("SVG 未以 </svg> 结尾（疑似截断）")
+        if raw_code and not raw_low.rstrip().endswith("</svg>"):
+            reasons.append("SVG 原始输出未以 </svg> 结尾（疑似截断）")
     else:
         has_close = low.rstrip().endswith("</html>")
-        # 允许模型只给片段后被外层包壳：此时由 raw_output 的围栏闭合项兜底
         info["ends_with_html_close"] = has_close
-        if raw and not has_close:
+        check_text = raw_code or src
+        check_low = check_text.lower()
+        if "<html" in check_low:
+            if not check_low.rstrip().endswith("</html>"):
+                reasons.append("HTML 原始输出未以 </html> 结尾（疑似截断）")
+        elif raw_code:
+            if not _html_fragment_balanced(check_text):
+                reasons.append("HTML 原始片段标签未闭合（疑似截断）")
+        elif not has_close:
             reasons.append("HTML 未以 </html> 结尾（疑似截断）")
 
     passed = not reasons

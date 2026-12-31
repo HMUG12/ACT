@@ -1,0 +1,7 @@
+[1] FAIL A_svg_illustration   status=fail gates=['layout_violation'] aux=['code_complete'] code_len=2781
+[2] FAIL A_svg_illustration   status=fail gates=['layout_violation'] aux=['code_complete'] code_len=2959
+[3] FAIL A_svg_animation      status=fail gates=['render_success'] aux=['code_complete'] code_len=845
+[4] FAIL A_svg_animation      status=fail gates=['layout_violation'] aux=['code_complete'] code_len=3516
+[5] FAIL A_webui_page         status=fail gates=['layout_violation'] aux=['code_complete'] code_len=4001
+[6] FAIL A_webui_page         status=fail gates=['layout_violation'] aux=['code_complete'] code_len=4369
+TOTAL 0/6 usable | adapter=none

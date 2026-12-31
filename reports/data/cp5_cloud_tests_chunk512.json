@@ -1,0 +1,40 @@
+{
+  "model": "/root/rivermind-data/poc/glm-4.6v-flash",
+  "gpu_total_gb": 23.52,
+  "chunk": 512,
+  "runs": [
+    {
+      "label": "8GB_cap_16K_fp16kv_chunk512",
+      "target_tokens": 16384,
+      "cap_gb": 8.0,
+      "input_tokens": 16436,
+      "ok": false,
+      "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 128.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 15.22 GiB is free. Including non-PyTorch memory, this process has 8.29 GiB memory in use. 8.00 GiB allowed; Of the alloca"
+    },
+    {
+      "label": "8GB_cap_32K_fp16kv_chunk512",
+      "target_tokens": 32768,
+      "cap_gb": 8.0,
+      "input_tokens": 32859,
+      "ok": false,
+      "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 120.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 15.21 GiB is free. Including non-PyTorch memory, this process has 8.30 GiB memory in use. 8.00 GiB allowed; Of the alloca"
+    },
+    {
+      "label": "8GB_cap_8K_fp16kv_chunk512",
+      "target_tokens": 8192,
+      "cap_gb": 8.0,
+      "input_tokens": 8219,
+      "ok": true,
+      "seconds": 3.3,
+      "peak_vram_gb": 7.31,
+      "gen_tokens": 40,
+      "answer": "<|begin_of_box|>青鸟-7391、赤狐-2085、白鲸-5561<|end_of_box|>用户现在需要找出文中出现的所有“秘密代号”，然后按出现顺序列出。首先",
+      "recall": "3/3",
+      "hits": [
+        "青鸟-7391",
+        "赤狐-2085",
+        "白鲸-5561"
+      ]
+    }
+  ]
+}

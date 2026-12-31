@@ -1,0 +1,7 @@
+[1] FAIL A_svg_illustration   status=pass_with_aux_warning gates=[] aux=['code_complete'] code_len=1950
+[2] FAIL A_svg_illustration   status=pass_with_aux_warning gates=[] aux=['code_complete'] code_len=2670
+[3] PASS A_svg_animation      status=pass gates=[] aux=[] code_len=2912
+[4] FAIL A_svg_animation      status=pass_with_aux_warning gates=[] aux=['code_complete'] code_len=3750
+[5] PASS A_webui_page         status=pass gates=[] aux=[] code_len=3794
+[6] FAIL A_webui_page         status=pass_with_aux_warning gates=[] aux=['code_complete'] code_len=4330
+TOTAL 2/6 usable | adapter=/root/rivermind-data/poc/train/out/epoch2

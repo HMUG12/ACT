@@ -92,11 +92,12 @@ window.renderAt(0);
 
 | 判定 | 口径 | 判据 | 阈值 |
 | ---- | ---- | ---- | ---- |
-| `render_success` | §2.1 Gate | 无 pageerror / console.error / requestfailed / 超时，且逐帧非白像素占比 ≥0.5% | 零容忍 |
+| `render_success` | §2.1 Gate | 无 pageerror / console.error / requestfailed / 超时，且采样帧非白像素占比 ≥0.5%；多帧仅允许末帧空白，单帧空白判失败 | 零容忍 |
 | `frame_determinism` | §2.2 Gate | 两次**独立 BrowserContext** 渲染同一 t，逐像素严格相等 | `diff == 0`，无容差 |
 | `seek_consistency` | §2.3 Gate | 直达到 b vs 先 a 再 seek 到 b，diff 比例 | ≤0.1%，通过率 ≥95% |
-| `layout_violation` | §2.7 Gate | DOM 通道：bbox 越界（>1px）+ 文本块两两交叠（>较小方面积 10%） | 违例数 = 0 |
-| `animation_activity` | **非口径**（见 §5） | 源码声明了动画 → 相邻采样帧至少 1 对像素不同 | 见 §5 |
+| `layout_violation` | §2.7 Gate | DOM 通道：bbox 越界（>1px）+ 文本块两两交叠（>较小方面积 10%）；另查隐藏横向溢出与页面级 overflow | 违例数 = 0 |
+| `code_complete` | **辅助检查** | 原始输出围栏闭合、SVG/HTML 收尾完整、代码前无中文解说；失败会使 `usable_for_training=False` | 见 `metrics.check_code_complete` |
+| `animation_activity` | **非口径**（见 §5） | 源码声明了动画 → 相邻采样帧至少 `ceil(0.8×(n−1))` 对像素不同 | 见 §5 |
 
 阈值全部集中在 `metrics.DEFAULT_THRESHOLDS`，与口径建议值 1:1 映射，终裁后只改这一处。
 
@@ -156,7 +157,7 @@ scripts/verify/
   verify_render.py   兼容入口（口径 §2.1 引用的路径名）
   requirements.txt   playwright / pillow / numpy
   tests/
-    test_metrics.py  24 个纯函数单测（离线可跑，不需要浏览器）
+    test_metrics.py  29 个纯函数单测（离线可跑，不需要浏览器）
     samples/         5 个样例：正例 2、动画死掉 2、越界 1
 ```
 
@@ -174,7 +175,7 @@ scripts/verify/
 | `good_smil_cx.svg` | pass | **pass** | 时间轴 `smil`（animations=0，smil=1，将 dur 3s）；5 对全部有变化 |
 | `bad_invalid_keyframe.svg` | fail_aux | **pass_with_aux_warning** | `animation_activity` 失败：CSSAnimation 对象存在但无有效关键帧，max diff=0px |
 
-`python -m unittest discover -s scripts/verify/tests -p "test_*.py"` → 24 tests OK。
+`python -m unittest discover -s scripts/verify/tests -p "test_*.py"` → 29 tests OK。
 
 ---
 

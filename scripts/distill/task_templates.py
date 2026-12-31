@@ -89,6 +89,7 @@ def b_spatial(frames_desc: str, question: str = "") -> str:
     return f"""{SYSTEM_RULES}
 
 你正在看一组渲染截图（共 {frames_desc} 张）。
+证据边界：只描述截图中实际可见的内容；不确定就写“无法从截帧确认”。禁止编造隐藏参数、精确角度/坐标/速度读数或图外文字；需要推断时明确写“推测”，不要把推测当观测。
 任务：{q}
 
 输出 JSON（严格遵守键名）：
@@ -101,6 +102,7 @@ def b_dynamics(n_frames: int) -> str:
     return f"""{SYSTEM_RULES}
 
 你正在看一段动画的 {n_frames} 张连续截帧。
+证据边界：只依据可见画面判断；截帧间隔和隐藏代码不可见时，不得声称看到精确角度、速度、缓动函数或参数。禁止编造读数；无法确认的写“无法从截帧确认”。不要把视觉上“变化平顺”直接等同于“匀速”。
 任务：判断动作是否连贯、节奏是否合理、有无跳变或突兀。
 输出 JSON：
 {{"motion": "...", "rhythm": "...", "issues": ["..."], "score": 1-5, "pass": true/false}}
@@ -112,6 +114,7 @@ def b_aesthetic() -> str:
     return f"""{SYSTEM_RULES}
 
 你正在看一张渲染图。
+证据边界：只评价截图中实际可见的内容，理由和 evidence 必须能指向画面；禁止编造图外文字、交互状态或隐藏参数，不确定就明确说不确定。
 任务：按四个维度打分（1-5 分，1 最差 5 最好），并给一句理由：
 - 构图（COMP）：布局是否平衡、层次是否清晰
 - 色彩（COLR）：配色是否协调、对比是否合理
@@ -193,12 +196,16 @@ def b_self_eval(code: str, prompt: str = "", observations: str = "") -> str:
     2026-12-31 修正：原签名 ``b_self_eval()`` 没有任何入参，纯文本调用时模型
     根本看不到要评的东西（实测：回复「未包含任何可渲染的代码，无从验证」，
     输出不可用）。现要求把产物代码（以及可选的原始需求/渲染观测）拼进 prompt，
-    保证纯文本老师（如 DeepSeek）也能产出可对齐的 JSON 自评。
+    保证纯文本老师（如 DeepSeek）也能产出可对齐的 JSON 自评。代码展示上限 60000 字符，
+    超出时明确标注“展示截断”，避免把节选误判成原产物截断。
     """
     parts = [SYSTEM_RULES, "", "下面是你自己生成的产物，请对照验收标准做自评。"]
     if prompt:
         parts.append(f"\n【原始需求】\n{prompt.strip()[:600]}")
-    parts.append(f"\n【产物代码】\n```\n{code.strip()[:4000]}\n```")
+    code_shown = code.strip()[:60000]
+    trunc_note = ("\n注意：下方代码仅为前 60000 字符的节选，末尾截断是展示截断，不代表原产物不完整；"
+                  "请把因节选而无法确认的项填 null，不要据此判原产物失败。") if len(code.strip()) > 60000 else ""
+    parts.append(f"\n【产物代码】\n```\n{code_shown}\n```{trunc_note}")
     if observations:
         parts.append(f"\n【渲染观测（验证器只给现象、不给结论）】\n{observations.strip()[:800]}")
     parts.append("""
@@ -259,7 +266,8 @@ def f_code_explain(code: str, question: str = "这段代码做了什么？") -> 
 {code}
 
 问题：{question}
-请输出 JSON：{{"purpose": "一句话概括", "steps": ["执行步骤，逐步"], "outputs": "输入 X 时输出 Y（示例）", "gotchas": ["容易出错的点"]}}
+请输出 JSON，键名固定为 purpose / steps / outputs / gotchas，值必须是根据上面代码写出的**真实内容**（禁止照抄格式说明文字）：
+{{"purpose": "<用一句话真实概括这段代码的作用>", "steps": ["<步骤1>", "<步骤2>"], "outputs": "<根据代码逻辑推出一个真实输入及对应输出>", "gotchas": ["<这段代码里真实存在的易错点>"]}}
 只输出 JSON。"""
 
 

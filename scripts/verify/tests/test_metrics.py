@@ -107,6 +107,20 @@ class TestGateMetrics(unittest.TestCase):
         self.assertFalse(r["passed"])
         self.assertTrue(any("blank_frame" in x for x in r["detail"]["reasons"]))
 
+    def test_render_success_allows_blank_last_frame_only_when_multiple_frames(self) -> None:
+        content = _write_png(self.p("content.png"), box=(0, 0, 30, 30))
+        blank = _write_png(self.p("blank.png"))
+        r = M.check_render_success({}, [content, blank])
+        self.assertTrue(r["passed"], r["detail"])
+        self.assertTrue(r["detail"]["last_frame_blank_info"])
+
+    def test_render_success_fails_on_blank_first_frame(self) -> None:
+        content = _write_png(self.p("content.png"), box=(0, 0, 30, 30))
+        blank = _write_png(self.p("blank.png"))
+        r = M.check_render_success({}, [blank, content])
+        self.assertFalse(r["passed"])
+        self.assertTrue(any("blank_frame" in x for x in r["detail"]["reasons"]))
+
     def test_render_success_fails_without_frames(self) -> None:
         r = M.check_render_success({}, [])
         self.assertFalse(r["passed"])
@@ -221,6 +235,25 @@ class TestGateMetrics(unittest.TestCase):
     def test_animation_activity_fails_when_never_materialized(self) -> None:
         r = M.check_animation_activity([self.frame], claims_animation=True)
         self.assertFalse(r["passed"], "声明了动画却只有一个可渲染帧 = 动画没跑起来")
+
+    def test_code_complete_rejects_truncated_html_fragment_even_when_wrapped(self) -> None:
+        raw = '<div class="card"><h1>Title</h1><p>truncated'
+        wrapped = '<!doctype html><html><body>' + raw + '</body></html>'
+        r = M.check_code_complete(wrapped, raw_output=raw, kind="html")
+        self.assertFalse(r["passed"])
+        self.assertTrue(any("片段标签未闭合" in x for x in r["detail"]["reasons"]))
+
+    def test_code_complete_accepts_balanced_html_fragment(self) -> None:
+        raw = '<div class="card"><h1>Title</h1><p>complete</p></div>'
+        wrapped = '<!doctype html><html><body>' + raw + '</body></html>'
+        r = M.check_code_complete(wrapped, raw_output=raw, kind="html")
+        self.assertTrue(r["passed"], r["detail"])
+
+    def test_code_complete_rejects_truncated_fenced_html(self) -> None:
+        raw = '```html\n<div><h1>Title</h1><p>truncated'
+        wrapped = '<!doctype html><html><body><div><h1>Title</h1><p>truncated</body></html>'
+        r = M.check_code_complete(wrapped, raw_output=raw, kind="html")
+        self.assertFalse(r["passed"])
 
     def test_value_to_score(self) -> None:
         self.assertEqual(M.value_to_score(0.5, 0.0, 1.0), 50.0)
