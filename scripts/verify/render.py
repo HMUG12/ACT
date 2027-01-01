@@ -359,9 +359,15 @@ _JS_COLLECT_DOM = r"""
     // 2026-12-31 修正：只认「最近的裁剪祖先」的实际裁剪盒，且 html/body 不计入。
     // 旧实现向上找「任一」祖先带 overflow:hidden 就返回 true —— 防溢出配方里
     // 一句 overflow:hidden 就能把 214px 的横向溢出洗成 informational（rootcause 第 4 条）。
+    // 2027-01-01 修正：根 <svg>（el.ownerSVGElement）自身视口不得当作「可安全裁剪」的祖先——
+    // 浏览器对根 svg 默认 overflow:hidden，越出 viewBox 的元素会被裁掉，但那正是「越出画布」，
+    // 必须走 off_canvas 硬通道（实测 rect y=880 / viewBox 高 300 曾被洗成 clipped 放行）。
+    // 嵌套的内层 <svg> 仍保留为合法裁剪祖先。
+    const rootSvg = el.ownerSVGElement || null;
     const html = document.documentElement, body = document.body;
     let p = el.parentElement;
     while (p && p !== html && p !== body) {
+      if (p === rootSvg) { p = p.parentElement; continue; }
       const cs = getComputedStyle(p);
       const clx = /hidden|clip|scroll|auto/.test(cs.overflowX);
       const cly = /hidden|clip|scroll|auto/.test(cs.overflowY);
@@ -371,15 +377,6 @@ _JS_COLLECT_DOM = r"""
         return [pr.left, pr.top, pr.right, pr.bottom];
       }
       p = p.parentElement;
-    }
-    // SVG 元素受最近 <svg> 自身视口/viewBox 裁剪（浏览器默认 overflow:hidden）
-    const svgRoot = el.ownerSVGElement;
-    if (svgRoot) {
-      const cs = getComputedStyle(svgRoot);
-      if (/hidden|clip/.test(cs.overflow)) {
-        const sr = svgRoot.getBoundingClientRect();
-        return [sr.left, sr.top, sr.right, sr.bottom];
-      }
     }
     return null;
   };

@@ -106,8 +106,10 @@ window.renderAt(0);
 
 额外细节：
 - 透明背景截图按**白底合成**后再比对（否则 `透明` 与 `白色` 会被误判成不同像素）。
-- 被 `overflow:hidden` / `clip-path` / SVG `viewBox` 裁剪的越界元素记 **informational**
+- 被内层 `overflow:hidden` / `clip-path` / 嵌套 `<svg>` 裁剪的越界元素记 **informational**
   （口径 §2.7「先求可视裁剪区再判越界」），不判违例；`include_clipped=True` 可提升为违例。
+  例外（2027-01-01）：根 `<svg>`（`el.ownerSVGElement`）自身视口**不算**裁剪祖先——越出根
+  viewBox/视口的 SVG 元素直接走 `off_canvas` 硬通道，避免 `clipped_off_canvas` 洗白放行。
 
 ---
 
@@ -158,6 +160,7 @@ scripts/verify/
   requirements.txt   playwright / pillow / numpy
   tests/
     test_metrics.py  29 个纯函数单测（离线可跑，不需要浏览器）
+  test_render_svg_scope.py  2 个 SVG 根视口越界回归（需要 playwright+chromium，缺失自动 skip）
     samples/         5 个样例：正例 2、动画死掉 2、越界 1
 ```
 
@@ -175,7 +178,7 @@ scripts/verify/
 | `good_smil_cx.svg` | pass | **pass** | 时间轴 `smil`（animations=0，smil=1，将 dur 3s）；5 对全部有变化 |
 | `bad_invalid_keyframe.svg` | fail_aux | **pass_with_aux_warning** | `animation_activity` 失败：CSSAnimation 对象存在但无有效关键帧，max diff=0px |
 
-`python -m unittest discover -s scripts/verify/tests -p "test_*.py"` → 29 tests OK。
+`python -m unittest discover -s scripts/verify/tests -p "test_*.py"` → 31 tests OK（29 纯函数 + 2 浏览器回归；无 playwright 时后者 skip）。
 
 ---
 

@@ -1,0 +1,197 @@
+"""把 eval_bank.py 的原始生成结果按题库断言 + 验证器评成逐题标注（usable）。
+
+输入：
+  --eval  云端 eval_bank.py 产出的 JSON（含 results: [{id, subtask, prompt, output, truncated?}]）
+  --bank  scripts/train_d1/question_bank_v1.jsonl（48 题，含 assertions）
+输出：
+  --out   逐题标注 JSON，可直接喂给 eval_stats.py（含 id/subtask/usable 字段）
+
+判定口径：
+  A_svg_illustration / A_svg_animation / A_webui_page：
+      usable = 未截断 ∧ 静态断言全过 ∧ verify_artifact().verdict.usable_for_training
+  D_plan / E_spec：
+      usable = 未截断 ∧ 静态断言全过（无渲染 Gate，仅静态 JSON/键名校验）
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import tempfile
+from pathlib import Path
+
+_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(_ROOT / "scripts" / "verify"))
+sys.path.insert(0, str(_ROOT / "scripts"))
+
+RENDER_SUBTASKS = {"A_svg_illustration", "A_svg_animation", "A_webui_page"}
+
+
+def load_bank(path):
+    bank = {}
+    for line in open(path, encoding="utf-8"):
+        line = line.strip()
+        if not line:
+            continue
+        r = json.loads(line)
+        bank[r["id"]] = r
+    return bank
+
+
+def extract_code(text):
+    text = (text or "").strip()
+    m = re.search(r"```(?:\w+)?\s*\n(.*?)```", text, re.S)
+    if m:
+        return m.group(1).strip()
+    if text.startswith("```"):
+        return "\n".join(text.split("\n")[1:]).strip()
+    return text
+
+
+def is_truncated(text, flag):
+    if flag is not None:
+        return bool(flag)
+    s = (text or "").strip()
+    if not s:
+        return True
+    if s.endswith("</svg>") or s.endswith("</html>"):
+        return False
+    if s.endswith("```"):
+        return s.count("```") < 2
+    return True
+
+
+def check_assertions(text, assertions):
+    """返回 (ok, failed_labels)。assertions 来自题库：must_contain / must_match / must_not_contain。"""
+    failed = []
+    for a in assertions or []:
+        t = a.get("type")
+        if t == "must_contain":
+            v = a.get("value", "")
+            if v and v not in text:
+                failed.append(f"must_contain:{v}")
+        elif t == "must_not_contain":
+            v = a.get("value", "")
+            if v and v in text:
+                failed.append(f"must_not_contain:{v}")
+        elif t == "must_match":
+            rx = a.get("regex", "")
+            try:
+                if not re.search(rx, text, re.S | re.M):
+                    failed.append(f"must_match:{rx}")
+            except re.error:
+                failed.append(f"bad_regex:{rx}")
+    return (not failed), failed
+
+
+def verify_render(subtask, code, raw_output, frames=6):
+    import run_verify as rv
+
+    ext = ".html" if subtask in ("A_svg_animation", "A_webui_page") else ".svg"
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        src = (td / ("a" + ext)).resolve()
+        if ext == ".html":
+            low = code.lower()
+            src.write_text(
+                code if ("<html" in low or "<!doctype" in low)
+                else "<!doctype html><html><body>" + code + "</body></html>",
+                encoding="utf-8",
+            )
+        else:
+            src.write_text(code, encoding="utf-8")
+        rep = rv.verify_artifact(
+            str(src),
+            str((td / "v").resolve()),
+            frames=frames,
+            write_report=False,
+            layout_horizontal_only=(subtask == "A_webui_page"),
+            raw_output=raw_output,
+        )
+    v = rep.get("verdict") or {}
+    return {
+        "usable": bool(v.get("usable_for_training")),
+        "status": v.get("status"),
+        "failed_gates": v.get("failed_gates") or [],
+        "aux_failed": v.get("aux_failed") or [],
+        "error_type": rep.get("error_type"),
+    }
+
+
+def score_one(row, spec, frames=6):
+    text = row.get("output") or ""
+    code = extract_code(text)
+    trunc = is_truncated(text, row.get("truncated"))
+    a_ok, a_failed = check_assertions(text, spec.get("assertions"))
+    sub = row.get("subtask")
+    out = {
+        "id": row["id"],
+        "subtask": sub,
+        "truncated": trunc,
+        "assertions_ok": a_ok,
+        "assertions_failed": a_failed,
+        "char_len": len(text),
+    }
+    if sub in RENDER_SUBTASKS:
+        vr = verify_render(sub, code, text, frames=frames)
+        out.update(
+            verify_usable=vr["usable"],
+            verify_status=vr["status"],
+            failed_gates=vr["failed_gates"],
+            aux_failed=vr["aux_failed"],
+            verify_error=vr["error_type"],
+        )
+        out["usable"] = bool((not trunc) and a_ok and vr["usable"])
+    else:
+        out["verify_usable"] = None
+        out["usable"] = bool((not trunc) and a_ok)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description="按题库断言+验证器评逐题 usable")
+    ap.add_argument("--eval", dest="eval_path", required=True)
+    ap.add_argument("--bank", default=str(_ROOT / "scripts" / "train_d1" / "question_bank_v1.jsonl"))
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--frames", type=int, default=6)
+    a = ap.parse_args()
+
+    bank = load_bank(a.bank)
+    data = json.loads(Path(a.eval_path).read_text(encoding="utf-8"))
+    rows = data.get("results") if isinstance(data, dict) else data
+    rated = []
+    for i, row in enumerate(rows, 1):
+        qid = row.get("id")
+        if qid not in bank:
+            print(f"SKIP unknown id {qid}", flush=True)
+            continue
+        r = score_one({**row, "subtask": row.get("subtask") or bank[qid]["subtask"]},
+                      bank[qid], frames=a.frames)
+        rated.append(r)
+        print(
+            f"[{i}/{len(rows)}] {'PASS' if r['usable'] else 'FAIL'} {r['id']} {r['subtask']:20s} "
+            f"trunc={r['truncated']} assert_ok={r['assertions_ok']} "
+            f"verify={r.get('verify_usable')} gates={r.get('failed_gates')} aux={r.get('aux_failed')}",
+            flush=True,
+        )
+
+    n_ok = sum(r["usable"] for r in rated)
+    per = {}
+    for r in rated:
+        s = per.setdefault(r["subtask"], [0, 0])
+        s[0] += int(r["usable"])
+        s[1] += 1
+    payload = {
+        "source_eval": a.eval_path,
+        "n": len(rated),
+        "usable": n_ok,
+        "per_subtask": {k: {"usable": v[0], "n": v[1]} for k, v in sorted(per.items())},
+        "results": rated,
+    }
+    Path(a.out).write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"TOTAL {n_ok}/{len(rated)} usable -> {a.out}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

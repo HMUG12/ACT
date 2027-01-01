@@ -7,6 +7,7 @@
 | `scripts/train_d1/question_bank_v1.jsonl` | 48 题固定题库，含 subtask、prompt、topic_keywords、assertions |
 | `scripts/train_d1/eval_bank.py` | 云端 GPU 逐题生成，记录 `truncated` 与耗时 |
 | `scripts/train_d1/eval_stats.py` | 纯标准库：usable 率、Wilson 95%CI、配对精确 McNemar、按 subtask 分组 |
+| `scripts/train_d1/score_eval_bank.py` | 把 `eval_bank.py` 原始结果按题库断言 + 验证器评成逐题标注（usable），产出可直接喂 `eval_stats.py` 的 JSON |
 | `reports/cp5_eval_bank_v1.md` | 本报告 |
 
 本机无 GPU，本轮未执行任何模型加载或推理；只做了静态校验与离线自检。
@@ -107,7 +108,15 @@ python scripts/train_d1/eval_bank.py \
 1. 数组：`[{"id":"q01","subtask":"...","usable":true}, ...]`
 2. 云端/其他脚本结果：`{"results":[{"id":"q01","subtask":"...","verdict":{"usable_for_training":true}}, ...]}`
 
-A 类推荐沿用现有离线入口：从 `output` 提取代码（`verify_eval_outputs.py` 的 `extract_code`），按 subtask 选择 `.svg/.html`，调用 `verify_artifact(..., raw_output=output)`；WebUI 仅对 `A_webui_page` 开 `layout_horizontal_only=True`，以 `verdict["usable_for_training"]` 作为 `usable`。D/E 类目前没有渲染 Gate，只能用题库断言做静态 JSON 校验，并明确记录为“静态检查通过/失败”，不能当作渲染验收。
+已提供自动化入口 `scripts/train_d1/score_eval_bank.py`（2027-01-01 新增）：读 `eval_bank.py` 的 JSON + 题库，逐题做 ①截断判定 ②题库断言（must_contain / must_match / must_not_contain）③ A 类走 `verify_artifact(..., raw_output=output)`，WebUI 仅 `A_webui_page` 开 `layout_horizontal_only=True`，以 `verdict["usable_for_training"]` 为准；D/E 类无渲染 Gate，仅静态断言通过即记为 usable（报告中单独标注，不能当作渲染验收）。
+
+```bash
+# 云端生成后，在本地/云端评分（需 playwright）
+python scripts/train_d1/score_eval_bank.py --eval eval_bank_base.json --out annot_base.json
+python scripts/train_d1/score_eval_bank.py --eval eval_bank_epoch2.json --out annot_epoch2.json
+```
+
+本地已用 5 题合成样例做正例（5/5 usable，A 类 3 题真实过 4 Gate）与 4 题负例（全 FAIL：缺 title/截断/缺 JSON 键）验证；负例 `eval_stats.py` 能正确报 id 不一致。
 
 ```bash
 python scripts/train_d1/eval_stats.py --self-test
