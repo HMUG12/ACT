@@ -35,8 +35,11 @@ def gen(model, processor, prompt, max_new_tokens):
     """与 eval_mini_qlora.gen 相同的 greedy 生成，同时返回新生成 token 数。"""
     import torch
 
+    # GLM-4.6V-Flash 是 thinking 模型：不关 thinking 会把 token 预算耗在推理段、
+    # 导致代码写到一半被截断（旧 6 题 6/6 围栏未闭合的主因之一）。
     text = processor.apply_chat_template(
-        [{"role": "user", "content": prompt}], tokenize=False, add_generation_prompt=True)
+        [{"role": "user", "content": prompt}], tokenize=False,
+        add_generation_prompt=True, enable_thinking=False)
     inputs = processor(text=[text], return_tensors="pt").to(model.device)
     input_len = int(inputs["input_ids"].shape[1])
     with torch.inference_mode():
