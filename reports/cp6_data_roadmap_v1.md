@@ -120,3 +120,11 @@
 - [ ] 写 `scripts/distill/inject_defect.py`：对通过产物注入可控缺陷（删 `renderAt`/删闭合标签/越界元素），本地验证器确认失败并生成批评 → 供 C_fix 用
 - [ ] v1 的 `meta.model`/`meta.channel` 回填（来源可考，不造假）
 - [ ] `run_distill_cp6.py --preflight` 通过后再启批量
+
+---
+
+## 7. 决策记录（2027-01-01，用户拍板）
+
+- **选路线 C（先出结果）**：不再补数据；现有 v2（2,483 条）为冻结训练集，G2 如实记 **No-Go**。
+- **API 通道暂不补**：DashScope 欠费、kourichat 全 401，均不充值/不换 key。
+- 执行计划已写入 `reports/cp7_route_c_plan_v1.md`：云端一次性跑 48 题双模型评测（基座 vs `out_full4096/epoch1`，约 1.5h ≈ ¥2），上传包 `data/memore-d1/_upload/cp7_eval_bundle.tgz` 已备好，本地评分链已干跑验证。

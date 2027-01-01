@@ -37,9 +37,15 @@ def gen(model, processor, prompt, max_new_tokens):
 
     # GLM-4.6V-Flash 是 thinking 模型：不关 thinking 会把 token 预算耗在推理段、
     # 导致代码写到一半被截断（旧 6 题 6/6 围栏未闭合的主因之一）。
-    text = processor.apply_chat_template(
-        [{"role": "user", "content": prompt}], tokenize=False,
-        add_generation_prompt=True, enable_thinking=False)
+    # 模板不一定接受 enable_thinking 形参，照 context_probe.py 的已验证写法做 TypeError 回退。
+    try:
+        text = processor.apply_chat_template(
+            [{"role": "user", "content": prompt}], tokenize=False,
+            add_generation_prompt=True, enable_thinking=False)
+    except TypeError:
+        text = processor.apply_chat_template(
+            [{"role": "user", "content": prompt}], tokenize=False,
+            add_generation_prompt=True)
     inputs = processor(text=[text], return_tensors="pt").to(model.device)
     input_len = int(inputs["input_ids"].shape[1])
     with torch.inference_mode():
@@ -77,6 +83,7 @@ def main():
     ap.add_argument("--bank", default="scripts/train_d1/question_bank_v1.jsonl")
     ap.add_argument("--out", default="/root/rivermind-data/poc/train/eval_bank_v1.json")
     ap.add_argument("--max-new-tokens", type=int, default=3000)
+    ap.add_argument("--no-resume", action="store_true", help="忽略已有输出重新生成（默认断点续跑）")
     a = ap.parse_args()
 
     import torch
@@ -97,7 +104,22 @@ def main():
     model.eval()
 
     results = []
+    out_path = Path(a.out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    # 断点续跑：输出文件已存在且属于同一 adapter 时，跳过已完成的题（云机按小时计费，防止中断重来）
+    done = {}
+    if out_path.exists() and not a.no_resume:
+        try:
+            old = json.loads(out_path.read_text(encoding="utf-8"))
+            if old.get("adapter") == a.adapter:
+                done = {r["id"]: r for r in old.get("results", [])}
+                print(f"resume: {len(done)} 题已完成，跳过", flush=True)
+        except Exception:  # noqa: BLE001
+            done = {}
+    results.extend(done.values())
     for i, row in enumerate(rows, 1):
+        if row["id"] in done:
+            continue
         t0 = time.time()
         txt, n_new = gen(model, proc, row["prompt"], a.max_new_tokens)
         elapsed = time.time() - t0
@@ -111,6 +133,13 @@ def main():
             "truncated": bool(trunc),
             "elapsed_s": round(elapsed, 2),
         })
+        # 逐题落盘（题序与题库一致，便于中断后接着跑）
+        order = {r["id"]: k for k, r in enumerate(rows)}
+        results.sort(key=lambda r: order.get(r["id"], 9999))
+        payload = {"adapter": a.adapter, "max_new_tokens": a.max_new_tokens, "results": results}
+        tmp = out_path.with_suffix(out_path.suffix + ".tmp")
+        tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp.replace(out_path)
         print(
             f"[{i}/{len(rows)}] {row['id']} {row['subtask']} chars={len(txt)} "
             f"tokens={n_new} truncated={trunc} {elapsed:.1f}s",
@@ -122,11 +151,9 @@ def main():
         "max_new_tokens": a.max_new_tokens,
         "results": results,
     }
-    out_path = Path(a.out)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
-        f"SAVED {out_path} | truncated={sum(r['truncated'] for r in results)}/{len(results)}",
+        f"SAVED {out_path} | n={len(results)} truncated={sum(r['truncated'] for r in results)}/{len(results)}",
         flush=True,
     )
 
