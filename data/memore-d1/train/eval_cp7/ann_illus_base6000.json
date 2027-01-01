@@ -1,0 +1,251 @@
+{
+  "source_eval": "data/memore-d1/train/eval_cp7/eval_bank_illus_base6000.json",
+  "n": 12,
+  "usable": 0,
+  "per_subtask": {
+    "A_svg_illustration": {
+      "usable": 0,
+      "n": 12
+    }
+  },
+  "results": [
+    {
+      "id": "q01",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>"
+      ],
+      "char_len": 14110,
+      "verify_usable": false,
+      "verify_status": "pass_with_aux_warning",
+      "failed_gates": [],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q02",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>"
+      ],
+      "char_len": 11831,
+      "verify_usable": false,
+      "verify_status": "fail",
+      "failed_gates": [
+        "layout_violation"
+      ],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q03",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>"
+      ],
+      "char_len": 16306,
+      "verify_usable": false,
+      "verify_status": "pass_with_aux_warning",
+      "failed_gates": [],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q04",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>"
+      ],
+      "char_len": 7124,
+      "verify_usable": false,
+      "verify_status": "fail",
+      "failed_gates": [
+        "render_success"
+      ],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q05",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>"
+      ],
+      "char_len": 9066,
+      "verify_usable": false,
+      "verify_status": "pass_with_aux_warning",
+      "failed_gates": [],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q06",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>"
+      ],
+      "char_len": 9826,
+      "verify_usable": false,
+      "verify_status": "fail",
+      "failed_gates": [
+        "render_success"
+      ],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q07",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>"
+      ],
+      "char_len": 11840,
+      "verify_usable": false,
+      "verify_status": "fail",
+      "failed_gates": [
+        "layout_violation"
+      ],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q08",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>"
+      ],
+      "char_len": 8432,
+      "verify_usable": false,
+      "verify_status": "pass_with_aux_warning",
+      "failed_gates": [],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q09",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>"
+      ],
+      "char_len": 14114,
+      "verify_usable": false,
+      "verify_status": "pass_with_aux_warning",
+      "failed_gates": [],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q10",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>"
+      ],
+      "char_len": 11342,
+      "verify_usable": false,
+      "verify_status": "pass_with_aux_warning",
+      "failed_gates": [],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q11",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>"
+      ],
+      "char_len": 18347,
+      "verify_usable": false,
+      "verify_status": "pass_with_aux_warning",
+      "failed_gates": [],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q12",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>"
+      ],
+      "char_len": 12056,
+      "verify_usable": false,
+      "verify_status": "fail",
+      "failed_gates": [
+        "layout_violation"
+      ],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    }
+  ]
+}

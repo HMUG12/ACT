@@ -1,0 +1,17 @@
+loading base... bank=12 adapter=/root/rivermind-data/poc/train/out_full4096/epoch1
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/704 [00:00<?, ?it/s]Loading weights:   0%|          | 1/704 [00:00<04:30,  2.60it/s]Loading weights:   3%|▎         | 18/704 [00:00<00:15, 43.70it/s]Loading weights:   6%|▌         | 43/704 [00:00<00:06, 95.47it/s]Loading weights:   8%|▊         | 58/704 [00:00<00:06, 105.68it/s]Loading weights:  12%|█▏        | 82/704 [00:00<00:04, 125.49it/s]Loading weights:  15%|█▌        | 108/704 [00:00<00:03, 156.64it/s]Loading weights:  18%|█▊        | 126/704 [00:01<00:03, 157.77it/s]Loading weights:  21%|██        | 147/704 [00:01<00:03, 153.50it/s]Loading weights:  25%|██▍       | 173/704 [00:01<00:03, 161.83it/s]Loading weights:  28%|██▊       | 199/704 [00:01<00:02, 184.20it/s]Loading weights:  31%|███       | 219/704 [00:01<00:02, 177.61it/s]Loading weights:  34%|███▍      | 238/704 [00:01<00:02, 167.67it/s]Loading weights:  38%|███▊      | 264/704 [00:01<00:02, 189.10it/s]Loading weights:  40%|████      | 284/704 [00:01<00:02, 183.79it/s]Loading weights:  43%|████▎     | 303/704 [00:02<00:02, 169.84it/s]Loading weights:  47%|████▋     | 329/704 [00:02<00:01, 188.64it/s]Loading weights:  50%|████▉     | 349/704 [00:02<00:01, 183.75it/s]Loading weights:  52%|█████▏    | 369/704 [00:02<00:01, 172.18it/s]Loading weights:  56%|█████▌    | 394/704 [00:02<00:01, 191.21it/s]Loading weights:  59%|█████▉    | 414/704 [00:02<00:01, 185.49it/s]Loading weights:  62%|██████▏   | 434/704 [00:02<00:01, 173.39it/s]Loading weights:  65%|██████▌   | 458/704 [00:02<00:01, 189.55it/s]Loading weights:  68%|██████▊   | 478/704 [00:03<00:01, 187.88it/s]Loading weights:  71%|███████   | 498/704 [00:03<00:01, 188.25it/s]Loading weights:  74%|███████▎  | 518/704 [00:03<00:01, 183.80it/s]Loading weights:  84%|████████▍ | 590/704 [00:03<00:00, 330.12it/s]Loading weights:  94%|█████████▍| 661/704 [00:03<00:00, 436.65it/s]Loading weights: 100%|██████████| 704/704 [00:03<00:00, 196.96it/s]
+loading adapter...
+[1/12] q01 A_svg_illustration chars=13961 tokens=6000 truncated=True 230.6s
+[2/12] q02 A_svg_illustration chars=8686 tokens=6000 truncated=True 229.6s
+[3/12] q03 A_svg_illustration chars=9606 tokens=6000 truncated=True 229.6s
+[4/12] q04 A_svg_illustration chars=6436 tokens=6000 truncated=True 230.6s
+[5/12] q05 A_svg_illustration chars=15744 tokens=6000 truncated=True 230.5s
+[6/12] q06 A_svg_illustration chars=11324 tokens=6000 truncated=True 230.8s
+[7/12] q07 A_svg_illustration chars=10998 tokens=6000 truncated=True 230.3s
+[8/12] q08 A_svg_illustration chars=12932 tokens=6000 truncated=True 228.8s
+[9/12] q09 A_svg_illustration chars=16154 tokens=6000 truncated=True 228.6s
+[10/12] q10 A_svg_illustration chars=16675 tokens=6000 truncated=True 228.2s
+[11/12] q11 A_svg_illustration chars=9651 tokens=6000 truncated=True 233.9s
+[12/12] q12 A_svg_illustration chars=8632 tokens=6000 truncated=True 228.3s
+SAVED /root/rivermind-data/poc/train/eval_cp7/eval_bank_illus_adapter6000.json | n=12 truncated=12/12

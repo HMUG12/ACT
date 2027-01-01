@@ -1,0 +1,56 @@
+{
+  "n": 12,
+  "a": {
+    "usable": 0,
+    "rate": 0.0,
+    "wilson95": [
+      0.0,
+      0.242494
+    ]
+  },
+  "b": {
+    "usable": 0,
+    "rate": 0.0,
+    "wilson95": [
+      0.0,
+      0.242494
+    ]
+  },
+  "paired": {
+    "b_a_only": 0,
+    "c_b_only": 0,
+    "discordant": 0,
+    "mcnemar_exact_p": 1.0
+  },
+  "inputs": {
+    "a": "data/memore-d1/train/eval_cp7/ann_illus_base6000.json",
+    "b": "data/memore-d1/train/eval_cp7/ann_illus_adapter6000.json"
+  },
+  "subtasks": {
+    "A_svg_illustration": {
+      "n": 12,
+      "a": {
+        "usable": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.242494
+        ]
+      },
+      "b": {
+        "usable": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.242494
+        ]
+      },
+      "paired": {
+        "b_a_only": 0,
+        "c_b_only": 0,
+        "discordant": 0,
+        "mcnemar_exact_p": 1.0
+      }
+    }
+  }
+}

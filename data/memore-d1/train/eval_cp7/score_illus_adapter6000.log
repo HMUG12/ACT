@@ -1,0 +1,13 @@
+[1/12] FAIL q01 A_svg_illustration   trunc=True assert_ok=False verify=False gates=[] aux=['code_complete']
+[2/12] FAIL q02 A_svg_illustration   trunc=True assert_ok=False verify=False gates=[] aux=['code_complete']
+[3/12] FAIL q03 A_svg_illustration   trunc=True assert_ok=False verify=False gates=[] aux=['code_complete']
+[4/12] FAIL q04 A_svg_illustration   trunc=True assert_ok=False verify=False gates=[] aux=['code_complete']
+[5/12] FAIL q05 A_svg_illustration   trunc=True assert_ok=False verify=False gates=[] aux=['code_complete']
+[6/12] FAIL q06 A_svg_illustration   trunc=True assert_ok=False verify=False gates=[] aux=['code_complete']
+[7/12] FAIL q07 A_svg_illustration   trunc=True assert_ok=False verify=False gates=[] aux=['code_complete']
+[8/12] FAIL q08 A_svg_illustration   trunc=True assert_ok=False verify=False gates=[] aux=['code_complete']
+[9/12] FAIL q09 A_svg_illustration   trunc=True assert_ok=False verify=False gates=[] aux=['code_complete']
+[10/12] FAIL q10 A_svg_illustration   trunc=True assert_ok=False verify=False gates=['render_success'] aux=['code_complete']
+[11/12] FAIL q11 A_svg_illustration   trunc=True assert_ok=False verify=False gates=[] aux=['code_complete']
+[12/12] FAIL q12 A_svg_illustration   trunc=True assert_ok=False verify=False gates=[] aux=['code_complete']
+TOTAL 0/12 usable -> data/memore-d1/train/eval_cp7/ann_illus_adapter6000.json

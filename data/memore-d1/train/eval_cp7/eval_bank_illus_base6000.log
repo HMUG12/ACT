@@ -1,0 +1,16 @@
+loading base... bank=12 adapter=none
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/704 [00:00<?, ?it/s]Loading weights:   0%|          | 1/704 [00:00<01:14,  9.40it/s]Loading weights:   0%|          | 2/704 [00:00<01:40,  6.96it/s]Loading weights:   3%|▎         | 18/704 [00:00<00:10, 62.67it/s]Loading weights:   6%|▌         | 43/704 [00:00<00:05, 121.29it/s]Loading weights:  10%|▉         | 70/704 [00:00<00:03, 161.72it/s]Loading weights:  14%|█▎        | 96/704 [00:00<00:03, 183.95it/s]Loading weights:  17%|█▋        | 122/704 [00:00<00:02, 199.20it/s]Loading weights:  21%|██        | 147/704 [00:00<00:02, 206.55it/s]Loading weights:  25%|██▍       | 174/704 [00:01<00:02, 217.30it/s]Loading weights:  28%|██▊       | 200/704 [00:01<00:02, 222.47it/s]Loading weights:  32%|███▏      | 226/704 [00:01<00:02, 225.72it/s]Loading weights:  36%|███▌      | 251/704 [00:01<00:02, 225.69it/s]Loading weights:  39%|███▉      | 278/704 [00:01<00:01, 231.01it/s]Loading weights:  43%|████▎     | 303/704 [00:01<00:01, 229.79it/s]Loading weights:  47%|████▋     | 330/704 [00:01<00:01, 234.25it/s]Loading weights:  51%|█████     | 356/704 [00:01<00:01, 234.72it/s]Loading weights:  54%|█████▍    | 382/704 [00:01<00:01, 231.27it/s]Loading weights:  58%|█████▊    | 408/704 [00:02<00:01, 232.43it/s]Loading weights:  62%|██████▏   | 434/704 [00:02<00:01, 233.59it/s]Loading weights:  65%|██████▌   | 460/704 [00:02<00:01, 234.65it/s]Loading weights:  69%|██████▉   | 485/704 [00:02<00:00, 232.97it/s]Loading weights:  73%|███████▎  | 512/704 [00:02<00:00, 237.29it/s]Loading weights:  86%|████████▌ | 605/704 [00:02<00:00, 430.21it/s]Loading weights:  99%|█████████▊| 694/704 [00:02<00:00, 539.21it/s]Loading weights: 100%|██████████| 704/704 [00:02<00:00, 256.27it/s]
+[1/12] q01 A_svg_illustration chars=14110 tokens=6000 truncated=True 145.8s
+[2/12] q02 A_svg_illustration chars=11831 tokens=6000 truncated=True 145.5s
+[3/12] q03 A_svg_illustration chars=16306 tokens=6000 truncated=True 145.7s
+[4/12] q04 A_svg_illustration chars=7124 tokens=6000 truncated=True 145.9s
+[5/12] q05 A_svg_illustration chars=9066 tokens=6000 truncated=True 145.8s
+[6/12] q06 A_svg_illustration chars=9826 tokens=6000 truncated=True 145.8s
+[7/12] q07 A_svg_illustration chars=11840 tokens=6000 truncated=True 145.7s
+[8/12] q08 A_svg_illustration chars=8432 tokens=6000 truncated=True 145.7s
+[9/12] q09 A_svg_illustration chars=14114 tokens=6000 truncated=True 145.7s
+[10/12] q10 A_svg_illustration chars=11342 tokens=6000 truncated=True 145.7s
+[11/12] q11 A_svg_illustration chars=18347 tokens=6000 truncated=True 145.7s
+[12/12] q12 A_svg_illustration chars=12056 tokens=6000 truncated=True 145.7s
+SAVED /root/rivermind-data/poc/train/eval_cp7/eval_bank_illus_base6000.json | n=12 truncated=12/12

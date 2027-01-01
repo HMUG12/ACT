@@ -11,7 +11,7 @@
 - 48 题、同题库、`max_new_tokens=3000`、greedy、thinking 关闭；云端 RTX 4090D 24G，基座生成 1,808s + adapter 3,403s（含 2 次模型加载合计约 1h25m，≈¥1.8）。
 - **总体 usable：基座 23/48（47.92%，Wilson95 [34.5%, 61.7%]）→ adapter 27/48（56.25%，Wilson95 [42.3%, 69.3%]）；+4 题，配对 McNemar 精确 p = 0.388（不显著）。**
 - 唯一显著改善：**A_svg_animation 0/12 → 7/12（p = 0.0156）**，来自确定性时间轴 / seek 一致性 / 动画活动性三项。
-- **A_svg_illustration 12 题两模型都是 0**：全部撞 3000 token 上限（输出 Inkscape 风格超长 SVG），该子类本期没有区分度。
+- **A_svg_illustration 12 题两模型都是 0**：全部撞 3000 token 上限（输出 Inkscape 风格超长 SVG），该子类本期没有区分度。**补充实验（6000 token）已做：仍是 0/12 vs 0/12、两模型 12/12 截断，结论不变（见 §9）。**
 - **E_spec 6/6 → 4/6 回退**：adapter 的 E_spec 输出平均长度从 531 字符涨到 2,437 字符，2 题 JSON 被截断。
 - A_webui_page 11/12 → 10/12（p=1.0）、D_plan 6/6 持平。
 
@@ -51,7 +51,7 @@
 ## 4. 关键发现与问题
 
 1. **训练是有效的，但只在"确定性动画"这一子能力上显著**（p=0.0156）。这与训练集构成有关：v2 里 A_svg_animation 112 条（含中文字幕模板），adapter 学到了 `renderAt(t)` 确定性写法。
-2. **A_svg_illustration 全军覆没是评测预算问题，不是模型不会写**：基座 12/12、adapter 12/12 都在 3000 token 处被截断（基座平均 6,232 字符、adapter 5,971 字符，均为 Inkscape 风格超长 SVG，末元素没写完 → `code_complete` aux 失败）。该子类本期无区分度，若要结论需用更大预算（6000）补跑 12 题 × 2 模型（约 40~50 分钟，≈¥1.2）。
+2. **A_svg_illustration 全军覆没是评测预算问题，不是模型不会写**：基座 12/12、adapter 12/12 都在 3000 token 处被截断（基座平均 6,232 字符、adapter 5,971 字符，均为 Inkscape 风格超长 SVG，末元素没写完 → `code_complete` aux 失败）。**6000 token 补跑（§9）后仍 12/12 截断**（base 均 12,032 字符、adapter 均 11,732），该子类在 6000 预算下仍无区分度。
 3. **E_spec 回退 2 题是"变啰嗦"副作用**：adapter 的 E_spec 平均 2,437 字符（基座 531），q45/q48 直接超预算截断。训练目标是"精简回执"，但 adapter 在 E_spec 上反而变长——需要看训练集里 E_spec 样本是否太少（32 条）或输出风格被 D_plan 带偏。
 4. **A_webui_page 基本持平**（11 vs 10）：基座本来就能写完整 HTML（12/12 未截断、12/12 断言过），差异只在 1~2 题的 `layout_violation` / `seek_consistency` 抖动，p=1.0 不说明退化。
 5. **D_plan 6/6 持平**：JSON 结构都完整。
@@ -90,3 +90,23 @@ python scripts/train_d1/score_eval_bank.py --eval data/memore-d1/train/eval_cp7/
 python scripts/train_d1/score_eval_bank.py --eval data/memore-d1/train/eval_cp7/eval_bank_adapter.json --out data/memore-d1/train/eval_cp7/ann_adapter.json
 python scripts/train_d1/eval_stats.py --a data/memore-d1/train/eval_cp7/ann_base.json --b data/memore-d1/train/eval_cp7/ann_adapter.json --out data/memore-d1/train/eval_cp7/stats_adapter_vs_base.json
 ```
+
+---
+
+## 9. 补充实验：A_svg_illustration × 6000 token（两模型各 12 题）
+
+**设定**：与主评测同一题库切片（q01–q12，`cp7_illus12.jsonl`）、同 greedy、同 thinking 关闭；仅 `max_new_tokens` 3000 → 6000。2027-01-01 20:18–21:33 云端 4090D 跑完（1h13m，≈¥1.5）。
+
+| 指标 | 基座 @6000 | adapter @6000 |
+|---|---:|---:|
+| usable | 0/12 | 0/12 |
+| 截断（未以 `</svg>` 收尾） | 12/12 | 12/12 |
+| 输出字符均值（range） | 12,032（7.1k–18.3k） | 11,732（6.4k–16.7k） |
+| 断言全过 | 0/12 | 0/12 |
+| 唯一/主要断言失败 | 仅缺 `</svg>`（12/12）；其余断言全过 | 缺 `</svg>` 12/12；另缺 `<title>` 12/12、主题关键词 4/12 |
+| Gate 失败（verifier） | layout_violation 3、render_success 2；aux code_complete 12 | render_success 1；aux code_complete 12 |
+
+**结论**：
+1. 6000 token 仍不够写完（两模型均 12/12 截断），按冻结口径 usable 仍为 0/12，McNemar p=1.0（`stats_illus6000_adapter_vs_base.json`）。要写完整大约需要 10–12k token；再翻倍预算需要 ~2.5h+，性价比太低，**不再追加**。
+2. 静态断言层面有个值得记的信号：**基座在 6000 时只差 `</svg>` 这一条**（其余含 `<title>`、主题关键词全部命中）；**adapter 少了 `<title>`（12/12）和 4 个主题关键词**。也就是 adapter 把插画写得更短（11,732 vs 12,032），但丢了结构要素——与 E_spec 变长形成对照，说明当前 adapter 对"结构要素完整性"的把控不稳定。
+3. 该子类在本 bench 口径下**无区分度**，报告结论里不要用它做任何优劣判断。
