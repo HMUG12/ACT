@@ -1,0 +1,156 @@
+{
+  "n": 48,
+  "a": {
+    "usable": 23,
+    "rate": 0.479167,
+    "wilson95": [
+      0.344713,
+      0.616708
+    ]
+  },
+  "b": {
+    "usable": 27,
+    "rate": 0.5625,
+    "wilson95": [
+      0.42275,
+      0.692987
+    ]
+  },
+  "paired": {
+    "b_a_only": 4,
+    "c_b_only": 8,
+    "discordant": 12,
+    "mcnemar_exact_p": 0.3876953125
+  },
+  "inputs": {
+    "a": "data/memore-d1/train/eval_cp7/ann_base.json",
+    "b": "data/memore-d1/train/eval_cp7/ann_adapter.json"
+  },
+  "subtasks": {
+    "A_svg_animation": {
+      "n": 12,
+      "a": {
+        "usable": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.242494
+        ]
+      },
+      "b": {
+        "usable": 7,
+        "rate": 0.583333,
+        "wilson95": [
+          0.319511,
+          0.80674
+        ]
+      },
+      "paired": {
+        "b_a_only": 0,
+        "c_b_only": 7,
+        "discordant": 7,
+        "mcnemar_exact_p": 0.015625
+      }
+    },
+    "A_svg_illustration": {
+      "n": 12,
+      "a": {
+        "usable": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.242494
+        ]
+      },
+      "b": {
+        "usable": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.242494
+        ]
+      },
+      "paired": {
+        "b_a_only": 0,
+        "c_b_only": 0,
+        "discordant": 0,
+        "mcnemar_exact_p": 1.0
+      }
+    },
+    "A_webui_page": {
+      "n": 12,
+      "a": {
+        "usable": 11,
+        "rate": 0.916667,
+        "wilson95": [
+          0.64612,
+          0.985135
+        ]
+      },
+      "b": {
+        "usable": 10,
+        "rate": 0.833333,
+        "wilson95": [
+          0.551969,
+          0.953035
+        ]
+      },
+      "paired": {
+        "b_a_only": 2,
+        "c_b_only": 1,
+        "discordant": 3,
+        "mcnemar_exact_p": 1.0
+      }
+    },
+    "D_plan": {
+      "n": 6,
+      "a": {
+        "usable": 6,
+        "rate": 1.0,
+        "wilson95": [
+          0.609666,
+          1.0
+        ]
+      },
+      "b": {
+        "usable": 6,
+        "rate": 1.0,
+        "wilson95": [
+          0.609666,
+          1.0
+        ]
+      },
+      "paired": {
+        "b_a_only": 0,
+        "c_b_only": 0,
+        "discordant": 0,
+        "mcnemar_exact_p": 1.0
+      }
+    },
+    "E_spec": {
+      "n": 6,
+      "a": {
+        "usable": 6,
+        "rate": 1.0,
+        "wilson95": [
+          0.609666,
+          1.0
+        ]
+      },
+      "b": {
+        "usable": 4,
+        "rate": 0.666667,
+        "wilson95": [
+          0.299993,
+          0.903229
+        ]
+      },
+      "paired": {
+        "b_a_only": 2,
+        "c_b_only": 0,
+        "discordant": 2,
+        "mcnemar_exact_p": 0.5
+      }
+    }
+  }
+}

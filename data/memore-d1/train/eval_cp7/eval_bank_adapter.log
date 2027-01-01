@@ -1,0 +1,53 @@
+loading base... bank=48 adapter=/root/rivermind-data/poc/train/out_full4096/epoch1
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/704 [00:00<?, ?it/s]Loading weights:   0%|          | 1/704 [00:00<03:50,  3.05it/s]Loading weights:   4%|▍         | 31/704 [00:00<00:07, 89.44it/s]Loading weights:   8%|▊         | 57/704 [00:00<00:04, 134.06it/s]Loading weights:  12%|█▏        | 83/704 [00:00<00:03, 163.82it/s]Loading weights:  15%|█▌        | 108/704 [00:00<00:03, 182.00it/s]Loading weights:  19%|█▉        | 135/704 [00:00<00:02, 200.73it/s]Loading weights:  23%|██▎       | 160/704 [00:01<00:02, 207.81it/s]Loading weights:  27%|██▋       | 187/704 [00:01<00:02, 218.83it/s]Loading weights:  30%|███       | 213/704 [00:01<00:02, 223.68it/s]Loading weights:  34%|███▍      | 239/704 [00:01<00:02, 227.35it/s]Loading weights:  38%|███▊      | 264/704 [00:01<00:01, 226.90it/s]Loading weights:  41%|████▏     | 291/704 [00:01<00:01, 228.83it/s]Loading weights:  45%|████▌     | 317/704 [00:01<00:01, 230.78it/s]Loading weights:  49%|████▊     | 343/704 [00:01<00:01, 233.06it/s]Loading weights:  52%|█████▏    | 369/704 [00:01<00:01, 234.44it/s]Loading weights:  56%|█████▌    | 395/704 [00:02<00:01, 235.05it/s]Loading weights:  60%|█████▉    | 421/704 [00:02<00:01, 235.73it/s]Loading weights:  63%|██████▎   | 447/704 [00:02<00:01, 236.55it/s]Loading weights:  67%|██████▋   | 473/704 [00:02<00:00, 237.05it/s]Loading weights:  71%|███████   | 498/704 [00:02<00:00, 234.40it/s]Loading weights:  79%|███████▉  | 555/704 [00:02<00:00, 328.11it/s]Loading weights:  92%|█████████▏| 647/704 [00:02<00:00, 497.00it/s]Loading weights:  99%|█████████▉| 700/704 [00:02<00:00, 503.26it/s]Loading weights: 100%|██████████| 704/704 [00:02<00:00, 256.85it/s]
+loading adapter...
+[1/48] q01 A_svg_illustration chars=7047 tokens=3000 truncated=True 114.6s
+[2/48] q02 A_svg_illustration chars=4486 tokens=3000 truncated=True 112.4s
+[3/48] q03 A_svg_illustration chars=4942 tokens=3000 truncated=True 112.7s
+[4/48] q04 A_svg_illustration chars=3436 tokens=3000 truncated=True 112.5s
+[5/48] q05 A_svg_illustration chars=7939 tokens=3000 truncated=True 113.0s
+[6/48] q06 A_svg_illustration chars=5770 tokens=3000 truncated=True 112.6s
+[7/48] q07 A_svg_illustration chars=5361 tokens=3000 truncated=True 112.4s
+[8/48] q08 A_svg_illustration chars=6601 tokens=3000 truncated=True 112.2s
+[9/48] q09 A_svg_illustration chars=8023 tokens=3000 truncated=True 112.8s
+[10/48] q10 A_svg_illustration chars=8313 tokens=3000 truncated=True 112.7s
+[11/48] q11 A_svg_illustration chars=5245 tokens=3000 truncated=True 114.0s
+[12/48] q12 A_svg_illustration chars=4489 tokens=3000 truncated=True 113.2s
+[13/48] q13 A_svg_animation chars=5419 tokens=1767 truncated=False 66.8s
+[14/48] q14 A_svg_animation chars=6773 tokens=2169 truncated=False 81.8s
+[15/48] q15 A_svg_animation chars=7779 tokens=2636 truncated=False 99.4s
+[16/48] q16 A_svg_animation chars=3950 tokens=1331 truncated=False 50.3s
+[17/48] q17 A_svg_animation chars=8853 tokens=3000 truncated=True 113.4s
+[18/48] q18 A_svg_animation chars=4710 tokens=1720 truncated=False 64.9s
+[19/48] q19 A_svg_animation chars=3880 tokens=1311 truncated=False 49.5s
+[20/48] q20 A_svg_animation chars=5112 tokens=1781 truncated=False 67.4s
+[21/48] q21 A_svg_animation chars=2490 tokens=843 truncated=False 31.7s
+[22/48] q22 A_svg_animation chars=5243 tokens=1934 truncated=False 73.1s
+[23/48] q23 A_svg_animation chars=3171 tokens=1102 truncated=False 41.7s
+[24/48] q24 A_svg_animation chars=4740 tokens=1599 truncated=False 60.6s
+[25/48] q25 A_webui_page chars=4280 tokens=1491 truncated=False 56.4s
+[26/48] q26 A_webui_page chars=6583 tokens=2216 truncated=False 83.5s
+[27/48] q27 A_webui_page chars=6269 tokens=2046 truncated=False 77.3s
+[28/48] q28 A_webui_page chars=3967 tokens=1339 truncated=False 50.8s
+[29/48] q29 A_webui_page chars=3253 tokens=1185 truncated=False 44.7s
+[30/48] q30 A_webui_page chars=3242 tokens=1220 truncated=False 46.1s
+[31/48] q31 A_webui_page chars=3200 tokens=1162 truncated=False 43.9s
+[32/48] q32 A_webui_page chars=2601 tokens=893 truncated=False 33.7s
+[33/48] q33 A_webui_page chars=6454 tokens=1972 truncated=False 74.8s
+[34/48] q34 A_webui_page chars=5596 tokens=1840 truncated=False 69.4s
+[35/48] q35 A_webui_page chars=4574 tokens=1507 truncated=False 57.0s
+[36/48] q36 A_webui_page chars=5917 tokens=1847 truncated=False 69.8s
+[37/48] q37 D_plan chars=2966 tokens=1323 truncated=True 50.0s
+[38/48] q38 D_plan chars=2607 tokens=1137 truncated=True 42.9s
+[39/48] q39 D_plan chars=1965 tokens=1014 truncated=True 38.0s
+[40/48] q40 D_plan chars=2153 tokens=1019 truncated=True 38.4s
+[41/48] q41 D_plan chars=1768 tokens=877 truncated=True 32.9s
+[42/48] q42 D_plan chars=1736 tokens=786 truncated=True 29.6s
+[43/48] q43 E_spec chars=910 tokens=492 truncated=True 18.5s
+[44/48] q44 E_spec chars=1011 tokens=548 truncated=True 20.7s
+[45/48] q45 E_spec chars=5812 tokens=3000 truncated=True 113.0s
+[46/48] q46 E_spec chars=1056 tokens=648 truncated=True 24.5s
+[47/48] q47 E_spec chars=933 tokens=490 truncated=True 18.6s
+[48/48] q48 E_spec chars=4902 tokens=3000 truncated=True 113.2s
+SAVED /root/rivermind-data/poc/train/eval_cp7/eval_bank_adapter.json | n=48 truncated=25/48

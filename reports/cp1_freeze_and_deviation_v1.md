@@ -142,7 +142,7 @@
 |---|---|---|
 | G1 | 本文件 v1.0-frozen 经总监签收 | 待签收 |
 | G2 | 核心五类达到 §1.5.1 下限与占比，且严格认知类≥50% | 不满足（见 §1.7） |
-| G3 | 48 题冻结题库落盘，主题防泄漏检查通过，配对 McNemar 协议可执行 | 题库已落盘：`scripts/train_d1/question_bank_v1.jsonl`（48 行，A12/A12/W12/D6/E6，96 个主题词对 2483 条训练集泄漏碰撞 0）；`eval_bank.py` 生成＋截断标记、`eval_stats.py` 配对 McNemar --self-test 通过；**待云端 GPU 跑分** |
+| G3 | 48 题冻结题库落盘，主题防泄漏检查通过，配对 McNemar 协议可执行 | 题库已落盘：`scripts/train_d1/question_bank_v1.jsonl`（48 行，A12/A12/W12/D6/E6，96 个主题词对 2483 条训练集泄漏碰撞 0）；`eval_bank.py` 生成＋截断标记、`eval_stats.py` 配对 McNemar --self-test 通过；**2027-01-01 已云端跑分完成**：基座 23/48 (47.92%) → adapter(out_full4096/epoch1) 27/48 (56.25%)，总体 McNemar p=0.388 不显著；子类 A_svg_animation 0→7 p=0.0156 显著、A_svg_illustration 0→0（两模型 12/12 撞 3000 token 上限，无区分度）、A_webui_page 11→10、D_plan 6→6、E_spec 6→4（adapter 输出变长致 2 题截断）；详见 `reports/cp7_eval_bank_result_v1.md` |
 | G4 | 验证器 Gate-0 / 8 指标修复完成，相关单测通过；`code_complete` 不再被包装器绕过 | 代码层已修，需回归签收（见 §3） |
 | G5 | 三条偏离变更单（D-CP1-001/002/003）批准，部署口径明确（8GB/8K、24G/≥120K） | 待批准 |
 | G6 | 多模态训练链（`pixel_values`/`image_grid_thw`/`mm_token_type_ids`）至少一次单批 smoke 0 NaN；4096/8192 长度策略书面确认 | 满足：多模态单批 smoke loss=1.8427、grad_norm=5.4664、0 NaN、峰值 10.98G（`reports/data/smoke_mm.log`，已写入 `reports/cp5_context_probe_v1.md`）；4096 全量 1 epoch 完成（峰值 22.01G、0 NaN），8192 仍 OOM 以 4096 为上限 |

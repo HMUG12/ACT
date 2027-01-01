@@ -1,0 +1,49 @@
+[1/48] FAIL q01 A_svg_illustration   trunc=True assert_ok=False verify=False gates=[] aux=['code_complete']
+[2/48] FAIL q02 A_svg_illustration   trunc=True assert_ok=False verify=False gates=['layout_violation'] aux=['code_complete']
+[3/48] FAIL q03 A_svg_illustration   trunc=True assert_ok=False verify=False gates=[] aux=['code_complete']
+[4/48] FAIL q04 A_svg_illustration   trunc=True assert_ok=False verify=False gates=['render_success'] aux=['code_complete']
+[5/48] FAIL q05 A_svg_illustration   trunc=True assert_ok=False verify=False gates=[] aux=['code_complete']
+[6/48] FAIL q06 A_svg_illustration   trunc=True assert_ok=False verify=False gates=['render_success'] aux=['code_complete']
+[7/48] FAIL q07 A_svg_illustration   trunc=True assert_ok=False verify=False gates=['layout_violation'] aux=['code_complete']
+[8/48] FAIL q08 A_svg_illustration   trunc=True assert_ok=False verify=False gates=[] aux=['code_complete']
+[9/48] FAIL q09 A_svg_illustration   trunc=True assert_ok=False verify=False gates=[] aux=['code_complete']
+[10/48] FAIL q10 A_svg_illustration   trunc=True assert_ok=False verify=False gates=[] aux=['code_complete']
+[11/48] FAIL q11 A_svg_illustration   trunc=True assert_ok=False verify=False gates=[] aux=['code_complete']
+[12/48] FAIL q12 A_svg_illustration   trunc=True assert_ok=False verify=False gates=['layout_violation'] aux=['code_complete']
+[13/48] FAIL q13 A_svg_animation      trunc=False assert_ok=False verify=False gates=[] aux=['animation_activity']
+[14/48] FAIL q14 A_svg_animation      trunc=False assert_ok=False verify=False gates=['frame_determinism', 'seek_consistency'] aux=[]
+[15/48] FAIL q15 A_svg_animation      trunc=True assert_ok=False verify=False gates=[] aux=['code_complete']
+[16/48] FAIL q16 A_svg_animation      trunc=False assert_ok=False verify=False gates=[] aux=['animation_activity']
+[17/48] FAIL q17 A_svg_animation      trunc=False assert_ok=False verify=False gates=[] aux=['animation_activity']
+[18/48] FAIL q18 A_svg_animation      trunc=False assert_ok=False verify=False gates=['render_success'] aux=[]
+[19/48] FAIL q19 A_svg_animation      trunc=False assert_ok=False verify=False gates=['frame_determinism', 'seek_consistency'] aux=[]
+[20/48] FAIL q20 A_svg_animation      trunc=False assert_ok=False verify=False gates=['render_success'] aux=[]
+[21/48] FAIL q21 A_svg_animation      trunc=False assert_ok=False verify=False gates=['frame_determinism', 'seek_consistency'] aux=[]
+[22/48] FAIL q22 A_svg_animation      trunc=False assert_ok=False verify=False gates=['render_success'] aux=[]
+[23/48] FAIL q23 A_svg_animation      trunc=False assert_ok=False verify=False gates=['frame_determinism', 'seek_consistency'] aux=[]
+[24/48] FAIL q24 A_svg_animation      trunc=False assert_ok=False verify=False gates=['frame_determinism', 'seek_consistency'] aux=['animation_activity']
+[25/48] PASS q25 A_webui_page         trunc=False assert_ok=True verify=True gates=[] aux=[]
+[26/48] PASS q26 A_webui_page         trunc=False assert_ok=True verify=True gates=[] aux=[]
+[27/48] PASS q27 A_webui_page         trunc=False assert_ok=True verify=True gates=[] aux=[]
+[28/48] PASS q28 A_webui_page         trunc=False assert_ok=True verify=True gates=[] aux=[]
+[29/48] PASS q29 A_webui_page         trunc=False assert_ok=True verify=True gates=[] aux=[]
+[30/48] PASS q30 A_webui_page         trunc=False assert_ok=True verify=True gates=[] aux=[]
+[31/48] PASS q31 A_webui_page         trunc=False assert_ok=True verify=True gates=[] aux=[]
+[32/48] FAIL q32 A_webui_page         trunc=False assert_ok=True verify=False gates=['layout_violation'] aux=[]
+[33/48] PASS q33 A_webui_page         trunc=False assert_ok=True verify=True gates=[] aux=[]
+[34/48] PASS q34 A_webui_page         trunc=False assert_ok=True verify=True gates=[] aux=[]
+[35/48] PASS q35 A_webui_page         trunc=False assert_ok=True verify=True gates=[] aux=[]
+[36/48] PASS q36 A_webui_page         trunc=False assert_ok=True verify=True gates=[] aux=[]
+[37/48] PASS q37 D_plan               trunc=False assert_ok=True verify=None gates=None aux=None
+[38/48] PASS q38 D_plan               trunc=False assert_ok=True verify=None gates=None aux=None
+[39/48] PASS q39 D_plan               trunc=False assert_ok=True verify=None gates=None aux=None
+[40/48] PASS q40 D_plan               trunc=False assert_ok=True verify=None gates=None aux=None
+[41/48] PASS q41 D_plan               trunc=False assert_ok=True verify=None gates=None aux=None
+[42/48] PASS q42 D_plan               trunc=False assert_ok=True verify=None gates=None aux=None
+[43/48] PASS q43 E_spec               trunc=False assert_ok=True verify=None gates=None aux=None
+[44/48] PASS q44 E_spec               trunc=False assert_ok=True verify=None gates=None aux=None
+[45/48] PASS q45 E_spec               trunc=False assert_ok=True verify=None gates=None aux=None
+[46/48] PASS q46 E_spec               trunc=False assert_ok=True verify=None gates=None aux=None
+[47/48] PASS q47 E_spec               trunc=False assert_ok=True verify=None gates=None aux=None
+[48/48] PASS q48 E_spec               trunc=False assert_ok=True verify=None gates=None aux=None
+TOTAL 23/48 usable -> data/memore-d1/train/eval_cp7/ann_base.json

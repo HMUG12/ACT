@@ -8,6 +8,7 @@
 """
 import argparse
 import json
+import re
 import time
 from pathlib import Path
 
@@ -60,13 +61,36 @@ def gen(model, processor, prompt, max_new_tokens):
     return txt, int(new_ids.shape[0])
 
 
-def is_truncated(text: str, generated_tokens: int, max_new_tokens: int) -> bool:
-    """命中 token 上限，或没有以闭合围栏/</svg>/</html> 收尾。"""
+_SPECIAL_TAIL = re.compile(r"(?:<\|[^|<>\s]{1,40}\|>)+\s*$")
+
+
+def is_truncated(text: str, generated_tokens: int, max_new_tokens: int, subtask: str | None = None) -> bool:
+    """命中 token 上限，或没有以闭合围栏/</svg>/</html> 收尾（D/E 按 JSON 可解析判定）。
+
+    2027-01-01 实测修正：adapter 会在闭合围栏后多输出 <|end_of_box|>，且 decode(skip_special_tokens=True)
+    没能去掉，导致完整 JSON 被误判截断。这里先清尾部特殊 token，再按 subtask 判断。
+    """
     if generated_tokens >= max_new_tokens:
         return True
-    s = (text or "").strip()
+    s = _SPECIAL_TAIL.sub("", (text or "").strip()).strip()
     if not s:
         return True
+    if subtask and not subtask.startswith("A_"):
+        body = s
+        m = re.search(r"```(?:\w+)?\s*\n(.*?)```", s, re.S)
+        if m:
+            body = m.group(1).strip()
+        else:
+            if body.startswith("```"):
+                body = body.split("\n", 1)[-1]
+            if body.endswith("```"):
+                body = body[:-3]
+            body = body.strip()
+        try:
+            obj = json.loads(body)
+        except Exception:  # noqa: BLE001
+            return True
+        return not isinstance(obj, (dict, list))
     if s.endswith("</svg>") or s.endswith("</html>"):
         return False
     if s.endswith("```"):
@@ -123,7 +147,7 @@ def main():
         t0 = time.time()
         txt, n_new = gen(model, proc, row["prompt"], a.max_new_tokens)
         elapsed = time.time() - t0
-        trunc = is_truncated(txt, n_new, a.max_new_tokens)
+        trunc = is_truncated(txt, n_new, a.max_new_tokens, subtask=row["subtask"])
         results.append({
             "id": row["id"],
             "subtask": row["subtask"],

@@ -39,6 +39,20 @@ def load_bank(path):
     return bank
 
 
+SPECIAL_TAIL = re.compile(r"(?:<\|[^|<>\s]{1,40}\|>)+\s*$")
+
+
+def clean_output(text):
+    """去掉结尾残留的特殊 token（如 adapter 生成的 <|end_of_box|>）。
+
+    2027-01-01 实测：adapter 输出在闭合围栏后多打一个 <|end_of_box|>，decode(skip_special_tokens=True)
+    没把它去掉，导致 eval_bank 的结尾启发式把完整 JSON 误判成截断（D/E 6/6 全是假截断）。
+    这里在评分时统一清理，两个模型同一口径，不偏向任何一方。
+    """
+    s = (text or "").strip()
+    return SPECIAL_TAIL.sub("", s).strip()
+
+
 def extract_code(text):
     text = (text or "").strip()
     m = re.search(r"```(?:\w+)?\s*\n(.*?)```", text, re.S)
@@ -49,17 +63,39 @@ def extract_code(text):
     return text
 
 
-def is_truncated(text, flag):
-    if flag is not None:
-        return bool(flag)
+def json_body(text):
+    """从带围栏/不带围栏的输出里取 JSON 主体。"""
+    s = (text or "").strip()
+    m = re.search(r"```(?:\w+)?\s*\n(.*?)```", s, re.S)
+    if m:
+        return m.group(1).strip()
+    if s.startswith("```"):
+        s = s.split("\n", 1)[-1]
+    if s.endswith("```"):
+        s = s[:-3]
+    return s.strip()
+
+
+def is_truncated(text, flag, subtask=None):
+    """按（已清尾的）输出文本重算截断；flag 只作留档参考。
+
+    - 渲染类（A_*）：未闭合（既不 </svg> 也不 </html>，且不是闭合围栏）即截断；
+    - 非渲染类（D_plan/E_spec）：必须是可解析的 JSON 对象，否则按截断计。
+    """
     s = (text or "").strip()
     if not s:
         return True
-    if s.endswith("</svg>") or s.endswith("</html>"):
-        return False
-    if s.endswith("```"):
-        return s.count("```") < 2
-    return True
+    if subtask in RENDER_SUBTASKS:
+        if s.endswith("</svg>") or s.endswith("</html>"):
+            return False
+        if s.endswith("```"):
+            return s.count("```") < 2
+        return True
+    try:
+        obj = json.loads(json_body(s))
+    except Exception:  # noqa: BLE001
+        return True
+    return not isinstance(obj, (dict, list))
 
 
 def check_assertions(text, assertions):
@@ -120,15 +156,17 @@ def verify_render(subtask, code, raw_output, frames=6):
 
 
 def score_one(row, spec, frames=6):
-    text = row.get("output") or ""
-    code = extract_code(text)
-    trunc = is_truncated(text, row.get("truncated"))
-    a_ok, a_failed = check_assertions(text, spec.get("assertions"))
+    raw = row.get("output") or ""
     sub = row.get("subtask")
+    text = clean_output(raw)
+    code = extract_code(text)
+    trunc = is_truncated(text, row.get("truncated"), subtask=sub)
+    a_ok, a_failed = check_assertions(text, spec.get("assertions"))
     out = {
         "id": row["id"],
         "subtask": sub,
         "truncated": trunc,
+        "eval_truncated_flag": row.get("truncated"),
         "assertions_ok": a_ok,
         "assertions_failed": a_failed,
         "char_len": len(text),

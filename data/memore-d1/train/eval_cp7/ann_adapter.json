@@ -1,0 +1,801 @@
+{
+  "source_eval": "data/memore-d1/train/eval_cp7/eval_bank_adapter.json",
+  "n": 48,
+  "usable": 27,
+  "per_subtask": {
+    "A_svg_animation": {
+      "usable": 7,
+      "n": 12
+    },
+    "A_svg_illustration": {
+      "usable": 0,
+      "n": 12
+    },
+    "A_webui_page": {
+      "usable": 10,
+      "n": 12
+    },
+    "D_plan": {
+      "usable": 6,
+      "n": 6
+    },
+    "E_spec": {
+      "usable": 4,
+      "n": 6
+    }
+  },
+  "results": [
+    {
+      "id": "q01",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>",
+        "must_contain:<title",
+        "must_contain:闽南燕尾脊红砖厝"
+      ],
+      "char_len": 7047,
+      "verify_usable": false,
+      "verify_status": "pass_with_aux_warning",
+      "failed_gates": [],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q02",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>",
+        "must_contain:<title",
+        "must_contain:敦煌藻井联珠纹"
+      ],
+      "char_len": 4486,
+      "verify_usable": false,
+      "verify_status": "pass_with_aux_warning",
+      "failed_gates": [],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q03",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>",
+        "must_contain:<title",
+        "must_contain:良渚玉琮神人兽面纹"
+      ],
+      "char_len": 4942,
+      "verify_usable": false,
+      "verify_status": "pass_with_aux_warning",
+      "failed_gates": [],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q04",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>",
+        "must_contain:<title",
+        "must_contain:都江堰鱼嘴分水"
+      ],
+      "char_len": 3435,
+      "verify_usable": false,
+      "verify_status": "pass_with_aux_warning",
+      "failed_gates": [],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q05",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>",
+        "must_contain:<title",
+        "must_contain:景德镇柴窑匣钵"
+      ],
+      "char_len": 7939,
+      "verify_usable": false,
+      "verify_status": "pass_with_aux_warning",
+      "failed_gates": [],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q06",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>",
+        "must_contain:<title",
+        "must_contain:茶马古道驮铃"
+      ],
+      "char_len": 5770,
+      "verify_usable": false,
+      "verify_status": "pass_with_aux_warning",
+      "failed_gates": [],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q07",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>",
+        "must_contain:<title",
+        "must_contain:侗族风雨桥与鼓楼"
+      ],
+      "char_len": 5361,
+      "verify_usable": false,
+      "verify_status": "pass_with_aux_warning",
+      "failed_gates": [],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q08",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>",
+        "must_contain:<title",
+        "must_contain:黎族船型屋"
+      ],
+      "char_len": 6601,
+      "verify_usable": false,
+      "verify_status": "pass_with_aux_warning",
+      "failed_gates": [],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q09",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>",
+        "must_contain:<title",
+        "must_contain:坎儿井暗渠剖面"
+      ],
+      "char_len": 8023,
+      "verify_usable": false,
+      "verify_status": "pass_with_aux_warning",
+      "failed_gates": [],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q10",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>",
+        "must_contain:<title",
+        "must_contain:龙泉青瓷梅子青"
+      ],
+      "char_len": 8313,
+      "verify_usable": false,
+      "verify_status": "fail",
+      "failed_gates": [
+        "render_success"
+      ],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q11",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>",
+        "must_contain:<title",
+        "must_contain:水运仪象台枢轮"
+      ],
+      "char_len": 5244,
+      "verify_usable": false,
+      "verify_status": "pass_with_aux_warning",
+      "failed_gates": [],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q12",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>",
+        "must_contain:<title",
+        "must_contain:应县木塔释迦塔"
+      ],
+      "char_len": 4489,
+      "verify_usable": false,
+      "verify_status": "pass_with_aux_warning",
+      "failed_gates": [],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q13",
+      "subtask": "A_svg_animation",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_match:window[.]renderAt *=",
+        "must_contain:window.renderAt"
+      ],
+      "char_len": 5419,
+      "verify_usable": true,
+      "verify_status": "pass",
+      "failed_gates": [],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q14",
+      "subtask": "A_svg_animation",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 6773,
+      "verify_usable": true,
+      "verify_status": "pass",
+      "failed_gates": [],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": true
+    },
+    {
+      "id": "q15",
+      "subtask": "A_svg_animation",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 7779,
+      "verify_usable": true,
+      "verify_status": "pass",
+      "failed_gates": [],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": true
+    },
+    {
+      "id": "q16",
+      "subtask": "A_svg_animation",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_match:window[.]renderAt *=",
+        "must_contain:window.renderAt"
+      ],
+      "char_len": 3950,
+      "verify_usable": true,
+      "verify_status": "pass",
+      "failed_gates": [],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q17",
+      "subtask": "A_svg_animation",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_match:window[.]renderAt *=",
+        "must_contain:window.renderAt",
+        "must_contain:</html>"
+      ],
+      "char_len": 8853,
+      "verify_usable": false,
+      "verify_status": "pass_with_aux_warning",
+      "failed_gates": [],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q18",
+      "subtask": "A_svg_animation",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 4710,
+      "verify_usable": false,
+      "verify_status": "pass_with_aux_warning",
+      "failed_gates": [],
+      "aux_failed": [
+        "animation_activity"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q19",
+      "subtask": "A_svg_animation",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 3880,
+      "verify_usable": true,
+      "verify_status": "pass",
+      "failed_gates": [],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": true
+    },
+    {
+      "id": "q20",
+      "subtask": "A_svg_animation",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 5112,
+      "verify_usable": true,
+      "verify_status": "pass",
+      "failed_gates": [],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": true
+    },
+    {
+      "id": "q21",
+      "subtask": "A_svg_animation",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 2490,
+      "verify_usable": false,
+      "verify_status": "pass_with_aux_warning",
+      "failed_gates": [],
+      "aux_failed": [
+        "animation_activity"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q22",
+      "subtask": "A_svg_animation",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 5243,
+      "verify_usable": true,
+      "verify_status": "pass",
+      "failed_gates": [],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": true
+    },
+    {
+      "id": "q23",
+      "subtask": "A_svg_animation",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 3171,
+      "verify_usable": true,
+      "verify_status": "pass",
+      "failed_gates": [],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": true
+    },
+    {
+      "id": "q24",
+      "subtask": "A_svg_animation",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 4740,
+      "verify_usable": true,
+      "verify_status": "pass",
+      "failed_gates": [],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": true
+    },
+    {
+      "id": "q25",
+      "subtask": "A_webui_page",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 4280,
+      "verify_usable": true,
+      "verify_status": "pass",
+      "failed_gates": [],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": true
+    },
+    {
+      "id": "q26",
+      "subtask": "A_webui_page",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 6583,
+      "verify_usable": false,
+      "verify_status": "fail",
+      "failed_gates": [
+        "layout_violation"
+      ],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q27",
+      "subtask": "A_webui_page",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 6269,
+      "verify_usable": true,
+      "verify_status": "pass",
+      "failed_gates": [],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": true
+    },
+    {
+      "id": "q28",
+      "subtask": "A_webui_page",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 3967,
+      "verify_usable": true,
+      "verify_status": "pass",
+      "failed_gates": [],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": true
+    },
+    {
+      "id": "q29",
+      "subtask": "A_webui_page",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 3253,
+      "verify_usable": true,
+      "verify_status": "pass",
+      "failed_gates": [],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": true
+    },
+    {
+      "id": "q30",
+      "subtask": "A_webui_page",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 3242,
+      "verify_usable": true,
+      "verify_status": "pass",
+      "failed_gates": [],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": true
+    },
+    {
+      "id": "q31",
+      "subtask": "A_webui_page",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 3200,
+      "verify_usable": true,
+      "verify_status": "pass",
+      "failed_gates": [],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": true
+    },
+    {
+      "id": "q32",
+      "subtask": "A_webui_page",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 2601,
+      "verify_usable": true,
+      "verify_status": "pass",
+      "failed_gates": [],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": true
+    },
+    {
+      "id": "q33",
+      "subtask": "A_webui_page",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 6454,
+      "verify_usable": true,
+      "verify_status": "pass",
+      "failed_gates": [],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": true
+    },
+    {
+      "id": "q34",
+      "subtask": "A_webui_page",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 5596,
+      "verify_usable": false,
+      "verify_status": "fail",
+      "failed_gates": [
+        "seek_consistency"
+      ],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q35",
+      "subtask": "A_webui_page",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 4574,
+      "verify_usable": true,
+      "verify_status": "pass",
+      "failed_gates": [],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": true
+    },
+    {
+      "id": "q36",
+      "subtask": "A_webui_page",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 5917,
+      "verify_usable": true,
+      "verify_status": "pass",
+      "failed_gates": [],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": true
+    },
+    {
+      "id": "q37",
+      "subtask": "D_plan",
+      "truncated": false,
+      "eval_truncated_flag": true,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 2952,
+      "verify_usable": null,
+      "usable": true
+    },
+    {
+      "id": "q38",
+      "subtask": "D_plan",
+      "truncated": false,
+      "eval_truncated_flag": true,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 2593,
+      "verify_usable": null,
+      "usable": true
+    },
+    {
+      "id": "q39",
+      "subtask": "D_plan",
+      "truncated": false,
+      "eval_truncated_flag": true,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 1951,
+      "verify_usable": null,
+      "usable": true
+    },
+    {
+      "id": "q40",
+      "subtask": "D_plan",
+      "truncated": false,
+      "eval_truncated_flag": true,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 2139,
+      "verify_usable": null,
+      "usable": true
+    },
+    {
+      "id": "q41",
+      "subtask": "D_plan",
+      "truncated": false,
+      "eval_truncated_flag": true,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 1754,
+      "verify_usable": null,
+      "usable": true
+    },
+    {
+      "id": "q42",
+      "subtask": "D_plan",
+      "truncated": false,
+      "eval_truncated_flag": true,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 1722,
+      "verify_usable": null,
+      "usable": true
+    },
+    {
+      "id": "q43",
+      "subtask": "E_spec",
+      "truncated": false,
+      "eval_truncated_flag": true,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 896,
+      "verify_usable": null,
+      "usable": true
+    },
+    {
+      "id": "q44",
+      "subtask": "E_spec",
+      "truncated": false,
+      "eval_truncated_flag": true,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 997,
+      "verify_usable": null,
+      "usable": true
+    },
+    {
+      "id": "q45",
+      "subtask": "E_spec",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:\"deliverable\"",
+        "must_contain:\"questions_to_confirm\""
+      ],
+      "char_len": 5812,
+      "verify_usable": null,
+      "usable": false
+    },
+    {
+      "id": "q46",
+      "subtask": "E_spec",
+      "truncated": false,
+      "eval_truncated_flag": true,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 1042,
+      "verify_usable": null,
+      "usable": true
+    },
+    {
+      "id": "q47",
+      "subtask": "E_spec",
+      "truncated": false,
+      "eval_truncated_flag": true,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 919,
+      "verify_usable": null,
+      "usable": true
+    },
+    {
+      "id": "q48",
+      "subtask": "E_spec",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:\"deliverable\"",
+        "must_contain:\"questions_to_confirm\""
+      ],
+      "char_len": 4902,
+      "verify_usable": null,
+      "usable": false
+    }
+  ]
+}
