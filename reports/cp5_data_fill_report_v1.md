@@ -30,8 +30,8 @@ B 自评 / C 修正 / F 代码 / G 简短回复 / 多模态视觉认知，并全
 ## 训练集构成（重建后）
 
 - `data/memore-d1/train/mini_sft_v2.jsonl`：**2275** 条纯文本
-  - v1 老数据 1916 条（A 动画/插画/SVG/图表/WebUI、D 规划、E 规格）
-  - CP5 新增文本 359 条（B 92 / C 35 / F 112 / G 37）
+  - v1 老数据 1999 条（A 1946、D 21、E 32）
+  - CP5 新增文本 276 条（B 92 / C 35 / F 112 / G 37）
 - `data/memore-d1/train/cp5_mm_v1.jsonl`：**208** 条多模态（mm_spatial 80 / mm_dynamics 48 / mm_aesthetic 80）
 - `data/memore-d1/train/mini_sft_v2_all.jsonl`：**2483** 条（文本 + 多模态合并）
 

@@ -1,0 +1,132 @@
+"""云端 GPU 题库评测：逐题生成并记录截断状态。
+
+本机没有 GPU 时只做 py_compile / 静态检查，不执行模型加载。
+用法（云端）：
+  python scripts/train_d1/eval_bank.py --adapter none --out eval_bank_base.json
+  python scripts/train_d1/eval_bank.py --adapter /root/rivermind-data/poc/train/out/epoch2 \
+      --out eval_bank_epoch2.json --max-new-tokens 3000
+"""
+import argparse
+import json
+import time
+from pathlib import Path
+
+
+def load_bank(path: str):
+    rows = []
+    with open(path, encoding="utf-8") as f:
+        for lineno, line in enumerate(f, 1):
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            for key in ("id", "subtask", "prompt"):
+                if key not in row:
+                    raise ValueError(f"{path}:{lineno} 缺少字段 {key}")
+            rows.append(row)
+    if not rows:
+        raise ValueError(f"{path} 是空题库")
+    ids = [r["id"] for r in rows]
+    if len(ids) != len(set(ids)):
+        raise ValueError("题库存在重复 id")
+    return rows
+
+
+def gen(model, processor, prompt, max_new_tokens):
+    """与 eval_mini_qlora.gen 相同的 greedy 生成，同时返回新生成 token 数。"""
+    import torch
+
+    text = processor.apply_chat_template(
+        [{"role": "user", "content": prompt}], tokenize=False, add_generation_prompt=True)
+    inputs = processor(text=[text], return_tensors="pt").to(model.device)
+    input_len = int(inputs["input_ids"].shape[1])
+    with torch.inference_mode():
+        out = model.generate(
+            **inputs,
+            max_new_tokens=max_new_tokens,
+            do_sample=False,
+            pad_token_id=processor.tokenizer.pad_token_id or processor.tokenizer.eos_token_id,
+        )
+    new_ids = out[0][input_len:]
+    txt = processor.tokenizer.decode(new_ids, skip_special_tokens=True)
+    return txt, int(new_ids.shape[0])
+
+
+def is_truncated(text: str, generated_tokens: int, max_new_tokens: int) -> bool:
+    """命中 token 上限，或没有以闭合围栏/</svg>/</html> 收尾。"""
+    if generated_tokens >= max_new_tokens:
+        return True
+    s = (text or "").strip()
+    if not s:
+        return True
+    if s.endswith("</svg>") or s.endswith("</html>"):
+        return False
+    if s.endswith("```"):
+        # 至少要有开、闭两个围栏；单个结尾围栏不算闭合代码块。
+        return s.count("```") < 2
+    return True
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Memore-D1 48 题题库云端生成")
+    ap.add_argument("--model", default="/root/rivermind-data/poc/glm-4.6v-flash")
+    ap.add_argument("--adapter", default="none",
+                    help="LoRA adapter 目录；none 表示只测基座")
+    ap.add_argument("--bank", default="scripts/train_d1/question_bank_v1.jsonl")
+    ap.add_argument("--out", default="/root/rivermind-data/poc/train/eval_bank_v1.json")
+    ap.add_argument("--max-new-tokens", type=int, default=3000)
+    a = ap.parse_args()
+
+    import torch
+    from peft import PeftModel
+    from transformers import AutoModelForImageTextToText, AutoProcessor
+
+    rows = load_bank(a.bank)
+    print(f"loading base... bank={len(rows)} adapter={a.adapter}", flush=True)
+    proc = AutoProcessor.from_pretrained(a.model, trust_remote_code=True)
+    base = AutoModelForImageTextToText.from_pretrained(
+        a.model, trust_remote_code=True, torch_dtype=torch.bfloat16,
+        device_map="cuda", attn_implementation="sdpa")
+    if a.adapter and a.adapter != "none":
+        print("loading adapter...", flush=True)
+        model = PeftModel.from_pretrained(base, a.adapter)
+    else:
+        model = base
+    model.eval()
+
+    results = []
+    for i, row in enumerate(rows, 1):
+        t0 = time.time()
+        txt, n_new = gen(model, proc, row["prompt"], a.max_new_tokens)
+        elapsed = time.time() - t0
+        trunc = is_truncated(txt, n_new, a.max_new_tokens)
+        results.append({
+            "id": row["id"],
+            "subtask": row["subtask"],
+            "prompt": row["prompt"],
+            "output": txt,
+            "char_len": len(txt),
+            "truncated": bool(trunc),
+            "elapsed_s": round(elapsed, 2),
+        })
+        print(
+            f"[{i}/{len(rows)}] {row['id']} {row['subtask']} chars={len(txt)} "
+            f"tokens={n_new} truncated={trunc} {elapsed:.1f}s",
+            flush=True,
+        )
+
+    payload = {
+        "adapter": a.adapter,
+        "max_new_tokens": a.max_new_tokens,
+        "results": results,
+    }
+    out_path = Path(a.out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(
+        f"SAVED {out_path} | truncated={sum(r['truncated'] for r in results)}/{len(results)}",
+        flush=True,
+    )
+
+
+if __name__ == "__main__":
+    main()
