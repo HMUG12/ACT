@@ -1,0 +1,40 @@
+cuda free=7.03G total=8.00G -> gpu budget=6.33G
+loading processor...
+The tokenizer you are loading from 'F:/Memore-D1-20261229/base_model/GLM-4.6V-Flash' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+rope patched: scaling={'rope_type': 'default', 'mrope_section': [8, 12, 12]} rope_theta=500000.0
+loading model (4bit nf4, cpu offload allowed)...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:05<00:17,  5.74s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:12<00:12,  6.15s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:18<00:06,  6.00s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:23<00:00,  5.64s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:23<00:00,  5.78s/it]
+model loaded in 34.4s
+layers on gpu=1/1; max_memory:6.57G
+loading adapter...
+D:\pyhon\Lib\site-packages\peft\config.py:220: UserWarning: Unexpected keyword arguments ['astra_config', 'kasa_config', 'monteclora_config', 'velora_config'] for class LoraConfig, these are ignored. This probably means that you're loading a configuration file that was saved using a higher version of the library and additional parameters have been introduced since. It is highly recommended to upgrade the PEFT version before continuing (e.g. by running `pip install -U peft`).
+  warnings.warn(
+partial-rotary patch: 1 text rotary modules -> inv_freq dim 32
+prompt tokens=25 input_device=cuda:0
+generating...
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  .. 128 tokens, 1.55 tok/s, 83s
+  .. 256 tokens, 1.56 tok/s, 164s
+  .. 384 tokens, 1.58 tok/s, 244s
+  .. 512 tokens, 1.57 tok/s, 326s
+  .. 640 tokens, 1.56 tok/s, 409s
+  .. 768 tokens, 1.54 tok/s, 498s
+  .. 896 tokens, 1.52 tok/s, 590s
+  .. 1024 tokens, 1.50 tok/s, 685s
+  .. 1152 tokens, 1.50 tok/s, 769s
+  .. 1280 tokens, 1.50 tok/s, 852s
+  .. 1408 tokens, 1.51 tok/s, 935s
+  .. 1536 tokens, 1.51 tok/s, 1017s
+  .. 1664 tokens, 1.51 tok/s, 1100s
+  .. 1792 tokens, 1.51 tok/s, 1185s
+  .. 1920 tokens, 1.51 tok/s, 1268s
+  .. 2048 tokens, 1.52 tok/s, 1352s
+  .. 2176 tokens, 1.52 tok/s, 1435s
+  .. 2304 tokens, 1.52 tok/s, 1518s
+  .. 2432 tokens, 1.52 tok/s, 1600s
+  .. 2560 tokens, 1.52 tok/s, 1682s
+  .. 2688 tokens, 1.52 tok/s, 1767s
+  .. 2816 tokens, 1.52 tok/s, 1850s
+  .. 2944 tokens, 1.52 tok/s, 1940s
+generated 3013 tokens in 1989.8s (1.51 tok/s)
+SAVED data\memore-d1\train\local_test\prompt_homepage_v1.json chars=11790 truncated=False
