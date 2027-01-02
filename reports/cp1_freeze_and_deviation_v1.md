@@ -196,7 +196,7 @@
 
 1. `reports/cp5_data_fill_report_v1.md` 写「v1 老数据 1916 + CP5 新增文本 359 = 2275」，与实际落盘不符：实际为 **v1 1,999 + CP5 文本 276 = 2,275**（CP5 文本 = B92 + C35 + F112 + G37 = 276；报告 359/1916 为统计口径错误）。本文件以 JSONL 逐条统计为准。
 2. 208 条多模态行在 `mini_sft_v2_all.jsonl` 中 `meta.source` 为空（但有 `meta.channel="kourichat-relay"`、`meta.model="deepseek-v4-pro"`），来源标记不完整，正式训练前需补齐。
-3. v1 的 1,999 条沿用旧数据；历史 `bulk_ok` 曾发现 29 条 id 重复且内容不同的蒸馏样本，v2 已丢失 id 字段，需按任务文本重新去重，不能视为已清洗。
+3. v1 的 1,999 条沿用旧数据；历史 `bulk_ok` 曾发现 29 条 id 重复且内容不同的蒸馏样本，v2 已丢失 id 字段，需按任务文本重新去重，不能视为已清洗。**→ 2027-01-02 已审计（`reports/cp6_duplicate_audit_v1.md`）：`bulk_ok_qwen4-35b-a3b` 29 个重复 id（58 行）在冻结集存活 28 组 / 56 行（均同题不同输出）；自蒸馏 359 行仅 161 道不同题（同题多产 198 行）；全文无完全相同文本的重复行。清洗方案待拍板。**
 4. 全部 CP5 行带 `channel="kourichat-relay"`（共 484 条），可按合规预案整批剔除，但也意味着这批数据的渠道合规仍为灰色（上游 DeepSeek 允许，渠道待核）。
 
 > **回填进展（2027-01-02）**：第 2 条已关闭、v1 的 1,999 行同类欠账一并补齐——`mini_sft_v2_tagged.jsonl` / `mini_sft_v2_all_tagged.jsonl` 共 2,483 行 `meta.source`/`meta.model`/`meta.channel` 全非空且逐行可溯源，内容/顺序/配比不变（台账逐项一致），详见 `reports/cp6_meta_backfill_v1.md`；补丁 `data/memore-d1/train/meta_backfill_patch.jsonl` 已入库。第 3 条（29 条 id 级重复）与第 4 条（kourichat 渠道合规）仍开放。

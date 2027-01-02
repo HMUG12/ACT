@@ -1,0 +1,67 @@
+{
+  "dataset_rows_all": 2483,
+  "dataset_rows_text": 2275,
+  "distinct_prompts_text": 2070,
+  "same_prompt_groups": 69,
+  "same_prompt_rows": 274,
+  "same_prompt_groups_identical_output": 0,
+  "same_prompt_rows_by_source": {
+    "distill:qwen4-35b-a3b": 198,
+    "distill:qwen4-max": 54,
+    "distill:deepseek-v4-pro": 10,
+    "svg-sft-v1-clean": 4,
+    "cp5": 8
+  },
+  "self_distill": {
+    "rows": 359,
+    "distinct_prompts": 161,
+    "per_subtask": {
+      "A_svg_animation": {
+        "rows": 112,
+        "distinct_prompts": 47
+      },
+      "A_svg_illustration": {
+        "rows": 167,
+        "distinct_prompts": 59
+      },
+      "A_webui_page": {
+        "rows": 27,
+        "distinct_prompts": 25
+      },
+      "D_plan": {
+        "rows": 21,
+        "distinct_prompts": 14
+      },
+      "E_spec": {
+        "rows": 32,
+        "distinct_prompts": 16
+      }
+    }
+  },
+  "bulk_dup_ids": {
+    "deepseek-v4-pro": {
+      "rows": 41,
+      "distinct_ids": 41,
+      "dup_ids": 0,
+      "rows_in_dup_ids": 0
+    },
+    "qwen4-35b-a3b": {
+      "rows": 200,
+      "distinct_ids": 171,
+      "dup_ids": 29,
+      "rows_in_dup_ids": 58
+    },
+    "qwen4-max": {
+      "rows": 119,
+      "distinct_ids": 119,
+      "dup_ids": 0,
+      "rows_in_dup_ids": 0
+    }
+  },
+  "dup_ids_surviving": 28,
+  "dup_rows_surviving": 56,
+  "dup_ids_surviving_by_subtask": {
+    "A_svg_illustration": 17,
+    "A_svg_animation": 11
+  }
+}
