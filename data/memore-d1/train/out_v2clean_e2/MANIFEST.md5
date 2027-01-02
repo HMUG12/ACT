@@ -1,0 +1,16 @@
+# CP8e 重训产物校验清单（2027-01-02）— 本地 md5 与云端逐一比对一致
+0fc1cbeca43b5dfdfa6d545a16e56d66  train_log.jsonl
+6b1c33e25261118c052b98023d321eca  epoch1\README.md
+7ce40105d1b0cbdcd6777e9cab61b28f  epoch1\adapter_config.json
+bbbca8d01d4bba420b49e197db9a77e2  epoch1\adapter_model.safetensors
+4c158cdba2151b0617cd3efab39a4540  epoch1\chat_template.jinja
+4349131ef55f87b0aa9a35a36575c856  epoch1\processor_config.json
+18a65928310473b65815fecbb2537ef2  epoch1\tokenizer.json
+ada6aaa0c37117317439569088c20655  epoch1\tokenizer_config.json
+6b1c33e25261118c052b98023d321eca  epoch2\README.md
+7ce40105d1b0cbdcd6777e9cab61b28f  epoch2\adapter_config.json
+3bd1ddb46a7a57f4b83da0c51539d618  epoch2\adapter_model.safetensors
+4c158cdba2151b0617cd3efab39a4540  epoch2\chat_template.jinja
+4349131ef55f87b0aa9a35a36575c856  epoch2\processor_config.json
+18a65928310473b65815fecbb2537ef2  epoch2\tokenizer.json
+ada6aaa0c37117317439569088c20655  epoch2\tokenizer_config.json

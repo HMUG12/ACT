@@ -20,3 +20,7 @@ data/memore-d1/train/*_tagged.jsonl
 
 # CP8e 插画 title 修复产物（可由 v2 + illus_title_patch.jsonl 重建，见 reports/cp8e_illus_title_datafix_v1.md）
 data/memore-d1/train/mini_sft_v2_title*.jsonl
+
+# CP8e 重训产物（权重 300MB+，本地留存不入 git；清单见 MANIFEST.md5）
+data/memore-d1/train/out_*/
+data/memore-d1/train/train_v2clean_e2*.log
