@@ -14,3 +14,6 @@ __pycache__/
 scripts/distill/.api_key*
 *.pem
 .env
+
+# 回填后的完整数据集（~35MB，可由 v2 + meta_backfill_patch.jsonl 重建，见 reports/cp6_meta_backfill_v1.md）
+data/memore-d1/train/*_tagged.jsonl

@@ -1,0 +1,18 @@
+{
+  "v2_rows": 2275,
+  "mm_rows": 208,
+  "all_rows": 2483,
+  "breakdown": {
+    "TIGER-Lab/VisCode-Multi-679K | unknown | open-dataset": 840,
+    "svg-sft-v1-clean | n/a | open-dataset": 800,
+    "cp5 | deepseek-v4-pro | kourichat-relay": 484,
+    "distill:qwen4-35b-a3b | qwen4-35b-a3b | dashscope-qwen": 199,
+    "distill:qwen4-max | qwen4-max | dashscope-qwen": 119,
+    "distill:deepseek-v4-pro | deepseek-v4-pro | deepseek-official": 41
+  },
+  "distill_channel": {
+    "qwen4-35b-a3b": "dashscope-qwen",
+    "qwen4-max": "dashscope-qwen",
+    "deepseek-v4-pro": "deepseek-official"
+  }
+}
