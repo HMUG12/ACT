@@ -1,0 +1,16 @@
+{
+  "adapter": "/root/rivermind-data/poc/train/out_full4096/epoch1",
+  "max_new_tokens": 4096,
+  "repetition_penalty": 1.1,
+  "results": [
+    {
+      "id": "q01",
+      "subtask": "A_svg_illustration",
+      "prompt": "画一幅扁平矢量插画：闽南燕尾脊红砖厝，屋顶两端上翘的燕尾脊、红砖墙与出砖入石墙面清晰可见，黄昏暖色背景。画布 800x600，使用 <svg> 根元素并设置 viewBox，在 <title> 中写入「闽南燕尾脊红砖厝」，不使用外部图片或字体。只输出 ```svg 代码块。\n约束：SVG 代码不超过 6000 字符、元素不超过 120 个，只用 rect/circle/ellipse/polygon/polyline/path 等基本图形；不要使用 Inkscape 命名空间、滤镜、外部引用或超长小数；图形画完立即输出 </svg> 并结束，不要再添加内容。",
+      "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 600\"><defs><linearGradient id=\"a\" x1=\"0%\" x2=\"100%\" y1=\"0%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#8b4513\"/><stop offset=\"50%\" stop-color=\"#d2691e\"/><stop offset=\"100%\" stop-color=\"#ff6347\"/></linearGradient></defs><rect width=\"800\" height=\"600\" fill=\"#f4a460\"/><path d=\"M150 450v-300l250-80 250 80V450z\" fill=\"url(#a)\"/><polygon points=\"150,150 400,70 650,150\" fill=\"#c0392b\"/><g fill=\"#8b4513\"><rect width=\"30\" height=\"20\" x=\"160\" y=\"170\" rx=\"5\"/><rect width=\"30\" height=\"20\" x=\"210\" y=\"170\" rx=\"5\"/><rect width=\"30\" height=\"20\" x=\"260\" y=\"170\" rx=\"5\"/><rect width=\"30\" height=\"20\" x=\"310\" y=\"170\" rx=\"5\"/><rect width=\"30\" height=\"20\" x=\"360\" y=\"170\" rx=\"5\"/><rect width=\"30\" height=\"20\" x=\"410\" y=\"170\" rx=\"5\"/><rect width=\"30\" height=\"20\" x=\"460\" y=\"170\" rx=\"5\"/><rect width=\"30\" height=\"20\" x=\"510\" y=\"170\" rx=\"5\"/><rect width=\"30\" height=\"20\" x=\"560\" y=\"170\" rx=\"5\"/><rect width=\"30\" height=\"20\" x=\"610\" y=\"170\" rx=\"5\"/></g><g fill=\"#555\"><rect width=\"15\" height=\"25\" x=\"155\" y=\"190\" rx=\"3\"/><rect width=\"15\" height=\"25\" x=\"205\" y=\"190\" rx=\"3\"/><rect width=\"15\" height=\"25\" x=\"255\" y=\"190\" rx=\"3\"/><rect width=\"15\" height=\"25\" x=\"305\" y=\"190\" rx=\"3\"/><rect width=\"15\" height=\"25\" x=\"355\" y=\"190\" rx=\"3\"/><rect width=\"15\" height=\"25\" x=\"405\" y=\"190\" rx=\"3\"/><rect width=\"15\" height=\"25\" x=\"455\" y=\"190\" rx=\"3\"/><rect width=\"15\" height=\"25\" x=\"505\" y=\"190\" rx=\"3\"/><rect width=\"15\" height=\"25\" x=\"555\" y=\"190\" rx=\"3\"/><rect width=\"15\" height=\"25\" x=\"605\" y=\"190\" rx=\"3\"/></g><circle cx=\"400\" cy=\"130\" r=\"12\" fill=\"#ffd700\"/><circle cx=\"380\" cy=\"115\" r=\"8\" fill=\"#ffd700\"/><circle cx=\"420\" cy=\"115\" r=\"8\" fill=\"#ffd700\"/><g fill=\"#fff\"><rect width=\"18\" height=\"22\" x=\"370\" y=\"140\" rx=\"4\"/><rect width=\"18\" height=\"22\" x=\"430\" y=\"140\" rx=\"4\"/></g><text x=\"400\" y=\"590\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#333\">闽南燕尾脊红砖厝</text></svg>",
+      "char_len": 1924,
+      "truncated": false,
+      "elapsed_s": 29.98
+    }
+  ]
+}
