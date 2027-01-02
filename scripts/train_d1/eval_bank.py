@@ -32,7 +32,7 @@ def load_bank(path: str):
     return rows
 
 
-def gen(model, processor, prompt, max_new_tokens):
+def gen(model, processor, prompt, max_new_tokens, repetition_penalty=None):
     """与 eval_mini_qlora.gen 相同的 greedy 生成，同时返回新生成 token 数。"""
     import torch
 
@@ -50,11 +50,15 @@ def gen(model, processor, prompt, max_new_tokens):
     inputs = processor(text=[text], return_tensors="pt").to(model.device)
     input_len = int(inputs["input_ids"].shape[1])
     with torch.inference_mode():
+        gkw = {}
+        if repetition_penalty is not None and repetition_penalty > 1.0:
+            gkw["repetition_penalty"] = float(repetition_penalty)
         out = model.generate(
             **inputs,
             max_new_tokens=max_new_tokens,
             do_sample=False,
             pad_token_id=processor.tokenizer.pad_token_id or processor.tokenizer.eos_token_id,
+            **gkw,
         )
     new_ids = out[0][input_len:]
     txt = processor.tokenizer.decode(new_ids, skip_special_tokens=True)
@@ -108,6 +112,8 @@ def main():
     ap.add_argument("--out", default="/root/rivermind-data/poc/train/eval_bank_v1.json")
     ap.add_argument("--max-new-tokens", type=int, default=3000)
     ap.add_argument("--no-resume", action="store_true", help="忽略已有输出重新生成（默认断点续跑）")
+    ap.add_argument("--repetition-penalty", type=float, default=None,
+                    help="可选：greedy 下的重复惩罚（默认关闭，与冻结协议一致）；诊断实验如 1.1")
     a = ap.parse_args()
 
     import torch
@@ -145,7 +151,7 @@ def main():
         if row["id"] in done:
             continue
         t0 = time.time()
-        txt, n_new = gen(model, proc, row["prompt"], a.max_new_tokens)
+        txt, n_new = gen(model, proc, row["prompt"], a.max_new_tokens, repetition_penalty=a.repetition_penalty)
         elapsed = time.time() - t0
         trunc = is_truncated(txt, n_new, a.max_new_tokens, subtask=row["subtask"])
         results.append({
@@ -160,7 +166,8 @@ def main():
         # 逐题落盘（题序与题库一致，便于中断后接着跑）
         order = {r["id"]: k for k, r in enumerate(rows)}
         results.sort(key=lambda r: order.get(r["id"], 9999))
-        payload = {"adapter": a.adapter, "max_new_tokens": a.max_new_tokens, "results": results}
+        payload = {"adapter": a.adapter, "max_new_tokens": a.max_new_tokens,
+                   "repetition_penalty": a.repetition_penalty, "results": results}
         tmp = out_path.with_suffix(out_path.suffix + ".tmp")
         tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
         tmp.replace(out_path)
@@ -173,6 +180,7 @@ def main():
     payload = {
         "adapter": a.adapter,
         "max_new_tokens": a.max_new_tokens,
+        "repetition_penalty": a.repetition_penalty,
         "results": results,
     }
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")

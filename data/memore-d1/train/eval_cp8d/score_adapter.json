@@ -1,0 +1,330 @@
+{
+  "source_eval": "C:/Users/Admin/AppData/Local/Temp/cp8d/rp11_adapter.json",
+  "n": 18,
+  "usable": 6,
+  "per_subtask": {
+    "A_svg_illustration": {
+      "usable": 0,
+      "n": 12
+    },
+    "E_spec": {
+      "usable": 6,
+      "n": 6
+    }
+  },
+  "results": [
+    {
+      "id": "q01",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>",
+        "must_contain:<title",
+        "must_contain:闽南燕尾脊红砖厝"
+      ],
+      "char_len": 6978,
+      "verify_usable": false,
+      "verify_status": "fail",
+      "failed_gates": [
+        "layout_violation"
+      ],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q02",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>",
+        "must_contain:<title",
+        "must_contain:敦煌藻井联珠纹"
+      ],
+      "char_len": 6024,
+      "verify_usable": false,
+      "verify_status": "pass_with_aux_warning",
+      "failed_gates": [],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q03",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>",
+        "must_contain:<title",
+        "must_contain:良渚玉琮神人兽面纹"
+      ],
+      "char_len": 6263,
+      "verify_usable": false,
+      "verify_status": "fail",
+      "failed_gates": [
+        "frame_determinism",
+        "layout_violation"
+      ],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q04",
+      "subtask": "A_svg_illustration",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:<title",
+        "must_contain:都江堰鱼嘴分水"
+      ],
+      "char_len": 1667,
+      "verify_usable": true,
+      "verify_status": "pass",
+      "failed_gates": [],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q05",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>",
+        "must_contain:<title",
+        "must_contain:景德镇柴窑匣钵"
+      ],
+      "char_len": 6499,
+      "verify_usable": false,
+      "verify_status": "pass_with_aux_warning",
+      "failed_gates": [],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q06",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>",
+        "must_contain:<title",
+        "must_contain:茶马古道驮铃"
+      ],
+      "char_len": 8932,
+      "verify_usable": false,
+      "verify_status": "fail",
+      "failed_gates": [
+        "render_success"
+      ],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q07",
+      "subtask": "A_svg_illustration",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:<title"
+      ],
+      "char_len": 2036,
+      "verify_usable": false,
+      "verify_status": "fail",
+      "failed_gates": [
+        "frame_determinism"
+      ],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q08",
+      "subtask": "A_svg_illustration",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:<title"
+      ],
+      "char_len": 4346,
+      "verify_usable": true,
+      "verify_status": "pass",
+      "failed_gates": [],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q09",
+      "subtask": "A_svg_illustration",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:<title"
+      ],
+      "char_len": 1419,
+      "verify_usable": true,
+      "verify_status": "pass",
+      "failed_gates": [],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q10",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>",
+        "must_contain:<title",
+        "must_contain:龙泉青瓷梅子青"
+      ],
+      "char_len": 6992,
+      "verify_usable": false,
+      "verify_status": "fail",
+      "failed_gates": [
+        "layout_violation"
+      ],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q11",
+      "subtask": "A_svg_illustration",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:<title"
+      ],
+      "char_len": 1886,
+      "verify_usable": true,
+      "verify_status": "pass",
+      "failed_gates": [],
+      "aux_failed": [],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q12",
+      "subtask": "A_svg_illustration",
+      "truncated": true,
+      "eval_truncated_flag": true,
+      "assertions_ok": false,
+      "assertions_failed": [
+        "must_contain:</svg>",
+        "must_contain:<title",
+        "must_contain:应县木塔释迦塔"
+      ],
+      "char_len": 10543,
+      "verify_usable": false,
+      "verify_status": "fail",
+      "failed_gates": [
+        "frame_determinism",
+        "seek_consistency"
+      ],
+      "aux_failed": [
+        "code_complete"
+      ],
+      "verify_error": null,
+      "usable": false
+    },
+    {
+      "id": "q43",
+      "subtask": "E_spec",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 730,
+      "verify_usable": null,
+      "usable": true
+    },
+    {
+      "id": "q44",
+      "subtask": "E_spec",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 976,
+      "verify_usable": null,
+      "usable": true
+    },
+    {
+      "id": "q45",
+      "subtask": "E_spec",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 806,
+      "verify_usable": null,
+      "usable": true
+    },
+    {
+      "id": "q46",
+      "subtask": "E_spec",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 833,
+      "verify_usable": null,
+      "usable": true
+    },
+    {
+      "id": "q47",
+      "subtask": "E_spec",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 765,
+      "verify_usable": null,
+      "usable": true
+    },
+    {
+      "id": "q48",
+      "subtask": "E_spec",
+      "truncated": false,
+      "eval_truncated_flag": false,
+      "assertions_ok": true,
+      "assertions_failed": [],
+      "char_len": 854,
+      "verify_usable": null,
+      "usable": true
+    }
+  ]
+}
