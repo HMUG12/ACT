@@ -1,0 +1,77 @@
+{
+  "rows": 2275,
+  "changed": 155,
+  "xml_parse_ok": 155,
+  "illustration_rows": 167,
+  "patched": 155,
+  "title_inserted": 154,
+  "title_replaced": 1,
+  "malformed": 12,
+  "malformed_detail": [
+    {
+      "index": 219,
+      "error": "unclosed token: line 28, column 4",
+      "has_close_svg": false
+    },
+    {
+      "index": 334,
+      "error": "not well-formed (invalid token): line 1, column 0",
+      "has_close_svg": false
+    },
+    {
+      "index": 633,
+      "error": "not well-formed (invalid token): line 1, column 0",
+      "has_close_svg": false
+    },
+    {
+      "index": 636,
+      "error": "not well-formed (invalid token): line 1, column 0",
+      "has_close_svg": false
+    },
+    {
+      "index": 664,
+      "error": "unclosed token: line 351, column 4",
+      "has_close_svg": false
+    },
+    {
+      "index": 842,
+      "error": "not well-formed (invalid token): line 1, column 0",
+      "has_close_svg": false
+    },
+    {
+      "index": 906,
+      "error": "no element found: line 95, column 63",
+      "has_close_svg": false
+    },
+    {
+      "index": 1041,
+      "error": "unclosed token: line 323, column 2",
+      "has_close_svg": false
+    },
+    {
+      "index": 1075,
+      "error": "unclosed token: line 25, column 2",
+      "has_close_svg": false
+    },
+    {
+      "index": 1114,
+      "error": "unclosed token: line 69, column 2",
+      "has_close_svg": false
+    },
+    {
+      "index": 1500,
+      "error": "unclosed token: line 41, column 4",
+      "has_close_svg": false
+    },
+    {
+      "index": 1930,
+      "error": "unclosed token: line 11, column 405",
+      "has_close_svg": false
+    }
+  ],
+  "md5_out": "3db4a0bdab1f16f5d82e27dd23070bcf",
+  "patch_rows": 155,
+  "patch_bytes": 1255644,
+  "clean_rows": 2263,
+  "md5_clean": "f7f2cdb6e48816ee440eb12ba7877268"
+}

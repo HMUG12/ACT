@@ -17,3 +17,6 @@ scripts/distill/.api_key*
 
 # 回填后的完整数据集（~35MB，可由 v2 + meta_backfill_patch.jsonl 重建，见 reports/cp6_meta_backfill_v1.md）
 data/memore-d1/train/*_tagged.jsonl
+
+# CP8e 插画 title 修复产物（可由 v2 + illus_title_patch.jsonl 重建，见 reports/cp8e_illus_title_datafix_v1.md）
+data/memore-d1/train/mini_sft_v2_title*.jsonl
