@@ -24,3 +24,7 @@ data/memore-d1/train/mini_sft_v2_title*.jsonl
 # CP8e 重训产物（权重 300MB+，本地留存不入 git；清单见 MANIFEST.md5）
 data/memore-d1/train/out_*/
 data/memore-d1/train/train_v2clean_e2*.log
+
+# 训练归档 zip（29MB 数据集 + 曲线图，本地留存不入 git）
+deliverables/memore-d1-training-archive-20270102.zip
+deliverables/memore-d1-training-archive-20270102/datasets_full/
