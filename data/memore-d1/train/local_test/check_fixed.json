@@ -1,0 +1,82 @@
+{
+  "file": "data\\memore-d1\\train\\local_test\\prompt_homepage_v1_fixed.html",
+  "passed": 6,
+  "total": 6,
+  "live_animations": 50,
+  "checks": {
+    "closed": {
+      "passed": true,
+      "detail": {
+        "missing": [],
+        "chars": 15115
+      }
+    },
+    "self_contained": {
+      "passed": true,
+      "detail": {
+        "external_refs": 0,
+        "hits": []
+      }
+    },
+    "has_animation": {
+      "passed": true,
+      "detail": {
+        "signals": {
+          "@keyframes": 1,
+          "animation:": 2
+        }
+      }
+    },
+    "no_runtime_errors": {
+      "passed": true,
+      "detail": {
+        "errors": [],
+        "n_errors": 0
+      }
+    },
+    "no_horizontal_overflow": {
+      "passed": true,
+      "detail": {
+        "widths": [
+          {
+            "w": 1280,
+            "scrollWidth": 1280,
+            "innerWidth": 1280,
+            "ok": true
+          },
+          {
+            "w": 768,
+            "scrollWidth": 768,
+            "innerWidth": 768,
+            "ok": true
+          },
+          {
+            "w": 390,
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "ok": true
+          }
+        ],
+        "hidden_overflow_x_masked": true
+      }
+    },
+    "a11y_basics": {
+      "passed": true,
+      "detail": {
+        "fails": [],
+        "h1": 1,
+        "main": true,
+        "headings": [
+          1,
+          2,
+          3,
+          3,
+          3,
+          3,
+          2
+        ],
+        "nameless": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "report_version": "1.0.0",
+  "generated_at": "2027-01-02T17:58:12+0800",
+  "input": "E:\\新创意构思\\ACT\\data\\memore-d1\\train\\eval_cp8e\\svg_probe\\q04.svg",
+  "out_dir": "E:\\新创意构思\\ACT\\data\\memore-d1\\train\\eval_cp8e\\svg_probe\\q04_verify",
+  "config": {
+    "frames": 6,
+    "width": 800,
+    "height": 600,
+    "timeout_ms": 15000,
+    "timeline": "auto",
+    "settle_ms": 0,
+    "seek": true,
+    "collect_dom": true,
+    "layout_horizontal_only": false,
+    "raw_output_given": false,
+    "thresholds": {
+      "white_level": 250,
+      "min_nonwhite_ratio": 0.005,
+      "determinism_max_diff_pixels": 0,
+      "seek_tolerance_ratio": 0.001,
+      "seek_min_pass_rate": 0.95,
+      "overlap_area_ratio": 0.1,
+      "offcanvas_tolerance_px": 1.0,
+      "hidden_overflow_tolerance_px": 1.0,
+      "animation_min_moving_ratio": 0.8
+    },
+    "layout_horizontal_only_effective": false
+  },
+  "gates": {
+    "render_success": {
+      "name": "render_success",
+      "passed": true,
+      "detail": {
+        "reasons": [],
+        "frame_count": 1,
+        "page_errors": [],
+        "console_errors": [],
+        "request_failures": [],
+        "timeouts": [],
+        "fatal": null,
+        "blank_check": [
+          {
+            "file": "frameA_000.png",
+            "width": 800,
+            "height": 600,
+            "total_pixels": 480000,
+            "nonwhite_pixels": 106360,
+            "nonwhite_ratio": 0.221583,
+            "blank": false,
+            "index": 0
+          }
+        ],
+        "blank_frame_indices": [],
+        "last_frame_blank_info": false,
+        "min_nonwhite_ratio": 0.005
+      }
+    },
+    "frame_determinism": {
+      "name": "frame_determinism",
+      "passed": true,
+      "detail": {
+        "total_pairs": 1,
+        "failed_pairs": 0,
+        "max_diff_pixels": 0,
+        "worst_diff_pixels": 0,
+        "pairs": [
+          {
+            "a": "frameA_000.png",
+            "b": "frameB_000.png",
+            "shape_mismatch": false,
+            "diff_pixels": 0,
+            "total_pixels": 480000,
+            "diff_ratio": 0.0,
+            "max_abs_diff": 0,
+            "identical": true,
+            "index": 0
+          }
+        ],
+        "reasons": []
+      }
+    },
+    "seek_consistency": {
+      "name": "seek_consistency",
+      "passed": null,
+      "detail": {
+        "skipped": true,
+        "reason": "not_applicable_static_or_disabled",
+        "timeline_mode": "static"
+      }
+    },
+    "layout_violation": {
+      "name": "layout_violation",
+      "passed": false,
+      "detail": {
+        "violation_count": 1,
+        "off_canvas_count": 1,
+        "overlap_count": 0,
+        "clipped_off_canvas_count": 0,
+        "hidden_overflow_count": 0,
+        "page_overflow_x": 0.0,
+        "elements_examined": 18,
+        "text_elements": 5,
+        "canvas": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 800,
+          "y1": 600
+        },
+        "horizontal_only": false,
+        "off_canvas": [
+          {
+            "selector": "html > body > svg > path:nth-of-type(1)",
+            "tag": "path",
+            "text": "",
+            "rect": [
+              20.0,
+              280.0,
+              960.0,
+              480.0
+            ],
+            "overflow_px": 160.0,
+            "clipped": false
+          }
+        ],
+        "overlaps": [],
+        "clipped_off_canvas": [],
+        "hidden_overflow": [],
+        "reasons": [
+          "越界 1 处，文本重叠 0 处，被裁剪隐藏的横向溢出 0 处"
+        ]
+      }
+    }
+  },
+  "aux_checks": {
+    "code_complete": {
+      "name": "code_complete",
+      "passed": true,
+      "detail": {
+        "reasons": [],
+        "chars": 2049,
+        "raw_chars": 0,
+        "kind": "svg"
+      }
+    },
+    "animation_activity": {
+      "name": "animation_activity",
+      "passed": null,
+      "detail": {
+        "reasons": [
+          "not_applicable_static"
+        ],
+        "claim": false
+      }
+    }
+  },
+  "verdict": {
+    "passed": false,
+    "status": "fail",
+    "usable_for_training": false,
+    "failed_gates": [
+      "layout_violation"
+    ],
+    "not_applicable": [
+      "seek_consistency"
+    ],
+    "aux_failed": [],
+    "gate1_render_success": true,
+    "note": "passed 只反映口径 v1.0-draft 的 4 项 Gate；usable_for_training 额外要求 aux 检查（animation_activity 动画活性 / code_complete 代码完整性）不告警。2026-12-31 变更单：layout_violation 增补「隐藏横向溢出」硬通道；aux 增补 code_complete；animation_activity 阈值 1 对 → >=80% 相邻帧对；末帧空白允许；horizontal_only 只对 html 生效。"
+  },
+  "render": {
+    "ok": true,
+    "error": null,
+    "error_type": null,
+    "kind": "svg",
+    "canvas": {
+      "x0": 0,
+      "y0": 0,
+      "x1": 800,
+      "y1": 600
+    },
+    "timeline": {
+      "mode": "static",
+      "unit": "normalized",
+      "duration_seconds": null,
+      "has_render_at": false,
+      "animations": 0,
+      "smil_count": 0,
+      "smil_duration": null,
+      "probe": {
+        "has_render_at": false,
+        "renderAt_arity": 0,
+        "duration": null,
+        "duration_ms": null,
+        "unit": null,
+        "animations": 0,
+        "smil_count": 0,
+        "smil_duration": null,
+        "svg_elements": 1,
+        "has_gsap": false,
+        "viewport": {
+          "w": 800,
+          "h": 600
+        },
+        "doc": {
+          "w": 800,
+          "h": 604
+        },
+        "title": ""
+      },
+      "requested": "auto"
+    },
+    "claims_animation": {
+      "claims": false,
+      "signals": [],
+      "weak_signals": []
+    },
+    "frames_a": [
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\train\\eval_cp8e\\svg_probe\\q04_verify\\frameA_000.png"
+    ],
+    "frames_b": [
+      "E:\\新创意构思\\ACT\\data\\memore-d1\\train\\eval_cp8e\\svg_probe\\q04_verify\\frameB_000.png"
+    ],
+    "frames_a_count": 1,
+    "frames_b_count": 1,
+    "seek": {
+      "applicable": false,
+      "mode": "static",
+      "reason": "static_or_disabled",
+      "pairs": []
+    },
+    "dom_summary": {
+      "elements": 18,
+      "scanned": 18,
+      "canvas": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 800,
+        "y1": 600
+      },
+      "viewport": {
+        "w": 800,
+        "h": 600
+      },
+      "doc": {
+        "w": 800,
+        "h": 604
+      },
+      "animations": 0,
+      "hidden_overflow": [],
+      "page_overflow_x": 0
+    },
+    "errors": {
+      "page_errors": [],
+      "console_errors": [],
+      "request_failures": [],
+      "timeouts": [],
+      "fatal": null,
+      "aborted": false
+    },
+    "timings": {
+      "pass_a_ms": 866,
+      "pass_b_ms": 840,
+      "dom_ms": 284,
+      "total_ms": 4828
+    }
+  },
+  "errors": []
+}

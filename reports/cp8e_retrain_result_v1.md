@@ -59,3 +59,7 @@
 - 权重：`data/memore-d1/train/out_v2clean_e2/{epoch1,epoch2}`（本地，不入 git；md5 见 `MANIFEST.md5`）
 - 日志：`data/memore-d1/train/train_v2clean_e2.log`、`.oom01.log`
 - 复测脚本：`scripts/train_d1/run_eval_cp8e_watch.sh`
+
+---
+
+**补注（2027-01-02 CP9-P0 重评）**：评分器加了 SMIL 确定性判定后（见 `reports/cp9_p0_results_v1.md` §P0-4），新 adapter 的 18 题成绩由 9/18 修正为 **8/18**（q07 含 13 处 SMIL 墙钟动画被稳定判失败），插画合格 2/12（q02、q10）；基座仍 9/18、旧 adapter 仍 6/18。本文其余数据（插画写完 6 题 / 断言 6/6 过 / 训练数据）不受影响。

@@ -1,0 +1,57 @@
+[1/18] FAIL q01 A_svg_illustration   trunc=True assert_ok=False verify=False gates=['layout_violation'] aux=['code_complete']
+[2/18] FAIL q02 A_svg_illustration   trunc=True assert_ok=False verify=False gates=['layout_violation'] aux=['code_complete']
+[3/18] FAIL q03 A_svg_illustration   trunc=True assert_ok=False verify=False gates=['layout_violation'] aux=['code_complete']
+[4/18] PASS q04 A_svg_illustration   trunc=False assert_ok=True verify=True gates=[] aux=[]
+[5/18] FAIL q05 A_svg_illustration   trunc=True assert_ok=False verify=False gates=['layout_violation'] aux=['code_complete']
+[6/18] PASS q06 A_svg_illustration   trunc=False assert_ok=True verify=True gates=[] aux=[]
+[7/18] FAIL q07 A_svg_illustration   trunc=False assert_ok=False verify=False gates=[] aux=['code_complete']
+[8/18] FAIL q08 A_svg_illustration   trunc=True assert_ok=False verify=False gates=['layout_violation'] aux=['code_complete']
+[9/18] PASS q09 A_svg_illustration   trunc=False assert_ok=True verify=True gates=[] aux=[]
+[10/18] FAIL q10 A_svg_illustration   trunc=True assert_ok=False verify=False gates=['layout_violation'] aux=['code_complete']
+[11/18] FAIL q11 A_svg_illustration   trunc=True assert_ok=False verify=False gates=['layout_violation'] aux=['code_complete']
+[12/18] FAIL q12 A_svg_illustration   trunc=True assert_ok=False verify=False gates=[] aux=['code_complete']
+[13/18] PASS q43 E_spec               trunc=False assert_ok=True verify=None gates=None aux=None
+[14/18] PASS q44 E_spec               trunc=False assert_ok=True verify=None gates=None aux=None
+[15/18] PASS q45 E_spec               trunc=False assert_ok=True verify=None gates=None aux=None
+[16/18] PASS q46 E_spec               trunc=False assert_ok=True verify=None gates=None aux=None
+[17/18] PASS q47 E_spec               trunc=False assert_ok=True verify=None gates=None aux=None
+[18/18] PASS q48 E_spec               trunc=False assert_ok=True verify=None gates=None aux=None
+TOTAL 9/18 usable -> data/memore-d1/train/eval_cp8d/score_base_v2.json
+[1/18] FAIL q01 A_svg_illustration   trunc=True assert_ok=False verify=False gates=['layout_violation'] aux=['code_complete']
+[2/18] FAIL q02 A_svg_illustration   trunc=True assert_ok=False verify=False gates=[] aux=['code_complete']
+[3/18] FAIL q03 A_svg_illustration   trunc=True assert_ok=False verify=False gates=['frame_determinism', 'layout_violation', 'nondeterministic_smil'] aux=['code_complete']
+[4/18] FAIL q04 A_svg_illustration   trunc=False assert_ok=False verify=False gates=['nondeterministic_smil'] aux=[]
+[5/18] FAIL q05 A_svg_illustration   trunc=True assert_ok=False verify=False gates=[] aux=['code_complete']
+[6/18] FAIL q06 A_svg_illustration   trunc=True assert_ok=False verify=False gates=['render_success'] aux=['code_complete']
+[7/18] FAIL q07 A_svg_illustration   trunc=False assert_ok=False verify=False gates=['frame_determinism', 'nondeterministic_smil'] aux=[]
+[8/18] FAIL q08 A_svg_illustration   trunc=False assert_ok=False verify=True gates=[] aux=[]
+[9/18] FAIL q09 A_svg_illustration   trunc=False assert_ok=False verify=True gates=[] aux=[]
+[10/18] FAIL q10 A_svg_illustration   trunc=True assert_ok=False verify=False gates=['layout_violation'] aux=['code_complete']
+[11/18] FAIL q11 A_svg_illustration   trunc=False assert_ok=False verify=False gates=['nondeterministic_smil'] aux=[]
+[12/18] FAIL q12 A_svg_illustration   trunc=True assert_ok=False verify=False gates=['seek_consistency', 'nondeterministic_smil'] aux=['code_complete']
+[13/18] PASS q43 E_spec               trunc=False assert_ok=True verify=None gates=None aux=None
+[14/18] PASS q44 E_spec               trunc=False assert_ok=True verify=None gates=None aux=None
+[15/18] PASS q45 E_spec               trunc=False assert_ok=True verify=None gates=None aux=None
+[16/18] PASS q46 E_spec               trunc=False assert_ok=True verify=None gates=None aux=None
+[17/18] PASS q47 E_spec               trunc=False assert_ok=True verify=None gates=None aux=None
+[18/18] PASS q48 E_spec               trunc=False assert_ok=True verify=None gates=None aux=None
+TOTAL 6/18 usable -> data/memore-d1/train/eval_cp8d/score_adapter_old_v2.json
+[1/18] FAIL q01 A_svg_illustration   trunc=True assert_ok=False verify=False gates=[] aux=['code_complete']
+[2/18] PASS q02 A_svg_illustration   trunc=False assert_ok=True verify=True gates=[] aux=[]
+[3/18] FAIL q03 A_svg_illustration   trunc=True assert_ok=False verify=False gates=['nondeterministic_smil'] aux=['code_complete']
+[4/18] FAIL q04 A_svg_illustration   trunc=False assert_ok=True verify=False gates=['layout_violation'] aux=[]
+[5/18] FAIL q05 A_svg_illustration   trunc=False assert_ok=True verify=False gates=['frame_determinism', 'nondeterministic_smil'] aux=[]
+[6/18] FAIL q06 A_svg_illustration   trunc=True assert_ok=False verify=False gates=['nondeterministic_smil'] aux=['code_complete']
+[7/18] FAIL q07 A_svg_illustration   trunc=False assert_ok=True verify=False gates=['nondeterministic_smil'] aux=[]
+[8/18] FAIL q08 A_svg_illustration   trunc=True assert_ok=False verify=False gates=['layout_violation'] aux=['code_complete']
+[9/18] FAIL q09 A_svg_illustration   trunc=False assert_ok=True verify=False gates=['nondeterministic_smil'] aux=[]
+[10/18] PASS q10 A_svg_illustration   trunc=False assert_ok=True verify=True gates=[] aux=[]
+[11/18] FAIL q11 A_svg_illustration   trunc=True assert_ok=False verify=False gates=['layout_violation'] aux=['code_complete']
+[12/18] FAIL q12 A_svg_illustration   trunc=True assert_ok=False verify=False gates=[] aux=['code_complete']
+[13/18] PASS q43 E_spec               trunc=False assert_ok=True verify=None gates=None aux=None
+[14/18] PASS q44 E_spec               trunc=False assert_ok=True verify=None gates=None aux=None
+[15/18] PASS q45 E_spec               trunc=False assert_ok=True verify=None gates=None aux=None
+[16/18] PASS q46 E_spec               trunc=False assert_ok=True verify=None gates=None aux=None
+[17/18] PASS q47 E_spec               trunc=False assert_ok=True verify=None gates=None aux=None
+[18/18] PASS q48 E_spec               trunc=False assert_ok=True verify=None gates=None aux=None
+TOTAL 8/18 usable -> data/memore-d1/train/eval_cp8e/score_adapter_v2clean_v2.json

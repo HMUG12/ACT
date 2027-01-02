@@ -27,6 +27,9 @@ sys.path.insert(0, str(_ROOT / "scripts"))
 
 RENDER_SUBTASKS = {"A_svg_illustration", "A_svg_animation", "A_webui_page"}
 
+# SMIL 墙钟动画（时间驱动、不可确定性复现）；命中即记 nondeterministic_smil
+SMIL_RE = re.compile(r"<(?:animate|animateTransform|animateMotion|set)\b")
+
 
 def load_bank(path):
     bank = {}
@@ -173,14 +176,23 @@ def score_one(row, spec, frames=6):
     }
     if sub in RENDER_SUBTASKS:
         vr = verify_render(sub, code, text, frames=frames)
+        # 2027-01-02 CP9-P0：SMIL 墙钟动画（<animate…>/<set>）是时间驱动的非确定性动画，
+        # 违反项目「动画由 t 参数驱动、不用墙钟」硬约束；frame_determinism 只能概率性抓到
+        # （q05 重跑 3 次 pass/fail/pass），这里改成确定性判据直接记不过。
+        smil = bool(SMIL_RE.search(code))
+        failed_gates = list(vr["failed_gates"] or [])
+        if smil and "nondeterministic_smil" not in failed_gates:
+            failed_gates.append("nondeterministic_smil")
+        verify_usable = bool(vr["usable"] and not smil)
         out.update(
-            verify_usable=vr["usable"],
-            verify_status=vr["status"],
-            failed_gates=vr["failed_gates"],
+            verify_usable=verify_usable,
+            verify_status=vr["status"] if not smil else "fail",
+            verify_smil_wallclock=smil,
+            failed_gates=failed_gates,
             aux_failed=vr["aux_failed"],
             verify_error=vr["error_type"],
         )
-        out["usable"] = bool((not trunc) and a_ok and vr["usable"])
+        out["usable"] = bool((not trunc) and a_ok and verify_usable)
     else:
         out["verify_usable"] = None
         out["usable"] = bool((not trunc) and a_ok)
